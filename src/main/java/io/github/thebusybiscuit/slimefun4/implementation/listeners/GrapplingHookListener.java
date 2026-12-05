@@ -72,7 +72,7 @@ public class GrapplingHookListener implements Listener {
             return;
         }
 
-        Slimefun.runSync(() -> {
+        Slimefun.runSync(e.getEntity().getLocation(), () -> {
             if (e.getEntity() instanceof Arrow arrow) {
                 handleGrapplingHook(arrow);
             }
@@ -204,14 +204,14 @@ public class GrapplingHookListener implements Listener {
         activeHooks.put(uuid, hook);
 
         // To fix issue #253
-        Slimefun.runSync(() -> {
+        Slimefun.runSync(p, () -> {
             GrapplingHookEntity entity = activeHooks.get(uuid);
 
             if (entity != null) {
                 Slimefun.getBowListener().getProjectileData().remove(uuid);
                 entity.remove();
 
-                Slimefun.runSync(() -> {
+                Slimefun.runSync(p, () -> {
                     activeHooks.remove(uuid);
                     invulnerability.remove(uuid);
                 }, 20L);

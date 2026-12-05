@@ -2,30 +2,29 @@ package io.github.thebusybiscuit.slimefun4.implementation.tasks.player;
 
 import javax.annotation.Nonnull;
 
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 
 import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 
 abstract class AbstractPlayerTask implements Runnable {
 
     protected final Player p;
-    private int id;
+    private ScheduledTask task;
 
     AbstractPlayerTask(@Nonnull Player p) {
         this.p = p;
     }
 
-    private void setID(int id) {
-        this.id = id;
-    }
-
+    // Folia: runs on the player's own scheduler, which follows them across regions.
+    // Entity schedulers need delays of at least 1 tick.
     public void schedule(long delay) {
-        setID(Bukkit.getScheduler().scheduleSyncDelayedTask(Slimefun.instance(), this, delay));
+        task = p.getScheduler().runDelayed(Slimefun.instance(), t -> run(), null, Math.max(1, delay));
     }
 
     public void scheduleRepeating(long delay, long interval) {
-        setID(Bukkit.getScheduler().scheduleSyncRepeatingTask(Slimefun.instance(), this, delay, interval));
+        task = p.getScheduler().runAtFixedRate(Slimefun.instance(), t -> run(), null, Math.max(1, delay), Math.max(1, interval));
     }
 
     @Override
@@ -39,7 +38,9 @@ abstract class AbstractPlayerTask implements Runnable {
      * This method cancels this {@link AbstractPlayerTask}.
      */
     public final void cancel() {
-        Bukkit.getScheduler().cancelTask(id);
+        if (task != null) {
+            task.cancel();
+        }
     }
 
     /**

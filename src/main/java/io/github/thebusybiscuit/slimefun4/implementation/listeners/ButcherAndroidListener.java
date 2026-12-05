@@ -44,7 +44,7 @@ public class ButcherAndroidListener implements Listener {
         if (e.getEntity().hasMetadata(METADATA_KEY)) {
             AndroidInstance obj = (AndroidInstance) e.getEntity().getMetadata(METADATA_KEY).get(0).value();
 
-            Slimefun.runSync(() -> {
+            Slimefun.runSync(e.getEntity().getLocation(), () -> {
                 List<ItemStack> items = new ArrayList<>();
 
                 // Collect any nearby dropped items

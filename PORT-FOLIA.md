@@ -32,6 +32,33 @@ Troca correspondente:
 
 Ordem sugerida: 7 → 1 → 2 (servidor liga) → 3 → 5 → 4.
 
+## Andamento
+
+**Etapa 1 — feita (branch `port/folia-scheduler`), compila e passa os 1782 testes.
+Ainda NÃO testada num servidor Folia de verdade.**
+- `pom.xml`: compila contra `paper-api` (no lugar do `spigot-api`) e Java 21.
+- `plugin.yml`: `folia-supported: true`.
+- `Slimefun.runSync` ganhou versões por região e por entidade:
+  - `runSync(location, tarefa[, atraso])` → roda na região dona do bloco.
+  - `runSync(entidade, tarefa[, atraso])` → roda na thread da entidade (segue o jogador).
+  - `runSync(tarefa[, atraso])` → thread global: **não pode mexer em bloco nem entidade**.
+- Os 22 usos diretos do `BukkitScheduler` foram trocados por Async/Global/Region/Entity scheduler.
+- As 62 chamadas de `runSync` ganharam a âncora certa. Ficaram no global só as que
+  mexem apenas em dados: `ErrorReport`, `MetricsService`, `SlimefunStartupTask`,
+  `ClimbingPick`, `AncientAltarListener:158`, `GrapplingHookListener:190`.
+- Como o jar continua usando só a API do Paper, ele roda **no Paper e no Folia**.
+
+**Pendências conhecidas (próximas etapas)**
+- `TickerTask`: o laço continua numa thread async. Tickers síncronos já rodam na
+  região certa; os **assíncronos** ainda mexem em blocos fora da região (etapa 3).
+- `CargoNet` e `Network.display` rodam na região do regulador, mas a rede pode ter
+  nós em outras regiões (etapa 4).
+- Coleções compartilhadas que agora são acessadas de várias threads e ainda não são
+  thread-safe, por exemplo `users` (ClimbingPick), `activeHooks`/`invulnerability`
+  (GrapplingHook), `removedItems` (AncientAltar), `projectiles` (SlimefunBow) (etapa 5).
+- `Bukkit.isPrimaryThread()` em 4 lugares: conferir no Folia real.
+- `SlimefunStartupTask` roda no global e carrega os dados dos mundos: conferir no Folia real.
+
 ## Dividir entre os dois
 Cada um pega um número do mapa, cria uma branch (`port/ticker-task`, `port/run-sync`...)
 e abre um Pull Request para a `main`. Não mexam no mesmo arquivo ao mesmo tempo.

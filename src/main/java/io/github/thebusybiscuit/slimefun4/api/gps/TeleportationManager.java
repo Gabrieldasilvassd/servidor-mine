@@ -117,7 +117,7 @@ public final class TeleportationManager {
                     index++;
                 }
 
-                Slimefun.runSync(() -> menu.open(p));
+                Slimefun.runSync(p, () -> menu.open(p));
             });
         }
     }
@@ -203,7 +203,7 @@ public final class TeleportationManager {
 
                 source.getWorld().spawnParticle(Particle.PORTAL, source, progress * 2, 0.2F, 0.8F, 0.2F);
                 SoundEffect.TELEPORT_UPDATE_SOUND.playFor(p);
-                Slimefun.runSync(() -> updateProgress(uuid, speed, progress + speed, source, destination, resistance), 10L);
+                Slimefun.runSync(p, () -> updateProgress(uuid, speed, progress + speed, source, destination, resistance), 10L);
             }
         } else {
             cancel(uuid, p);
@@ -216,7 +216,7 @@ public final class TeleportationManager {
          * This needs to run on the main Thread so we force it, as
          * the async teleportation might happen on a separate Thread.
          */
-        Slimefun.runSync(() -> {
+        Slimefun.runSync(p, () -> {
             if (success) {
                 // Apply Resistance Effect, if enabled
                 if (resistance) {

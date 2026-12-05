@@ -3,9 +3,10 @@ package io.github.thebusybiscuit.slimefun4.api.player;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import javax.annotation.Nonnull;
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -155,11 +156,10 @@ public class PlayerBackpack {
      *            The players who this Backpack will be shown to
      */
     public void open(Player... players) {
-        Slimefun.runSync(() -> {
-            for (Player p : players) {
-                p.openInventory(inventory);
-            }
-        });
+        // Folia: each player opens it on their own thread
+        for (Player p : players) {
+            Slimefun.runSync(p, () -> p.openInventory(inventory));
+        }
     }
 
     /**
@@ -173,15 +173,27 @@ public class PlayerBackpack {
     public CompletableFuture<Void> closeForAll() {
         CompletableFuture<Void> future = new CompletableFuture<>();
 
-        Slimefun.runSync(() -> {
-            Iterator<HumanEntity> iterator = new ArrayList<>(inventory.getViewers()).iterator();
+        // Folia: close it on each viewer's own thread, complete once all are closed
+        List<HumanEntity> viewers = new ArrayList<>(inventory.getViewers());
+        AtomicInteger remaining = new AtomicInteger(viewers.size());
 
-            while (iterator.hasNext()) {
-                iterator.next().closeInventory();
-            }
-
+        if (viewers.isEmpty()) {
             future.complete(null);
-        });
+        }
+
+        Runnable done = () -> {
+            if (remaining.decrementAndGet() == 0) {
+                future.complete(null);
+            }
+        };
+
+        for (HumanEntity viewer : viewers) {
+            // If the viewer leaves first, "done" still runs so the future completes
+            Slimefun.runSync(viewer, () -> {
+                viewer.closeInventory();
+                done.run();
+            }, done, 1);
+        }
 
         return future;
     }

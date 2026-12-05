@@ -879,7 +879,7 @@ public class ProgrammableAndroid extends SlimefunItem implements InventoryBlock,
 
             block.setBlockData(blockData);
 
-            Slimefun.runSync(() -> {
+            Slimefun.runSync(block.getLocation(), () -> {
                 PlayerSkin skin = PlayerSkin.fromBase64(texture);
                 Material type = block.getType();
                 // Ensure that this Block is still a Player Head

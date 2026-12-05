@@ -28,7 +28,12 @@ import org.bukkit.inventory.Recipe;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.PluginDescriptionFile;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.scheduler.BukkitTask;
+import org.bukkit.Location;
+import org.bukkit.entity.Entity;
+
+import io.papermc.paper.threadedregions.scheduler.GlobalRegionScheduler;
+import io.papermc.paper.threadedregions.scheduler.RegionScheduler;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 
 import io.github.bakedlibs.dough.config.Config;
 import io.github.bakedlibs.dough.protection.ProtectionManager;
@@ -414,7 +419,8 @@ public class Slimefun extends JavaPlugin implements SlimefunAddon {
         }
 
         // Cancel all tasks from this plugin immediately
-        Bukkit.getScheduler().cancelTasks(this);
+        getServer().getGlobalRegionScheduler().cancelTasks(this);
+        getServer().getAsyncScheduler().cancelTasks(this);
 
         // Finishes all started movements/removals of block data
         try {
@@ -1035,23 +1041,89 @@ public class Slimefun extends JavaPlugin implements SlimefunAddon {
      * @param delay
      *            The delay for this task
      * 
-     * @return The resulting {@link BukkitTask} or null if Slimefun was disabled
+     * @return The resulting {@link ScheduledTask} or null if Slimefun was disabled
      */
-    public static @Nullable BukkitTask runSync(@Nonnull Runnable runnable, long delay) {
+    public static @Nullable ScheduledTask runSync(@Nonnull Runnable runnable, long delay) {
         Validate.notNull(runnable, "Cannot run null");
         Validate.isTrue(delay >= 0, "The delay cannot be negative");
 
-        // Run the task instantly within a Unit Test
+        if (!canSchedule(runnable)) {
+            return null;
+        }
+
+        // Folia: the global region thread may NOT touch blocks or entities.
+        // Use runSync(Location, ...) or runSync(Entity, ...) for that.
+        GlobalRegionScheduler scheduler = instance.getServer().getGlobalRegionScheduler();
+        return delay == 0 ? scheduler.run(instance, t -> runnable.run()) : scheduler.runDelayed(instance, t -> runnable.run(), delay);
+    }
+
+    /**
+     * Schedules a task on the region that owns the given {@link Location}.
+     * Use this for anything that reads or changes blocks.
+     */
+    public static @Nullable ScheduledTask runSync(@Nonnull Location location, @Nonnull Runnable runnable, long delay) {
+        Validate.notNull(location, "Location cannot be null");
+        Validate.notNull(runnable, "Cannot run null");
+        Validate.isTrue(delay >= 0, "The delay cannot be negative");
+
+        if (!canSchedule(runnable)) {
+            return null;
+        }
+
+        RegionScheduler scheduler = instance.getServer().getRegionScheduler();
+        return delay == 0 ? scheduler.run(instance, location, t -> runnable.run()) : scheduler.runDelayed(instance, location, t -> runnable.run(), delay);
+    }
+
+    public static @Nullable ScheduledTask runSync(@Nonnull Location location, @Nonnull Runnable runnable) {
+        return runSync(location, runnable, 0);
+    }
+
+    /**
+     * Schedules a task on the thread that owns the given {@link Entity} (follows it across regions).
+     * Use this for anything that touches a player/entity. Does nothing if the entity is gone.
+     */
+    public static @Nullable ScheduledTask runSync(@Nonnull Entity entity, @Nonnull Runnable runnable, long delay) {
+        return runSync(entity, runnable, null, delay);
+    }
+
+    /**
+     * Same as {@link #runSync(Entity, Runnable, long)}, but runs {@code retired} instead
+     * if the entity is removed before the task could run.
+     */
+    public static @Nullable ScheduledTask runSync(@Nonnull Entity entity, @Nonnull Runnable runnable, @Nullable Runnable retired, long delay) {
+        Validate.notNull(entity, "Entity cannot be null");
+        Validate.notNull(runnable, "Cannot run null");
+        Validate.isTrue(delay >= 0, "The delay cannot be negative");
+
+        if (!canSchedule(runnable)) {
+            return null;
+        }
+
+        // Entity schedulers need a delay of at least 1 tick
+        ScheduledTask task = entity.getScheduler().runDelayed(instance, t -> runnable.run(), retired, Math.max(1, delay));
+
+        // null means the entity was already removed
+        if (task == null && retired != null) {
+            retired.run();
+        }
+
+        return task;
+    }
+
+    public static @Nullable ScheduledTask runSync(@Nonnull Entity entity, @Nonnull Runnable runnable) {
+        return runSync(entity, runnable, 1);
+    }
+
+    /**
+     * Runs the task right away in unit tests; otherwise tells whether Slimefun can schedule.
+     */
+    private static boolean canSchedule(@Nonnull Runnable runnable) {
         if (getMinecraftVersion() == MinecraftVersion.UNIT_TEST) {
             runnable.run();
-            return null;
+            return false;
         }
 
-        if (instance == null || !instance.isEnabled()) {
-            return null;
-        }
-
-        return instance.getServer().getScheduler().runTaskLater(instance, runnable, delay);
+        return instance != null && instance.isEnabled();
     }
 
     /**
@@ -1064,22 +1136,10 @@ public class Slimefun extends JavaPlugin implements SlimefunAddon {
      * @param runnable
      *            The {@link Runnable} to run
      * 
-     * @return The resulting {@link BukkitTask} or null if Slimefun was disabled
+     * @return The resulting {@link ScheduledTask} or null if Slimefun was disabled
      */
-    public static @Nullable BukkitTask runSync(@Nonnull Runnable runnable) {
-        Validate.notNull(runnable, "Cannot run null");
-
-        // Run the task instantly within a Unit Test
-        if (getMinecraftVersion() == MinecraftVersion.UNIT_TEST) {
-            runnable.run();
-            return null;
-        }
-
-        if (instance == null || !instance.isEnabled()) {
-            return null;
-        }
-
-        return instance.getServer().getScheduler().runTask(instance, runnable);
+    public static @Nullable ScheduledTask runSync(@Nonnull Runnable runnable) {
+        return runSync(runnable, 0);
     }
 
     public static @Nonnull Storage getPlayerStorage() {

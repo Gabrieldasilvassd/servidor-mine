@@ -3,6 +3,7 @@ package io.github.thebusybiscuit.slimefun4.core.services;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 
 import javax.annotation.Nonnull;
@@ -11,6 +12,8 @@ import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
+
+import io.papermc.paper.threadedregions.scheduler.AsyncScheduler;
 
 import io.github.thebusybiscuit.slimefun4.api.player.PlayerProfile;
 import io.github.thebusybiscuit.slimefun4.core.debug.Debug;
@@ -41,8 +44,10 @@ public class AutoSavingService {
     public void start(@Nonnull Slimefun plugin, int interval) {
         this.interval = interval;
 
-        plugin.getServer().getScheduler().runTaskTimerAsynchronously(plugin, this::saveAllPlayers, 2000L, interval * 60L * 20L);
-        plugin.getServer().getScheduler().runTaskTimerAsynchronously(plugin, this::saveAllBlocks, 2000L, interval * 60L * 20L);
+        // 2000 ticks = 100 seconds initial delay
+        AsyncScheduler scheduler = plugin.getServer().getAsyncScheduler();
+        scheduler.runAtFixedRate(plugin, t -> saveAllPlayers(), 100L, interval * 60L, TimeUnit.SECONDS);
+        scheduler.runAtFixedRate(plugin, t -> saveAllBlocks(), 100L, interval * 60L, TimeUnit.SECONDS);
     }
 
     /**
