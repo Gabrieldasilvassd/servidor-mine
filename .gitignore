@@ -1,21 +1,20 @@
-﻿# Mundo e dados do servidor (cada um roda o seu, não vai pro git)
-world*/
-logs/
-crash-reports/
-cache/
-libraries/
-versions/
-*.jar
-!plugins/*.jar
-usercache.json
-banned-*.json
-ops.json
-whitelist.json
-eula.txt
+/bin/
+/target/
+/plugins/
+/sonar/
+/.settings/
+/.idea/
+/.vscode/
+/data-storage/
+/javadocs/
 
-# Build de plugins
-target/
-build/
-.gradle/
-.idea/
+dependency-reduced-pom.xml
+
+.classpath
+.factorypath
+.project
 *.iml
+*.bak
+.DS_Store
+# Servidor de teste local (Folia + plugin compilado)
+/run/
