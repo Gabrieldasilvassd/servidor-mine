@@ -1,0 +1,21 @@
+﻿# Mundo e dados do servidor (cada um roda o seu, não vai pro git)
+world*/
+logs/
+crash-reports/
+cache/
+libraries/
+versions/
+*.jar
+!plugins/*.jar
+usercache.json
+banned-*.json
+ops.json
+whitelist.json
+eula.txt
+
+# Build de plugins
+target/
+build/
+.gradle/
+.idea/
+*.iml
