@@ -277,7 +277,16 @@ public class SlimefunItem implements Placeable {
      * @return The recipe output of this {@link SlimefunItem}
      */
     public @Nonnull ItemStack getRecipeOutput() {
-        return recipeOutput != null ? recipeOutput.clone() : itemStackTemplate.clone();
+        ItemStack source = recipeOutput != null ? recipeOutput : itemStackTemplate;
+        ItemStack copy = source.clone();
+
+        // Minecraft 26.x: SlimefunItemStack.clone() returns a plain ItemStack (see there).
+        // Addons cast the recipe output to SlimefunItemStack, as on older servers, so keep that type.
+        if (source instanceof SlimefunItemStack sfStack && !(copy instanceof SlimefunItemStack)) {
+            return new SlimefunItemStack(sfStack.getItemId(), copy);
+        }
+
+        return copy;
     }
 
     /**
