@@ -5,6 +5,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 import javax.annotation.Nonnull;
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -58,7 +59,8 @@ public class ElevatorPlate extends SimpleSlimefunItem<BlockUseHandler> {
      * This is our {@link Set} of currently teleporting {@link Player Players}.
      * It is used to prevent them from triggering the {@link ElevatorPlate} they land on.
      */
-    private final Set<UUID> users = new HashSet<>();
+    // Folia: changed from several region threads at once
+    private final Set<UUID> users = ConcurrentHashMap.newKeySet();
 
     @ParametersAreNonnullByDefault
     public ElevatorPlate(ItemGroup itemGroup, SlimefunItemStack item, RecipeType recipeType, ItemStack[] recipe, ItemStack recipeOutput) {
@@ -183,7 +185,7 @@ public class ElevatorPlate extends SimpleSlimefunItem<BlockUseHandler> {
 
     @ParametersAreNonnullByDefault
     private void teleport(Player player, ElevatorFloor floor) {
-        Slimefun.runSync(() -> {
+        Slimefun.runSync(player, () -> {
             users.add(player.getUniqueId());
 
             float yaw = player.getEyeLocation().getYaw() + 180;

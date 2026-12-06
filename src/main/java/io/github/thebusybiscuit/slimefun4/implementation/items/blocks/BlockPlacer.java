@@ -240,7 +240,7 @@ public class BlockPlacer extends SlimefunItem {
     @ParametersAreNonnullByDefault
     private void schedulePlacement(Block b, Inventory inv, ItemStack item, Runnable runnable) {
         // We need to delay this due to Dispenser-Inventory synchronization issues in Spigot.
-        Slimefun.runSync(() -> {
+        Slimefun.runSync(b.getLocation(), () -> {
             // Make sure the Block has not been occupied yet
             if (b.isEmpty()) {
                 // Only remove 1 item.

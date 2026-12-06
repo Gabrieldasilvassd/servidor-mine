@@ -49,7 +49,8 @@ public class TelepositionScroll extends SimpleSlimefunItem<ItemUseHandler> {
                         yaw = yaw - 360F;
                     }
 
-                    n.teleport(new Location(n.getWorld(), n.getLocation().getX(), n.getLocation().getY(), n.getLocation().getZ(), yaw, n.getLocation().getPitch()));
+                    // Folia: no synchronous teleport
+                    n.teleportAsync(new Location(n.getWorld(), n.getLocation().getX(), n.getLocation().getY(), n.getLocation().getZ(), yaw, n.getLocation().getPitch()));
                 }
             }
         };

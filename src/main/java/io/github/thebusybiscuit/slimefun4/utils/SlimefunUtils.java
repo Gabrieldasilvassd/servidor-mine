@@ -29,8 +29,6 @@ import org.bukkit.persistence.PersistentDataType;
 
 import io.github.bakedlibs.dough.common.CommonPatterns;
 import io.github.bakedlibs.dough.items.ItemMetaSnapshot;
-import io.github.bakedlibs.dough.skins.PlayerHead;
-import io.github.bakedlibs.dough.skins.PlayerSkin;
 import io.github.thebusybiscuit.slimefun4.api.MinecraftVersion;
 import io.github.thebusybiscuit.slimefun4.api.events.SlimefunItemSpawnEvent;
 import io.github.thebusybiscuit.slimefun4.api.exceptions.PrematureCodeException;
@@ -216,6 +214,36 @@ public final class SlimefunUtils {
     }
 
     /**
+     * The display name of an {@link ItemStack}, like dough's {@code ItemUtils.getItemName}.
+     * <p>
+     * On Minecraft 26.x dough cannot read the version string ("26.3.build.30-stable") and its
+     * {@code getItemName} returns "unknown" for every item without a custom name. This falls back
+     * to the material name in words ("Diamond Sword") instead.
+     *
+     * @param item
+     *            The {@link ItemStack}
+     *
+     * @return Its name
+     */
+    public static @Nonnull String getItemName(@Nullable ItemStack item) {
+        if (item == null) {
+            return "null";
+        }
+
+        if (item.hasItemMeta() && item.getItemMeta().hasDisplayName()) {
+            return item.getItemMeta().getDisplayName();
+        }
+
+        String name = io.github.bakedlibs.dough.items.ItemUtils.getItemName(item);
+
+        if (name == null || name.equals("unknown") || name.equals("ERROR")) {
+            return ChatUtils.humanize(item.getType().name());
+        }
+
+        return name;
+    }
+
+    /**
      * This method returns an {@link ItemStack} for the given texture.
      * The result will be a Player Head with this texture.
      *
@@ -242,8 +270,7 @@ public final class SlimefunUtils {
             base64 = Base64.getEncoder().encodeToString(("{\"textures\":{\"SKIN\":{\"url\":\"http://textures.minecraft.net/texture/" + texture + "\"}}}").getBytes(StandardCharsets.UTF_8));
         }
 
-        PlayerSkin skin = PlayerSkin.fromBase64(base64);
-        return PlayerHead.getItemStack(skin);
+        return HeadUtils.getItemStack(HeadUtils.fromBase64(base64));
     }
 
     public static boolean containsSimilarItem(Inventory inventory, ItemStack item, boolean checkLore) {
@@ -559,7 +586,7 @@ public final class SlimefunUtils {
         Validate.notNull(l, "Cannot update a texture for null");
         Validate.isTrue(capacity > 0, "Capacity must be greater than zero!");
 
-        Slimefun.runSync(new CapacitorTextureUpdateTask(l, charge, capacity));
+        Slimefun.runSync(l, new CapacitorTextureUpdateTask(l, charge, capacity));
     }
 
     /**

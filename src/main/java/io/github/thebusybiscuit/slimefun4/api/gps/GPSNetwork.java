@@ -6,6 +6,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 import javax.annotation.Nonnull;
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -56,7 +57,8 @@ public class GPSNetwork {
     private final int[] border = { 0, 1, 3, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 26, 27, 35, 36, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53 };
     private final int[] inventory = { 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43 };
 
-    private final Map<UUID, Set<Location>> transmitters = new HashMap<>();
+    // Folia: changed from several region threads at once
+    private final Map<UUID, Set<Location>> transmitters = new ConcurrentHashMap<>();
     private final TeleportationManager teleportation = new TeleportationManager();
 
     private final ResourceManager resourceManager;
@@ -83,7 +85,7 @@ public class GPSNetwork {
      *            Whether that {@link GPSTransmitter} is online
      */
     public void updateTransmitter(@Nonnull Location l, @Nonnull UUID uuid, boolean online) {
-        Set<Location> set = transmitters.computeIfAbsent(uuid, id -> new HashSet<>());
+        Set<Location> set = transmitters.computeIfAbsent(uuid, id -> ConcurrentHashMap.newKeySet());
 
         if (online) {
             set.add(l);
@@ -317,7 +319,7 @@ public class GPSNetwork {
                 return;
             }
 
-            Slimefun.runSync(() -> {
+            Slimefun.runSync(p, () -> {
                 WaypointCreateEvent event = new WaypointCreateEvent(p, name, l);
                 Bukkit.getPluginManager().callEvent(event);
 

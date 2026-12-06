@@ -3,6 +3,7 @@ package io.github.thebusybiscuit.slimefun4.api.gps;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -50,7 +51,8 @@ public final class TeleportationManager {
      * This {@link Set} holds the {@link UUID} of all Players that are
      * teleporting right now.
      */
-    private final Set<UUID> teleporterUsers = new HashSet<>();
+    // Folia: changed from several region threads at once
+    private final Set<UUID> teleporterUsers = ConcurrentHashMap.newKeySet();
 
     /**
      * Opens the GUI of the teleporter and calculates the network complexity of the {@link Player}
@@ -117,7 +119,7 @@ public final class TeleportationManager {
                     index++;
                 }
 
-                Slimefun.runSync(() -> menu.open(p));
+                Slimefun.runSync(p, () -> menu.open(p));
             });
         }
     }
@@ -203,7 +205,7 @@ public final class TeleportationManager {
 
                 source.getWorld().spawnParticle(Particle.PORTAL, source, progress * 2, 0.2F, 0.8F, 0.2F);
                 SoundEffect.TELEPORT_UPDATE_SOUND.playFor(p);
-                Slimefun.runSync(() -> updateProgress(uuid, speed, progress + speed, source, destination, resistance), 10L);
+                Slimefun.runSync(p, () -> updateProgress(uuid, speed, progress + speed, source, destination, resistance), 10L);
             }
         } else {
             cancel(uuid, p);
@@ -216,7 +218,7 @@ public final class TeleportationManager {
          * This needs to run on the main Thread so we force it, as
          * the async teleportation might happen on a separate Thread.
          */
-        Slimefun.runSync(() -> {
+        Slimefun.runSync(p, () -> {
             if (success) {
                 // Apply Resistance Effect, if enabled
                 if (resistance) {

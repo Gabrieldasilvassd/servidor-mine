@@ -10,6 +10,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 
+import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 import io.github.thebusybiscuit.slimefun4.implementation.SlimefunItems;
 
 final class GrapplingHookEntity {
@@ -41,13 +42,18 @@ final class GrapplingHookEntity {
     }
 
     public void remove() {
-        if (arrow.isValid()) {
-            arrow.remove();
-        }
+        // Folia: the arrow and the bat (spawned at the player) can be in different regions,
+        // so each one is removed on its own scheduler.
+        removeOwn(arrow);
+        removeOwn(leashTarget);
+    }
 
-        if (leashTarget.isValid()) {
-            leashTarget.remove();
-        }
+    private static void removeOwn(@Nonnull Entity entity) {
+        Slimefun.runSync(entity, () -> {
+            if (entity.isValid()) {
+                entity.remove();
+            }
+        });
     }
 
 }

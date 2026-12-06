@@ -3,6 +3,7 @@ package io.github.thebusybiscuit.slimefun4.implementation.listeners;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 import javax.annotation.Nonnull;
 
@@ -33,7 +34,8 @@ import io.github.thebusybiscuit.slimefun4.implementation.items.weapons.SlimefunB
  */
 public class SlimefunBowListener implements Listener {
 
-    private final Map<UUID, SlimefunBow> projectiles = new HashMap<>();
+    // Folia: changed from several region threads at once
+    private final Map<UUID, SlimefunBow> projectiles = new ConcurrentHashMap<>();
 
     public void register(@Nonnull Slimefun plugin) {
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
@@ -63,7 +65,7 @@ public class SlimefunBowListener implements Listener {
 
     @EventHandler
     public void onArrowHit(ProjectileHitEvent e) {
-        Slimefun.runSync(() -> {
+        Slimefun.runSync(e.getEntity().getLocation(), () -> {
             if (e.getEntity().isValid() && e.getEntity() instanceof Arrow) {
                 projectiles.remove(e.getEntity().getUniqueId());
             }

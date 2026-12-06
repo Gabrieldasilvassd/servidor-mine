@@ -11,6 +11,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.logging.Level;
 
+import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import javax.annotation.ParametersAreNonnullByDefault;
 
@@ -76,7 +77,7 @@ class CargoNetworkTask implements Runnable {
             for (Map.Entry<Location, Integer> entry : inputs.entrySet()) {
                 long nodeTimestamp = System.nanoTime();
                 Location input = entry.getKey();
-                Optional<Block> attachedBlock = network.getAttachedBlock(input);
+                Optional<Block> attachedBlock = getOwnedAttachedBlock(input);
 
                 attachedBlock.ifPresent(block -> routeItems(input, block, entry.getValue(), outputs));
 
@@ -89,6 +90,19 @@ class CargoNetworkTask implements Runnable {
 
         // Submit a timings report
         Slimefun.getProfiler().closeEntry(network.getRegulator(), SlimefunItems.CARGO_MANAGER.getItem(), timestamp);
+    }
+
+    /**
+     * Folia: the block a node is attached to, but only if both the node and that block belong
+     * to the region this task runs on (the Cargo Manager's). Items only move within one region:
+     * nodes elsewhere (not merged yet, or unloaded) sit this cycle out.
+     */
+    private @Nonnull Optional<Block> getOwnedAttachedBlock(@Nonnull Location node) {
+        if (!Slimefun.isOwnedByCurrentRegion(node)) {
+            return Optional.empty();
+        }
+
+        return network.getAttachedBlock(node).filter(block -> Slimefun.isOwnedByCurrentRegion(block.getLocation()));
     }
 
     @ParametersAreNonnullByDefault
@@ -172,7 +186,7 @@ class CargoNetworkTask implements Runnable {
         }
 
         for (Location output : destinations) {
-            Optional<Block> target = network.getAttachedBlock(output);
+            Optional<Block> target = getOwnedAttachedBlock(output);
 
             if (target.isPresent()) {
                 ItemStackWrapper wrapper = ItemStackWrapper.wrap(item);

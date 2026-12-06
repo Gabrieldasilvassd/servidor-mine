@@ -1,9 +1,9 @@
 package io.github.thebusybiscuit.slimefun4.implementation.listeners;
 
-import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 import javax.annotation.Nonnull;
 
@@ -35,7 +35,8 @@ import org.bukkit.event.entity.EntityToggleGlideEvent;
  */
 public class ElytraImpactListener implements Listener {
 
-    private final Set<UUID> gliding =  new HashSet<>();
+    // Folia: touched from several region threads, so it must be thread-safe
+    private final Set<UUID> gliding = ConcurrentHashMap.newKeySet();
 
     public ElytraImpactListener(@Nonnull Slimefun plugin) {
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
@@ -49,7 +50,7 @@ public class ElytraImpactListener implements Listener {
             gliding.add(uuid);
         }
         // We tick 1 tick later because the player is being toggled of at the same tick as it takes damage.
-        Slimefun.instance().getServer().getScheduler().runTaskLater(Slimefun.instance(), gliding::clear, 1);
+        Slimefun.instance().getServer().getGlobalRegionScheduler().runDelayed(Slimefun.instance(), t -> gliding.clear(), 1);
     }
 
     @EventHandler

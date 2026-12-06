@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 
 import org.bukkit.Bukkit;
 
-import io.github.bakedlibs.dough.skins.PlayerSkin;
+import com.destroystokyo.paper.profile.ProfileProperty;
 import io.github.bakedlibs.dough.skins.UUIDLookup;
 import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 
@@ -78,7 +78,7 @@ class GitHubTask implements Runnable {
 
         if (requests >= MAX_REQUESTS_PER_MINUTE && Slimefun.instance() != null && Slimefun.instance().isEnabled()) {
             // Slow down API requests and wait a minute after more than x requests were made
-            Bukkit.getScheduler().runTaskLaterAsynchronously(Slimefun.instance(), this::grabTextures, 2 * 60 * 20L);
+            Bukkit.getAsyncScheduler().runDelayed(Slimefun.instance(), t -> grabTextures(), 2, TimeUnit.MINUTES);
         }
 
         for (GitHubConnector connector : gitHubService.getConnectors()) {
@@ -119,7 +119,7 @@ class GitHubTask implements Runnable {
 
                 // Retry after 5 minutes if it was just rate-limiting
                 if (msg != null && msg.contains("429")) {
-                    Bukkit.getScheduler().runTaskLaterAsynchronously(Slimefun.instance(), this::grabTextures, 5 * 60 * 20L);
+                    Bukkit.getAsyncScheduler().runDelayed(Slimefun.instance(), t -> grabTextures(), 5, TimeUnit.MINUTES);
                 }
 
                 return -1;
@@ -141,8 +141,10 @@ class GitHubTask implements Runnable {
         }
 
         if (uuid.isPresent()) {
-            CompletableFuture<PlayerSkin> future = PlayerSkin.fromPlayerUUID(Slimefun.instance(), uuid.get());
-            Optional<String> skin = Optional.of(future.get().getProfile().getBase64Texture());
+            // Paper's profile API (dough's PlayerSkin breaks on Minecraft 26.x). We are on an async thread, so blocking is fine.
+            com.destroystokyo.paper.profile.PlayerProfile profile = Bukkit.createProfile(uuid.get());
+            profile.complete(true);
+            Optional<String> skin = profile.getProperties().stream().filter(p -> p.getName().equals("textures")).map(ProfileProperty::getValue).findFirst();
             skins.put(contributor.getMinecraftName(), skin.orElse(""));
             return skin.orElse(null);
         } else {

@@ -24,8 +24,7 @@ import org.bukkit.potion.PotionEffectType;
 
 import io.github.bakedlibs.dough.common.CommonPatterns;
 import io.github.bakedlibs.dough.items.ItemMetaSnapshot;
-import io.github.bakedlibs.dough.skins.PlayerHead;
-import io.github.bakedlibs.dough.skins.PlayerSkin;
+import io.github.thebusybiscuit.slimefun4.utils.HeadUtils;
 import io.github.thebusybiscuit.slimefun4.api.MinecraftVersion;
 import io.github.thebusybiscuit.slimefun4.api.exceptions.PrematureCodeException;
 import io.github.thebusybiscuit.slimefun4.api.exceptions.WrongItemStackException;
@@ -287,8 +286,7 @@ public class SlimefunItemStack extends ItemStack {
             return new ItemStack(Material.PLAYER_HEAD);
         }
 
-        PlayerSkin skin = PlayerSkin.fromBase64(getTexture(id, texture));
-        return PlayerHead.getItemStack(skin);
+        return HeadUtils.getItemStack(HeadUtils.fromBase64(getTexture(id, texture)));
     }
 
     private static @Nonnull String getTexture(@Nonnull String id, @Nonnull String texture) {
@@ -307,7 +305,20 @@ public class SlimefunItemStack extends ItemStack {
 
     @Override
     public ItemStack clone() {
-        return new SlimefunItemStack(id, this);
+        ItemStack copy = super.clone();
+
+        // Older servers: super.clone() is Object.clone(), a locked SlimefunItemStack.
+        // Hand out an unlocked one, like before.
+        if (copy instanceof SlimefunItemStack) {
+            return new SlimefunItemStack(id, copy);
+        }
+
+        // Minecraft 26.x: ItemStack wraps a CraftItemStack and super.clone() is a plain copy of it.
+        // Return it as is: the ItemStack copy constructor stores item.clone() as its internal
+        // CraftItemStack, so returning a SlimefunItemStack here made new ItemStack(slimefunItem)
+        // crash with a ClassCastException as soon as it went into an inventory.
+        // (It still carries the Slimefun id in its PersistentDataContainer.)
+        return copy;
     }
 
     @Override

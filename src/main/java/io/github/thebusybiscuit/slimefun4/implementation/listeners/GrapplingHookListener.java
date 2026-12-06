@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -46,8 +47,9 @@ public class GrapplingHookListener implements Listener {
 
     private GrapplingHook grapplingHook;
 
-    private final Map<UUID, GrapplingHookEntity> activeHooks = new HashMap<>();
-    private final Set<UUID> invulnerability = new HashSet<>();
+    // Folia: changed from several region threads at once
+    private final Map<UUID, GrapplingHookEntity> activeHooks = new ConcurrentHashMap<>();
+    private final Set<UUID> invulnerability = ConcurrentHashMap.newKeySet();
 
     public void register(@Nonnull Slimefun plugin, @Nonnull GrapplingHook grapplingHook) {
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
@@ -72,7 +74,7 @@ public class GrapplingHookListener implements Listener {
             return;
         }
 
-        Slimefun.runSync(() -> {
+        Slimefun.runSync(e.getEntity().getLocation(), () -> {
             if (e.getEntity() instanceof Arrow arrow) {
                 handleGrapplingHook(arrow);
             }
@@ -159,37 +161,51 @@ public class GrapplingHookListener implements Listener {
             if (hook != null) {
                 Location target = arrow.getLocation();
                 hook.drop(target);
-
-                Vector velocity = new Vector(0.0, 0.2, 0.0);
-
-                if (player.getLocation().distance(target) < 3.0) {
-                    if (target.getY() <= player.getLocation().getY()) {
-                        velocity = target.toVector().subtract(player.getLocation().toVector());
-                    }
-                } else {
-                    Location l = player.getLocation();
-                    l.setY(l.getY() + 0.5);
-                    player.teleport(l);
-
-                    double g = -0.08;
-                    double d = target.distance(l);
-                    double t = d;
-                    double vX = (1.0 + 0.08 * t) * (target.getX() - l.getX()) / t;
-                    double vY = (1.0 + 0.04 * t) * (target.getY() - l.getY()) / t - 0.5D * g * t;
-                    double vZ = (1.0 + 0.08 * t) * (target.getZ() - l.getZ()) / t;
-
-                    velocity = player.getVelocity();
-                    velocity.setX(vX);
-                    velocity.setY(vY);
-                    velocity.setZ(vZ);
-                }
-
-                player.setVelocity(velocity);
-
                 hook.remove();
+
+                // Folia: this runs on the arrow's region, the player can be in another one
+                // (long grapple), so the pull runs on the player's own thread.
+                Slimefun.runSync(player, () -> pull(player, target));
                 Slimefun.runSync(() -> activeHooks.remove(player.getUniqueId()), 20L);
             }
         }
+    }
+
+    @ParametersAreNonnullByDefault
+    private void pull(Player player, Location target) {
+        if (!player.isValid() || !player.getWorld().equals(target.getWorld())) {
+            return;
+        }
+
+        if (player.getLocation().distance(target) < 3.0) {
+            Vector velocity = new Vector(0.0, 0.2, 0.0);
+
+            if (target.getY() <= player.getLocation().getY()) {
+                velocity = target.toVector().subtract(player.getLocation().toVector());
+            }
+
+            player.setVelocity(velocity);
+            return;
+        }
+
+        Location l = player.getLocation();
+        l.setY(l.getY() + 0.5);
+
+        double g = -0.08;
+        double d = target.distance(l);
+        double t = d;
+        double vX = (1.0 + 0.08 * t) * (target.getX() - l.getX()) / t;
+        double vY = (1.0 + 0.04 * t) * (target.getY() - l.getY()) / t - 0.5D * g * t;
+        double vZ = (1.0 + 0.08 * t) * (target.getZ() - l.getZ()) / t;
+
+        Vector velocity = player.getVelocity();
+        velocity.setX(vX);
+        velocity.setY(vY);
+        velocity.setZ(vZ);
+
+        // Folia has no synchronous teleport: lift the player first, then apply the pull
+        // (a teleport would reset the velocity), back on the player's thread.
+        player.teleportAsync(l).thenRun(() -> Slimefun.runSync(player, () -> player.setVelocity(velocity)));
     }
 
     public boolean isGrappling(@Nonnull UUID uuid) {
@@ -204,14 +220,14 @@ public class GrapplingHookListener implements Listener {
         activeHooks.put(uuid, hook);
 
         // To fix issue #253
-        Slimefun.runSync(() -> {
+        Slimefun.runSync(p, () -> {
             GrapplingHookEntity entity = activeHooks.get(uuid);
 
             if (entity != null) {
                 Slimefun.getBowListener().getProjectileData().remove(uuid);
                 entity.remove();
 
-                Slimefun.runSync(() -> {
+                Slimefun.runSync(p, () -> {
                     activeHooks.remove(uuid);
                     invulnerability.remove(uuid);
                 }, 20L);

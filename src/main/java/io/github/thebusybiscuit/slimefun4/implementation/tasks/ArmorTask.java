@@ -112,7 +112,7 @@ public class ArmorTask implements Runnable {
             }
 
             if (item != null && armorpiece.getItem().isPresent()) {
-                Slimefun.runSync(() -> {
+                Slimefun.runSync(p, () -> {
                     SlimefunArmorPiece slimefunArmor = armorpiece.getItem().get();
 
                     if (slimefunArmor.canUse(p, true)) {
@@ -174,7 +174,7 @@ public class ArmorTask implements Runnable {
                 // If the item is enabled in the world, then make radioactivity do its job
                 Slimefun.getLocalization().sendMessage(p, "messages.radiation");
 
-                Slimefun.runSync(() -> {
+                Slimefun.runSync(p, () -> {
                     p.addPotionEffects(radiationEffects);
 
                     // if radioactive fire is enabled, set them on fire

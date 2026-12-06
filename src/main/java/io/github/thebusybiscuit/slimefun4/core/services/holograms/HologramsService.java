@@ -1,9 +1,9 @@
 package io.github.thebusybiscuit.slimefun4.core.services.holograms;
 
 import java.util.Collection;
-import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 import java.util.logging.Level;
 
@@ -66,7 +66,7 @@ public class HologramsService {
     /**
      * Our cache to save {@link Entity} lookups
      */
-    private final Map<BlockPosition, Hologram> cache = new HashMap<>();
+    private final Map<BlockPosition, Hologram> cache = new ConcurrentHashMap<>();
 
     /**
      * This constructs a new {@link HologramsService}.
@@ -86,7 +86,7 @@ public class HologramsService {
      * purge-task.
      */
     public void start() {
-        plugin.getServer().getScheduler().scheduleSyncRepeatingTask(plugin, this::purge, PURGE_RATE, PURGE_RATE);
+        plugin.getServer().getGlobalRegionScheduler().runAtFixedRate(plugin, t -> purge(), PURGE_RATE, PURGE_RATE);
     }
 
     /**
@@ -265,10 +265,10 @@ public class HologramsService {
             }
         };
 
-        if (Bukkit.isPrimaryThread()) {
+        if (Bukkit.isOwnedByCurrentRegion(loc)) {
             runnable.run();
         } else {
-            Slimefun.runSync(runnable);
+            Slimefun.runSync(loc, runnable);
         }
     }
 
@@ -286,7 +286,7 @@ public class HologramsService {
     public boolean removeHologram(@Nonnull Location loc) {
         Validate.notNull(loc, "Location cannot be null");
 
-        if (Bukkit.isPrimaryThread()) {
+        if (Bukkit.isOwnedByCurrentRegion(loc)) {
             try {
                 Hologram hologram = getHologram(loc, false);
 

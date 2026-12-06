@@ -146,7 +146,7 @@ public class AncientPedestal extends SimpleSlimefunItem<BlockDispenseHandler> im
         im.setDisplayName(null);
         stack.setItemMeta(im);
 
-        if (customName == null || !customName.equals(ItemUtils.getItemName(stack))) {
+        if (customName == null || !customName.equals(SlimefunUtils.getItemName(stack))) {
             im.setDisplayName(customName);
             stack.setItemMeta(im);
         }
@@ -161,7 +161,7 @@ public class AncientPedestal extends SimpleSlimefunItem<BlockDispenseHandler> im
         displayItem.setAmount(1);
 
         // Get the display name of the original Item in the Player's hand
-        String nametag = ItemUtils.getItemName(hand);
+        String nametag = SlimefunUtils.getItemName(hand);
 
         if (p.getGameMode() != GameMode.CREATIVE) {
             ItemUtils.consumeItem(hand, false);

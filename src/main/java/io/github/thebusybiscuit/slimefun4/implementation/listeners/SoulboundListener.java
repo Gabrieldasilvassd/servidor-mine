@@ -3,6 +3,7 @@ package io.github.thebusybiscuit.slimefun4.implementation.listeners;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 import javax.annotation.Nonnull;
 
@@ -27,7 +28,8 @@ import io.github.thebusybiscuit.slimefun4.utils.SlimefunUtils;
  */
 public class SoulboundListener implements Listener {
 
-    private final Map<UUID, Map<Integer, ItemStack>> soulbound = new HashMap<>();
+    // Folia: changed from several region threads at once
+    private final Map<UUID, Map<Integer, ItemStack>> soulbound = new ConcurrentHashMap<>();
 
     public SoulboundListener(@Nonnull Slimefun plugin) {
         plugin.getServer().getPluginManager().registerEvents(this, plugin);

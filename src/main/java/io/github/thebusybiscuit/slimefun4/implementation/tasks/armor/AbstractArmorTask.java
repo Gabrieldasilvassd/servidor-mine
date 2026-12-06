@@ -1,5 +1,6 @@
 package io.github.thebusybiscuit.slimefun4.implementation.tasks.armor;
 
+import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 
 import javax.annotation.Nonnull;
@@ -28,11 +29,15 @@ public abstract class AbstractArmorTask implements Runnable {
     @Override
     public final void run() {
         for (Player p : Bukkit.getOnlinePlayers()) {
-            if (!p.isValid() || p.isDead()) {
-                continue;
-            }
+            // Folia: this timer is async; each player's armor, inventory and the light around
+            // them are read on that player's own thread.
+            Slimefun.runSync(p, () -> {
+                if (!p.isValid() || p.isDead()) {
+                    return;
+                }
 
-            PlayerProfile.get(p, profile -> onPlayerTick(p, profile));
+                PlayerProfile.get(p, profile -> onPlayerTick(p, profile));
+            });
         }
 
         onTick();
@@ -54,7 +59,8 @@ public abstract class AbstractArmorTask implements Runnable {
             plugin.getLogger().log(Level.WARNING, "The interval for {0} is misconfigured! Received {1}, expected at least 1.", new Object[] { getClass().getSimpleName(), tickInterval });
         }
 
-        plugin.getServer().getScheduler().runTaskTimerAsynchronously(plugin, this, 0L, tickInterval);
+        // 1 tick = 50 ms
+        plugin.getServer().getAsyncScheduler().runAtFixedRate(plugin, t -> run(), 50L, tickInterval * 50L, TimeUnit.MILLISECONDS);
     }
 
     /**

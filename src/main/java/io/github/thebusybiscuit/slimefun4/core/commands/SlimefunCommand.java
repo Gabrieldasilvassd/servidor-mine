@@ -5,6 +5,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import java.util.concurrent.ConcurrentHashMap;
 
 import javax.annotation.Nonnull;
 
@@ -31,7 +32,8 @@ public class SlimefunCommand implements CommandExecutor, Listener {
     private boolean registered = false;
     private final Slimefun plugin;
     private final List<SubCommand> commands = new LinkedList<>();
-    private final Map<SubCommand, Integer> commandUsage = new HashMap<>();
+    // Folia: changed from several region threads at once
+    private final Map<SubCommand, Integer> commandUsage = new ConcurrentHashMap<>();
 
     /**
      * Creates a new instance of {@link SlimefunCommand}

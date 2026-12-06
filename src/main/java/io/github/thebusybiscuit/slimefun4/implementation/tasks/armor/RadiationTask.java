@@ -24,6 +24,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * The {@link RadiationTask} handles radioactivity for
@@ -34,7 +35,8 @@ import java.util.UUID;
 public class RadiationTask extends AbstractArmorTask {
 
     private static final int GRACE_PERIOD_DURATION = Slimefun.getCfg().getInt("options.radiation-grace-period");
-    private static final Map<UUID, Long> ACTIVE_GRACE_PERIODS = new HashMap<>();
+    // Folia: changed from several region threads at once
+    private static final Map<UUID, Long> ACTIVE_GRACE_PERIODS = new ConcurrentHashMap<>();
 
     private final RadiationSymptom[] symptoms = RadiationSymptom.values();
 
@@ -73,7 +75,7 @@ public class RadiationTask extends AbstractArmorTask {
 
             int exposureLevelAfter = RadiationUtils.getExposure(p);
 
-            Slimefun.runSync(() -> {
+            Slimefun.runSync(p, () -> {
                 RadiationDamageEvent event = new RadiationDamageEvent(p, exposureLevelAfter);
                 Bukkit.getPluginManager().callEvent(event);
 

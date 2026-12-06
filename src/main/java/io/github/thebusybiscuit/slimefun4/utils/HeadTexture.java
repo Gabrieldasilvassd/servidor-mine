@@ -163,8 +163,21 @@ public enum HeadTexture {
         return SlimefunUtils.getCustomHead(getTexture());
     }
 
+    /**
+     * @deprecated Breaks on Minecraft 26.x (dough's GameProfile subclass). Use {@link #getAsProfile()}.
+     */
+    @Deprecated
     public @Nonnull PlayerSkin getAsSkin() {
         return PlayerSkin.fromHashCode(texture);
+    }
+
+    /**
+     * This returns a {@link org.bukkit.profile.PlayerProfile} with this texture, for {@link HeadUtils}.
+     *
+     * @return A profile with this head texture
+     */
+    public @Nonnull org.bukkit.profile.PlayerProfile getAsProfile() {
+        return HeadUtils.fromHash(texture);
     }
 
 }

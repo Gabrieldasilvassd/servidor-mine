@@ -4,6 +4,7 @@ import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 import javax.annotation.Nonnull;
 
@@ -37,7 +38,20 @@ public class BlockInfoConfig extends Config {
 
     public BlockInfoConfig(Map<String, String> data) {
         super(null, null);
-        this.data = data;
+
+        // Folia: a block's data is written by its region (ticker, events), by the energy network
+        // of a regulator (charges) and read by the async auto-save, so it must be thread-safe.
+        // ConcurrentHashMap rejects null values; setValue(path, null) already removes instead.
+        this.data = new ConcurrentHashMap<>();
+
+        // EmptyBlockData passes null on purpose
+        if (data != null) {
+            data.forEach((key, value) -> {
+                if (key != null && value != null) {
+                    this.data.put(key, value);
+                }
+            });
+        }
     }
 
     @Nonnull
