@@ -14,17 +14,22 @@ Port do [Slimefun 4](https://github.com/Slimefun/Slimefun4) para servidores **Fo
 | 3 | Máquinas ticando na região certa | ✅ Feita e testada |
 | 4 | Redes de energia e cargo entre regiões | ✅ Feita e testada |
 | 5 | Dados compartilhados seguros entre threads | ✅ Feita e testada |
-| 6 | Teste jogando (guia, máquinas, cargo com itens) | ⬜ A fazer |
+| 6 | Teste jogando (menus, guia, mochila, gancho) | 🔄 Máquinas e cargo testados sem jogador; falta alguém jogar |
 
 **✅ Funciona** (testado em servidor Folia de verdade)
 - Liga sem erros no **Folia 26.3** (Java 25) e no **Folia 1.21.11** (Java 21)
 - Todos os 555 itens e 258 pesquisas carregam
 - Redes de energia e cargo ticando, inclusive esticadas entre duas regiões
 - Dados dos blocos, jogadores e máquinas seguros com várias regiões ao mesmo tempo
-- 1785 testes automáticos passando
+- Máquinas trabalhando de verdade: minério → Fornalha Elétrica → cargo → Pulverizadora, 16 de 16 itens, no 26.3 e no 1.21.11
+- Estresse: 12 máquinas em 3 regiões em paralelo, sem perder item
+- Auto-save a cada minuto com tudo rodando
+- Comandos `/sf` pelo console (help, versions, timings, debug, give, stats...)
+- 1786 testes automáticos passando
 
 **⚠️ Ainda não funciona / não testado**
-- Ninguém entrou para jogar ainda: menus, máquinas com inventário e itens no cargo sem teste
+- Ninguém entrou para jogar ainda: menus abertos na mão, guia, mochila, gancho, armaduras
+- Aviso `[dough: items] Failed to detect items nbt methods` uma vez ao ligar na 26.x (não quebra nada)
 - Addons do Slimefun: não testados, a maioria deve quebrar na 26.x
 - Build automático no GitHub (aba Actions) parado: conta com pendência de cobrança
 
