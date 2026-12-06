@@ -6,7 +6,7 @@ e o que mudou. Fontes originais: [wiki oficial de addons](https://github.com/Sli
 
 ## 📊 Progresso
 
-**`█████████░░░░░░░░░░░` 12 de 28 (43%)** · 2 em andamento
+**`██████████░░░░░░░░░░` 14 de 28 (50%)** · 1 em andamento
 
 **Bibliotecas portadas:** [InfinityLib](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/libs/InfinityLib/ORIGEM.md) (usada por SimpleUtils, FoxyMachines e InfinityExpansion). · atualizado em 06/12/2026
 
@@ -34,7 +34,7 @@ e o que mudou. Fontes originais: [wiki oficial de addons](https://github.com/Sli
 | 12 | FastMachines | ybw0014 | [GitHub](https://github.com/ybw0014/FastMachines) | [Drake](https://github.com/SlimefunNewHorizons/FastMachines-drake) | ⬜ | | em Kotlin + Gradle, usa GuizhanLib; vai junto com o MobCapturer |
 | 13 | TranscEndence | Sfiguz | [GitHub](https://github.com/Sfiguz7/TranscEndence) | [Drake](https://github.com/SlimefunNewHorizons/TranscEndence-drake) | ✅ | | 12 pontos de scheduler portados ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/TranscEndence/ORIGEM.md)) |
 | 14 | LiteXpansion | J3fftw1, Walshy | [GitHub](https://github.com/Slimefun-Addon-Community/LiteXpansion) | [Drake](https://github.com/SlimefunNewHorizons/LiteXpansion-drake) | ✅ | | ExtraUtils embutida ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/LiteXpansion/ORIGEM.md)) |
-| 15 | FoxyMachines | GallowsDove | [GitHub](https://github.com/GallowsDove/FoxyMachines) | [Drake](https://github.com/SlimefunNewHorizons/FoxyMachines-drake) | 🔄 | | InfinityLib pronta, falta portar o addon; revisar `RustNativeBridge` (código nativo da DrakesCraft) ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/FoxyMachines/ORIGEM.md)) |
+| 15 | FoxyMachines | GallowsDove | [GitHub](https://github.com/GallowsDove/FoxyMachines) | [Drake](https://github.com/SlimefunNewHorizons/FoxyMachines-drake) | ✅ | | InfinityLib embutida; tarefas por entidade/jogador; `RustNativeBridge` removido (código morto) ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/FoxyMachines/ORIGEM.md)) |
 | 16 | FluffyMachines | NCBPFluffyBear | [GitHub](https://github.com/NCBPFluffyBear/FluffyMachines) | [Drake](https://github.com/SlimefunNewHorizons/FluffyMachines-drake) + referência Folia: [Allync](https://github.com/AllyncID/FluffyMachines-Folia) | ⬜ | | |
 | 17 | GeneticChickengineering-Reborn | kii-chan-reloaded, ybw0014 | [GitHub](https://github.com/ybw0014/GeneticChickengineering-Reborn) | [Drake](https://github.com/SlimefunNewHorizons/GeneticChickengineering-Reborn-drake) + referência Folia: [Allync](https://github.com/AllyncID/GeneticChickenEngineering-Folia) | ⬜ | | |
 | 18 | FNAmplifications | FN_FAL113 | [GitHub](https://github.com/FN-FAL113/FN-FAL-s-Amplifications) | [Drake](https://github.com/SlimefunNewHorizons/FN-FAL-s-Amplifications-drake) | ⬜ | | |
@@ -44,7 +44,7 @@ e o que mudou. Fontes originais: [wiki oficial de addons](https://github.com/Sli
 | 22 | DynaTech | ProfElements | [GitHub](https://github.com/ProfElements/DynaTech) | [Drake](https://github.com/SlimefunNewHorizons/DynaTech-drake) + referência Folia: [Allync](https://github.com/AllyncID/DynaTech-Folia) | ⬜ | | MIT |
 | 23 | Supreme | RelativoBR | [GitHub](https://github.com/RelativoBR/Supreme) | [Drake](https://github.com/SlimefunNewHorizons/Supreme-Drake) + referência Folia: [Allync](https://github.com/AllyncID/Supreme-Folia) | ⬜ | | grande |
 | 24 | ElementManipulation | lucasGithuber | [GitHub](https://github.com/lucasGithuber/Element-Manipulation) | só o original | ⬜ | | sem port 26.x pronto em lugar nenhum |
-| 25 | InfinityExpansion 2.0 | Mooy1 | [GitHub](https://github.com/Mooy1/InfinityExpansion) | [Drake](https://github.com/SlimefunNewHorizons/InfinityExpansion-drake) | ⬜ | | grande; usa InfinityLib |
+| 25 | InfinityExpansion 2.0 | Mooy1 | [GitHub](https://github.com/Mooy1/InfinityExpansion) | [Drake](https://github.com/SlimefunNewHorizons/InfinityExpansion-drake) | ✅ | | InfinityLib embutida; reator e mesa infinita nos schedulers certos ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/InfinityExpansion/ORIGEM.md)) |
 | 26 | SlimeTinker | Sefiraat | [GitHub](https://github.com/Sefiraat/SlimeTinker) | [Drake](https://github.com/SlimefunNewHorizons/SlimeTinker-drake) | ⬜ | | grande |
 | 27 | Networks | Sefiraat | [GitHub](https://github.com/Sefiraat/Networks) | [Drake](https://github.com/SlimefunNewHorizons/NetworksV6-drake) + referência Folia: [Allync](https://github.com/AllyncID/Networks-Folia) | ⬜ | | o maior; mexe muito em cargo/inventários |
 | 28 | DracFun | Phoenix | só [Modrinth](https://modrinth.com/plugin/dracfun) | — | ⚠️ | | sem código-fonte público encontrado |
@@ -66,4 +66,4 @@ para Minecraft 26.x no Paper (sem Folia). *Allync* = [AllyncID](https://github.c
 
 **Atalho:** os passos 2, 4 e 5 o script `tools/preparar-addon.ps1 -Nome <Nome>` faz sozinho, e no fim lista as linhas do passo 3. Ele também troca `ItemUtils.getItemName` (dough, devolve "unknown" na 26.x) por `SlimefunUtils.getItemName` e as cabeças `PlayerHead`/`PlayerSkin` da dough pelo `HeadUtils`.
 
-**Teste dos 12 juntos (06/12/2026):** Folia 26.3 com SlimyTreeTaps, SoulJars, ElectricSpawners, SFCalc, HotbarPets, ExtraTools, Liquid, FlowerPower, SlimeHUD, TranscEndence, LiteXpansion e SimpleUtils: **402 itens** registrados, sem erros.
+**Teste dos 14 juntos (06/12/2026):** Folia 26.3 com SlimyTreeTaps, SoulJars, ElectricSpawners, SFCalc, HotbarPets, ExtraTools, Liquid, FlowerPower, SlimeHUD, TranscEndence, LiteXpansion, SimpleUtils, FoxyMachines e InfinityExpansion: **1579 itens e 348 pesquisas** carregados (Slimefun + addons), sem erros.
