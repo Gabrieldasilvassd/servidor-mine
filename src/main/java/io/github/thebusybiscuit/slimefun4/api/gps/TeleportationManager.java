@@ -3,6 +3,7 @@ package io.github.thebusybiscuit.slimefun4.api.gps;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -50,7 +51,8 @@ public final class TeleportationManager {
      * This {@link Set} holds the {@link UUID} of all Players that are
      * teleporting right now.
      */
-    private final Set<UUID> teleporterUsers = new HashSet<>();
+    // Folia: changed from several region threads at once
+    private final Set<UUID> teleporterUsers = ConcurrentHashMap.newKeySet();
 
     /**
      * Opens the GUI of the teleporter and calculates the network complexity of the {@link Player}

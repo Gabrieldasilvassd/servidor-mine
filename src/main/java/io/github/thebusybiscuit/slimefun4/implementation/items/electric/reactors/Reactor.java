@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.ConcurrentHashMap;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -75,7 +76,8 @@ public abstract class Reactor extends AbstractEnergyProvider implements Hologram
     // No coolant border
     private static final int[] border_4 = { 25, 34, 43 };
 
-    private final Set<Location> explosionsQueue = new HashSet<>();
+    // Folia: changed from several region threads at once
+    private final Set<Location> explosionsQueue = ConcurrentHashMap.newKeySet();
     private final MachineProcessor<FuelOperation> processor = new MachineProcessor<>(this);
 
     @ParametersAreNonnullByDefault

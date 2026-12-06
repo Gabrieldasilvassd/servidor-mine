@@ -7,6 +7,8 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import javax.annotation.Nonnull;
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -58,10 +60,11 @@ public class AncientAltarListener implements Listener {
     private AncientAltar altarItem;
     private AncientPedestal pedestalItem;
 
-    private final Set<Location> altarsInUse = new HashSet<>();
+    // Folia: changed from several region threads at once
+    private final Set<Location> altarsInUse = ConcurrentHashMap.newKeySet();
 
-    private final List<Block> altars = new ArrayList<>();
-    private final Set<UUID> removedItems = new HashSet<>();
+    private final List<Block> altars = new CopyOnWriteArrayList<>();
+    private final Set<UUID> removedItems = ConcurrentHashMap.newKeySet();
 
     @ParametersAreNonnullByDefault
     public AncientAltarListener(Slimefun plugin, AncientAltar altar, AncientPedestal pedestal) {

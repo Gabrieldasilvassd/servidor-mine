@@ -95,6 +95,25 @@ O Slimefun oficial não roda na 1.21 nem na 26.x. O que mudou:
   antigo: o Folia **não derruba** leituras de bloco de outra região, ele só não garante que
   o dado esteja certo. A proteção evita esse dado errado (corrida), não um crash visível.
 
+**Etapa 5 — dados compartilhados seguros entre threads — feita.**
+No Folia, eventos e tarefas de regiões diferentes rodam ao mesmo tempo. Viraram concorrentes
+(`ConcurrentHashMap`, `ConcurrentHashMap.newKeySet()`, `CopyOnWriteArrayList`) as coleções que
+**mudam durante o jogo**:
+- `BlockInfoConfig` (dados de cada bloco: escritos pelo tick, pela rede de energia e lidos pelo
+  auto-save async) e `SlimefunRegistry.chunks` (dados por chunk).
+- Jogadores/entidades em uso: `GPSNetwork`, `TeleportationManager`, `ElevatorPlate`,
+  `ClimbingPick`, `BackpackListener`, `SoulboundListener`, `GrapplingHookListener`,
+  `SlimefunBowListener`, `RadiationTask`, `SlimefunCommand` (uso de comandos).
+- Máquinas: `Reactor` (fila de explosões), `IndustrialMiner` (mineradoras ativas),
+  `AncientAltarListener` (altares em uso, itens removidos).
+- **Não** mexi nas coleções preenchidas só na inicialização e depois só lidas (registro de
+  itens, receitas, combustíveis, configurações): são seguras como estão.
+- Os contadores de alterações do `BlockStorage` (`changes`, `chunkChanges`) seguem `int`:
+  no pior caso uma alteração é contada no ciclo seguinte, sem perder dados.
+- O `BlockStorage` em si já usava `ConcurrentHashMap` (o Slimefun já tinha threads async).
+- Teste real (Folia 26.3): mesmo mundo da etapa 4 (185 blocos, duas regiões), sem erros,
+  e o desligamento salvou os dados dos blocos normalmente.
+
 Ainda **não** testado com jogador entrando, máquinas com inventário ou itens passando no cargo.
 
 **Pendências conhecidas (próximas etapas)**

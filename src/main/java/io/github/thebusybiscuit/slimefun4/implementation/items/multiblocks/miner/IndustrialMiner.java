@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.ConcurrentHashMap;
 
 import javax.annotation.Nonnull;
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -49,7 +50,8 @@ import me.mrCookieSlime.Slimefun.Objects.SlimefunItem.abstractItems.MachineFuel;
  */
 public class IndustrialMiner extends MultiBlockMachine {
 
-    protected final Map<Location, MiningTask> activeMiners = new HashMap<>();
+    // Folia: changed from several region threads at once
+    protected final Map<Location, MiningTask> activeMiners = new ConcurrentHashMap<>();
     protected final List<MachineFuel> fuelTypes = new ArrayList<>();
 
     private final OreDictionary oreDictionary;
