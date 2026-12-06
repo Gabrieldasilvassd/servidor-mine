@@ -89,7 +89,8 @@ public final class Sieve extends MultiBlockMachine {
 
         ItemStack output = item.clone();
 
-        Scheduler.run(40, () -> {
+        // servidor-mine (Folia): mexe no bloco, roda na regiao dele
+        Scheduler.run(40, b, () -> {
             Optional<Inventory> outputChest = OutputChest.findOutputChestFor(b.getRelative(BlockFace.DOWN), output);
             if (outputChest.isPresent()) {
                 outputChest.get().addItem(output);

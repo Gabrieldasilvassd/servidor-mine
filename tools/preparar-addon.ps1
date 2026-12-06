@@ -18,7 +18,9 @@ param(
     [Parameter(Mandatory)][string]$Nome,
     [string]$Versao = '1.0.0-folia',
     # Dependências extras de compilação (provided), ex.: 'com.google.code.gson:gson:2.11.0'
-    [string[]]$Extras = @()
+    [string[]]$Extras = @(),
+    # Embute a InfinityLib (libs/InfinityLib, mvn install) renomeada para <pacote do addon>.infinitylib
+    [switch]$InfinityLib
 )
 
 $ErrorActionPreference = 'Stop'
@@ -59,6 +61,38 @@ import io.github.thebusybiscuit.slimefun4.utils.SlimefunUtils;
 }
 
 # 2. pom.xml
+$shadeDep = ''
+$shadeBuild = ''
+if ($InfinityLib) {
+    $main = (Select-String "$dir\src\main\resources\plugin.yml" -Pattern '^main:\s*([\w.]+)').Matches[0].Groups[1].Value
+    $pkg = $main.Substring(0, $main.LastIndexOf('.'))
+    $shadeDep = "        <dependency><groupId>servidor-mine.libs</groupId><artifactId>infinitylib</artifactId><version>1.3.11-folia</version><scope>compile</scope></dependency>"
+    $shadeBuild = @"
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals><goal>shade</goal></goals>
+                        <configuration>
+                            <createDependencyReducedPom>false</createDependencyReducedPom>
+                            <relocations>
+                                <relocation>
+                                    <pattern>dev.drake.infinitylib</pattern>
+                                    <shadedPattern>$pkg.infinitylib</shadedPattern>
+                                </relocation>
+                            </relocations>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+"@
+    Write-Host "InfinityLib embutida em $pkg.infinitylib"
+}
 $extrasXml = ($Extras | ForEach-Object {
     $g, $a, $v = $_ -split ':'
     "        <dependency><groupId>$g</groupId><artifactId>$a</artifactId><version>$v</version><scope>provided</scope></dependency>"
@@ -105,6 +139,7 @@ $pom = @"
             </exclusions>
         </dependency>
 $extrasXml
+$shadeDep
     </dependencies>
 
     <build>
@@ -115,7 +150,7 @@ $extrasXml
                 <filtering>true</filtering>
             </resource>
         </resources>
-    </build>
+$shadeBuild    </build>
 </project>
 "@
 [IO.File]::WriteAllText("$dir\pom.xml", $pom, $utf8)

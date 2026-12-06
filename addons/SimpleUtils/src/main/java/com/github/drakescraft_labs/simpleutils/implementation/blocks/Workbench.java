@@ -221,7 +221,8 @@ public final class Workbench extends MenuBlock implements Listener {
     }
 
     private void refreshOutput(@Nonnull BlockMenu menu, Player p) {
-        Scheduler.run(() -> {
+        // servidor-mine (Folia): menu do bloco, na regiao dele
+        Scheduler.run(menu.getLocation(), () -> {
             ItemStack[] input = new ItemStack[9];
             for (int i = 0 ; i < INPUT_SLOTS.length ; i++) {
                 input[i] = menu.getItemInSlot(INPUT_SLOTS[i]);

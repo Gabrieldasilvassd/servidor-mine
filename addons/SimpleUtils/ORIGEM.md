@@ -9,8 +9,11 @@
 ## O que mudou aqui
 - Compila contra o **nosso Slimefun** (`com.github.slimefun:Slimefun:4.9-UNOFFICIAL`); `plugin.yml` com `folia-supported: true`.
 - Sem auto-updater e sem bStats; removido `src/test`.
-- **Ainda não compila**: depende da **InfinityLib** (`dev.drake.infinitylib`), a mesma biblioteca do InfinityExpansion. Ela será portada para o Folia uma vez e usada nos dois.
-- Elevator: o teleporte ainda é síncrono, falta trocar por `teleportAsync`.
+- **InfinityLib** embutida e renomeada (`...simpleutils.infinitylib`), a partir de `libs/InfinityLib` (portada para Folia).
+- Sieve: o item sai depois de 2 s pelo scheduler da região do bloco.
+- Workbench: atualização do menu na região do bloco.
+- Elevator: `teleportAsync`.
+- Compila com Lombok.
 
 ## Compilar
 ```powershell
@@ -20,4 +23,4 @@ mvn package
 ```
 
 ## Testado
-Folia 26.3 (Java 25), 06/12/2026, junto com os outros 8 addons portados (300 itens no total): 🔄 em andamento: aguardando a InfinityLib. Ainda não testado jogando.
+Folia 26.3 (Java 25), 06/12/2026, junto com os outros 11 addons portados (402 itens no total): ✅. Ainda não testado jogando.
