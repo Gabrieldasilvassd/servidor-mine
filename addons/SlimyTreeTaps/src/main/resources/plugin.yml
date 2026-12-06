@@ -1,0 +1,13 @@
+name: SlimyTreeTaps
+version: ${project.version}
+author: TheBusyBiscuit
+description: A Slimefun4 Addon that adds an alternative way of getting plastic - Through rubber from trees.
+website: https://github.com/TheBusyBiscuit/SlimyTreeTaps
+
+main: com.github.drakescraft_labs.slimytreetaps.TreeTaps
+depend: [Slimefun]
+
+api-version: "1.21"
+
+# servidor-mine: roda no Folia (sem BukkitScheduler; teleporte e inventario na thread do jogador)
+folia-supported: true

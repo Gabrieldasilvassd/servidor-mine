@@ -48,7 +48,7 @@ if ((Get-FileHash "$run\folia.jar" -Algorithm SHA256).Hash.ToLower() -ne $dl.che
 
 # Rodar o servidor implica aceitar a EULA do Minecraft: https://aka.ms/MinecraftEULA
 'eula=true' | Out-File -Encoding ascii "$run\eula.txt"
-"motd=Slimefun teste`nlevel-type=minecraft\:flat`nspawn-protection=0" | Out-File -Encoding ascii "$run\server.properties"
+"motd=Slimefun teste`nlevel-type=minecraft\:flat`nspawn-protection=0`n# porta propria: nao briga com um servidor de jogo ja aberto na 25565`nserver-port=25570" | Out-File -Encoding ascii "$run\server.properties"
 Copy-Item $jar.FullName "$run\plugins\Slimefun.jar"
 $cfg = (Get-Content "$raiz\src\main\resources\config.yml" -Raw).Replace('auto-save-delay-in-minutes: 10', 'auto-save-delay-in-minutes: 1')
 [IO.File]::WriteAllText("$run\plugins\Slimefun\config.yml", $cfg)
