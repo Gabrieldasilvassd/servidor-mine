@@ -305,9 +305,20 @@ public class SlimefunItemStack extends ItemStack {
 
     @Override
     public ItemStack clone() {
-        // super.clone(), not "this": since Minecraft 26.x the ItemStack copy constructor calls
-        // item.clone(), so passing "this" would call this method again forever (StackOverflowError).
-        return new SlimefunItemStack(id, super.clone());
+        ItemStack copy = super.clone();
+
+        // Older servers: super.clone() is Object.clone(), a locked SlimefunItemStack.
+        // Hand out an unlocked one, like before.
+        if (copy instanceof SlimefunItemStack) {
+            return new SlimefunItemStack(id, copy);
+        }
+
+        // Minecraft 26.x: ItemStack wraps a CraftItemStack and super.clone() is a plain copy of it.
+        // Return it as is: the ItemStack copy constructor stores item.clone() as its internal
+        // CraftItemStack, so returning a SlimefunItemStack here made new ItemStack(slimefunItem)
+        // crash with a ClassCastException as soon as it went into an inventory.
+        // (It still carries the Slimefun id in its PersistentDataContainer.)
+        return copy;
     }
 
     @Override
