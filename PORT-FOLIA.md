@@ -67,12 +67,22 @@ O Slimefun oficial não roda na 1.21 nem na 26.x. O que mudou:
 | Folia 26.3 (build 30) | 25 | ✅ liga sem erros, todos os itens carregados |
 | Folia 1.21.11 (build 14) | 21 | ✅ liga sem erros |
 
-Ainda **não** testado com jogador entrando, máquinas ticando ou redes de energia/cargo.
+**Etapa 3 — `TickerTask` por região — feita.**
+- O laço continua numa thread async, mas só decide **o que** tica (lê os dados, chama
+  `update()`/`uniqueTick()` uma vez por ciclo, como antes).
+- O `tick()` de cada bloco roda **na região dona do chunk**, uma tarefa por chunk, inclusive
+  o dos tickers "assíncronos", que antes mexiam no mundo fora de qualquer região.
+- Efeito colateral: no **Paper** comum (sem Folia), a "região" é a thread principal, então os
+  tickers assíncronos passam a rodar nela. Se um dia o jar for usado no Paper, rever.
+- Teste real (Folia 26.3): rede de energia (regulador, conector, gerador solar, capacitor) e
+  cargo (gerenciador e nó) colocados num chunk; `/sf timings` mostrou o regulador e o
+  gerenciador ticando na região (0,38 ms), 45 s sem erros. Os blocos foram plantados direto em
+  `data-storage/Slimefun/stored-blocks/world/*.sfb` + `setblock`, sem jogador.
+
+Ainda **não** testado com jogador entrando, máquinas com inventário ou itens passando no cargo.
 
 **Pendências conhecidas (próximas etapas)**
 - Testar jogando: entrar, abrir o guia, montar máquinas, energia e cargo.
-- `TickerTask`: o laço continua numa thread async. Tickers síncronos já rodam na
-  região certa; os **assíncronos** ainda mexem em blocos fora da região (etapa 3).
 - `CargoNet` e `Network.display` rodam na região do regulador, mas a rede pode ter
   nós em outras regiões (etapa 4).
 - Coleções compartilhadas que agora são acessadas de várias threads e ainda não são

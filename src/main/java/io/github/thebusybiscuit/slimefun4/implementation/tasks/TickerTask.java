@@ -1,10 +1,12 @@
 package io.github.thebusybiscuit.slimefun4.implementation.tasks;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -12,6 +14,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 import javax.annotation.ParametersAreNonnullByDefault;
 
 import org.apache.commons.lang.Validate;
@@ -132,51 +135,62 @@ public class TickerTask implements Runnable {
         }
     }
 
+    /**
+     * Folia: this loop runs on an async thread and only decides what ticks (reads the data,
+     * calls update()/uniqueTick() once per cycle, as before). The tick itself, which touches
+     * the world, runs on the region that owns the chunk: one task per chunk.
+     * This applies to "asynchronous" tickers too, which used to touch blocks off-thread.
+     */
     @ParametersAreNonnullByDefault
     private void tickChunk(ChunkPosition chunk, Set<BlockTicker> tickers, Set<Location> locations) {
         try {
             // Only continue if the Chunk is actually loaded
-            if (chunk.isLoaded()) {
-                for (Location l : locations) {
-                    tickLocation(tickers, l);
+            if (!chunk.isLoaded()) {
+                return;
+            }
+
+            List<Runnable> work = new ArrayList<>(locations.size());
+            Location anchor = null;
+
+            for (Location l : locations) {
+                Runnable task = prepareLocation(tickers, l);
+
+                if (task != null) {
+                    work.add(task);
+                    anchor = l;
                 }
+            }
+
+            if (anchor != null) {
+                Slimefun.getProfiler().scheduleEntries(work.size());
+                Slimefun.runSync(anchor, () -> work.forEach(Runnable::run));
             }
         } catch (ArrayIndexOutOfBoundsException | NumberFormatException x) {
             Slimefun.logger().log(Level.SEVERE, x, () -> "An Exception has occurred while trying to resolve Chunk: " + chunk);
         }
     }
 
-    private void tickLocation(@Nonnull Set<BlockTicker> tickers, @Nonnull Location l) {
+    /**
+     * Runs the per-cycle part of a ticker here and returns the tick itself, to run on the
+     * block's region. Returns null if nothing ticks at this location.
+     */
+    private @Nullable Runnable prepareLocation(@Nonnull Set<BlockTicker> tickers, @Nonnull Location l) {
         Config data = BlockStorage.getLocationInfo(l);
         SlimefunItem item = SlimefunItem.getById(data.getString("id"));
 
-        if (item != null && item.getBlockTicker() != null) {
-            try {
-                if (item.getBlockTicker().isSynchronized()) {
-                    Slimefun.getProfiler().scheduleEntries(1);
-                    item.getBlockTicker().update();
-
-                    /**
-                     * We are inserting a new timestamp because synchronized actions
-                     * are always ran with a 50ms delay (1 game tick)
-                     */
-                    // Folia: synchronized tickers run on the region that owns the block
-                    Slimefun.runSync(l, () -> {
-                        Block b = l.getBlock();
-                        tickBlock(l, b, item, data, System.nanoTime());
-                    });
-                } else {
-                    long timestamp = Slimefun.getProfiler().newEntry();
-                    item.getBlockTicker().update();
-                    Block b = l.getBlock();
-                    tickBlock(l, b, item, data, timestamp);
-                }
-
-                tickers.add(item.getBlockTicker());
-            } catch (Exception x) {
-                reportErrors(l, item, x);
-            }
+        if (item == null || item.getBlockTicker() == null) {
+            return null;
         }
+
+        try {
+            item.getBlockTicker().update();
+            tickers.add(item.getBlockTicker());
+        } catch (Exception x) {
+            reportErrors(l, item, x);
+            return null;
+        }
+
+        return () -> tickBlock(l, l.getBlock(), item, data, System.nanoTime());
     }
 
     @ParametersAreNonnullByDefault
