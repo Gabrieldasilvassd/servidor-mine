@@ -6,6 +6,9 @@ Tudo o que mudou, do mais novo para o mais antigo. Detalhes técnicos de cada et
 ## [Em andamento] — 06/12/2026
 
 ### Addons
+- **FastMachines** portado (**27 de 28**, 5823 itens com o Slimefun, testados juntos no Folia 26.3): o único em Kotlin +
+  Gradle; GuizhanLib 2.5.0 com o `Scheduler` trocado pela versão Folia; menu de cada máquina atualizado na região dela.
+  Só falta o DracFun, que não tem código-fonte público.
 - **SlimeTinker e Networks** portados (**26 de 28**, 5801 itens com o Slimefun, testados juntos no Folia 26.3).
   SlimeTinker passou a usar a nossa InfinityLib e ganhou um `FoliaRunnable`; corrigido um bug da base (traits do Supreme
   sem textura derrubavam o addon). Networks reindexa os chunks na região de cada um e remove hologramas pela thread dona.
