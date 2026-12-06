@@ -10,7 +10,7 @@ import com.google.gson.JsonObject;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Goat;
 
-import net.guizhanss.guizhanlib.minecraft.utils.MinecraftVersionUtil;
+import com.github.drakescraft_labs.mobcapturer.utils.MinecraftVersionUtil;
 
 public class GoatAdapter extends AnimalsAdapter<Goat> {
 

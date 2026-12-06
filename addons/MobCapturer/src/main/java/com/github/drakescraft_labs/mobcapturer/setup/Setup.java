@@ -106,8 +106,7 @@ import io.github.thebusybiscuit.slimefun4.libraries.dough.items.CustomItemStack;
 import io.github.thebusybiscuit.slimefun4.utils.ChatUtils;
 import io.github.thebusybiscuit.slimefun4.utils.SlimefunUtils;
 
-import net.guizhanss.guizhanlib.minecraft.utils.MinecraftVersionUtil;
-import net.guizhanss.guizhanlib.minecraft.utils.compatibility.EntityTypeX;
+import com.github.drakescraft_labs.mobcapturer.utils.MinecraftVersionUtil;
 
 import lombok.experimental.UtilityClass;
 
@@ -164,7 +163,7 @@ public final class Setup {
         // https://minecraft-heads.com/custom-heads/decoration/939-spawn-egg-pig
         registerMob(EntityType.PIG, new PigAdapter(), "527ad51dd773b72dca1c13e6f3547a83181aad91165282999bbdf13a3b3c9");
         // https://minecraft-heads.com/custom-heads/decoration/937-spawn-egg-mooshroom
-        registerMob(EntityTypeX.MOOSHROOM, new MooshroomAdapter(), "41b3b02e36ae9850df25aa09c2ca5a17b9c6616ce53e0b141ad360b6c67c");
+        registerMob(EntityType.MOOSHROOM, new MooshroomAdapter(), "41b3b02e36ae9850df25aa09c2ca5a17b9c6616ce53e0b141ad360b6c67c");
         // https://minecraft-heads.com/custom-heads/decoration/940-spawn-egg-rabbit
         registerMob(EntityType.RABBIT, new RabbitAdapter(), "63e06ed8809243e317393f6162679b2c1fe6911eda2d30cb99cfc82d347cb");
         // https://minecraft-heads.com/custom-heads/decoration/936-spawn-egg-sheep
@@ -280,7 +279,7 @@ public final class Setup {
 
         // <editor-fold desc="Golems">
         // unknown source
-        registerMob(EntityTypeX.SNOW_GOLEM, new SnowmanAdapter(), "2e4385d58fe46dd96422f31d35bbd1568e5819bbdb7a196c9f113424582cf977");
+        registerMob(EntityType.SNOW_GOLEM, new SnowmanAdapter(), "2e4385d58fe46dd96422f31d35bbd1568e5819bbdb7a196c9f113424582cf977");
         // unknown source
         registerMob(EntityType.IRON_GOLEM, new IronGolemAdapter(), "c442c228f099fdfc1c6b46dfc80b252d81f7fb1739deb16ee7a597c17f7c9");
         // </editor-fold>

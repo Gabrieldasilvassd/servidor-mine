@@ -8,11 +8,15 @@ import javax.annotation.ParametersAreNonnullByDefault;
 import com.google.gson.JsonObject;
 
 import org.bukkit.ChatColor;
-import org.bukkit.entity.AbstractCubeMob;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.MagmaCube;
+import org.bukkit.entity.Slime;
 
 import com.github.drakescraft_labs.mobcapturer.adapters.MobAdapter;
 
-public class SlimeAdapter<T extends AbstractCubeMob> implements MobAdapter<T> {
+// servidor-mine: no 26.x MagmaCube nao herda mais de Slime (os dois sao AbstractCubeMob, que nao existe no 1.21);
+// o tamanho e lido/gravado pelo tipo concreto, que funciona nas duas versoes.
+public class SlimeAdapter<T extends LivingEntity> implements MobAdapter<T> {
 
     private final Class<T> entityClass;
 
@@ -35,7 +39,12 @@ public class SlimeAdapter<T extends AbstractCubeMob> implements MobAdapter<T> {
     public void apply(T entity, JsonObject json) {
         MobAdapter.super.apply(entity, json);
 
-        entity.setSize(json.get("size").getAsInt());
+        int size = json.get("size").getAsInt();
+        if (entity instanceof MagmaCube cube) {
+            cube.setSize(size);
+        } else {
+            ((Slime) entity).setSize(size);
+        }
     }
 
     @Nonnull
@@ -43,7 +52,7 @@ public class SlimeAdapter<T extends AbstractCubeMob> implements MobAdapter<T> {
     public JsonObject saveData(@Nonnull T entity) {
         JsonObject json = MobAdapter.super.saveData(entity);
 
-        json.addProperty("size", entity.getSize());
+        json.addProperty("size", entity instanceof MagmaCube cube ? cube.getSize() : ((Slime) entity).getSize());
 
         return json;
     }
