@@ -5,6 +5,10 @@ Tudo o que mudou, do mais novo para o mais antigo. Detalhes técnicos de cada et
 
 ## [Em andamento] — 06/12/2026
 
+### Servidor
+- `PLUGINS.md`: lista de plugins comuns que rodam no Folia 26.3 (LuckPerms, VaultUnlocked, WorldGuard, EssentialsC,
+  HuskHomes, Geyser...), o que não roda (EssentialsX, Vault, GriefPrevention, Dynmap) e o que usar no lugar.
+
 ### Addons
 - **FastMachines** portado (**27 de 28**, 5823 itens com o Slimefun, testados juntos no Folia 26.3): o único em Kotlin +
   Gradle; GuizhanLib 2.5.0 com o `Scheduler` trocado pela versão Folia; menu de cada máquina atualizado na região dela.
