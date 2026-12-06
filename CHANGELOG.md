@@ -6,6 +6,11 @@ Tudo o que mudou, do mais novo para o mais antigo. Detalhes técnicos de cada et
 ## [Em andamento] — 06/12/2026
 
 ### Addons
+- **SoulJars, ElectricSpawners, SFCalc e HotbarPets** portados (**5 de 28**, 202 itens, testados juntos no Folia 26.3):
+  cabeças pelo `HeadUtils` (ElectricSpawners, HotbarPets); tarefa dos pets por jogador e efeitos nos schedulers
+  da entidade (HotbarPets); cálculo no scheduler assíncrono e sem relatório de erro externo (SFCalc).
+- **MobCapturer** trazido, ainda não compila (Lombok, GuizhanLib modificada pela DrakesCraft, API 26.x).
+- `tools/preparar-addon.ps1`: faz a parte mecânica do port e lista o que falta portar à mão.
 - **SlimyTreeTaps** portado para Folia + 26.3 (1 de 28): carrega, 14 itens, sem erros.
   Base DrakesCraft; Magical Mirror com `teleportAsync` e resultado na thread do jogador; sem auto-updaters.
 - `ADDONS.md`: painel dos 28 addons com autor original, fonte, base do port, status e receita do port.
