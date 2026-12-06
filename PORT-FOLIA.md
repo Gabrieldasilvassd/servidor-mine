@@ -48,7 +48,20 @@ Ainda NÃO testada num servidor Folia de verdade.**
   `ClimbingPick`, `AncientAltarListener:158`, `GrapplingHookListener:190`.
 - Como o jar continua usando só a API do Paper, ele roda **no Paper e no Folia**.
 
+**Teste real — Folia 26.3 (build 30, Java 25), 05/12/2026**
+- ✅ O Folia aceitou o plugin (`folia-supported` funciona).
+- ❌ O Slimefun desliga ao iniciar, por causa da **versão 26.x do Minecraft**, não do Folia
+  (o Slimefun oficial também não roda na 26.x):
+  - `IncompatibleClassChangeError: CustomGameProfile cannot inherit from final class GameProfile`.
+    O `GameProfile` virou `final` na 26.x, e a biblioteca `dough` (pacote `skins`) herda dele
+    para montar as cabeças personalizadas. Acontece em `SlimefunUtils.getCustomHead`.
+  - `MinecraftVersion` não reconhece "26.3" e cai em "Unknown".
+- Próximo teste útil: Folia **1.20.6** ou **1.21.x**, para validar o port sem os problemas da 26.x.
+
 **Pendências conhecidas (próximas etapas)**
+- **Suporte à 26.x**: trocar o `PlayerSkin`/`CustomGameProfile` da `dough` pela API de perfil
+  do Paper (`Bukkit.createProfile` + `PlayerProfile.setProperty("textures", ...)`) e ensinar o
+  `MinecraftVersion` a reconhecer a numeração 26.x.
 - `TickerTask`: o laço continua numa thread async. Tickers síncronos já rodam na
   região certa; os **assíncronos** ainda mexem em blocos fora da região (etapa 3).
 - `CargoNet` e `Network.display` rodam na região do regulador, mas a rede pode ter
