@@ -6,6 +6,12 @@ Tudo o que mudou, do mais novo para o mais antigo. Detalhes técnicos de cada et
 ## [Em andamento] — 06/12/2026
 
 ### Addons
+- **ExtraTools, Liquid, FlowerPower e SlimeHUD** portados (**9 de 28**, 300 itens, testados juntos no Folia 26.3):
+  HUD de cada jogador no scheduler dele (SlimeHUD); Recall Charm com `teleportAsync` e Experience Cauldron
+  na região certa (FlowerPower); **Liquid** não ligava na 26.x (dois metais com o mesmo ID `MOLTEN_UNKNOWN`,
+  por causa do nome `unknown` da dough), corrigido com `SlimefunUtils.getItemName` (SFCalc também).
+- **SimpleUtils** trazido, aguarda a InfinityLib (a mesma do InfinityExpansion).
+- `preparar-addon.ps1` troca `ItemUtils.getItemName` pelo helper corrigido automaticamente.
 - **SoulJars, ElectricSpawners, SFCalc e HotbarPets** portados (**5 de 28**, 202 itens, testados juntos no Folia 26.3):
   cabeças pelo `HeadUtils` (ElectricSpawners, HotbarPets); tarefa dos pets por jogador e efeitos nos schedulers
   da entidade (HotbarPets); cálculo no scheduler assíncrono e sem relatório de erro externo (SFCalc).
