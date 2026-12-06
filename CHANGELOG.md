@@ -6,6 +6,11 @@ Tudo o que mudou, do mais novo para o mais antigo. Detalhes técnicos de cada et
 ## [Em andamento] — 06/12/2026
 
 ### Addons
+- **SMG, ElementManipulation, FluffyMachines e DynaTech** portados (**20 de 28**, 2080 itens com o Slimefun, testados juntos
+  no Folia 26.3). Tarefas por jogador/bloco; ExtraUtils embutida (FluffyMachines, DynaTech); **Dimensional Home do DynaTech
+  desativado** (o Folia não deixa plugins criarem mundos). SMG e ElementManipulation tinham port da DrakesCraft afinal.
+- **Slimefun:** SlimefunItemStack.item() para compatibilidade com a API do Slimefun 6 usada pelos ports da DrakesCraft.
+- **FNAmplifications** trazido (em andamento: ~80 pontos de scheduler/teleporte).
 - **MobCapturer e GeneticChickengineering** portados (**16 de 28**, 1761 itens e 351 pesquisas com o Slimefun, testados
   juntos no Folia 26.3). MobCapturer ficou sem GuizhanLib (só usava duas classes) e trata Slime/Magma Cube pelo tipo
   concreto (no 26.x MagmaCube não herda mais de Slime). GeneticChickengineering embute a GuizhanLib 1.8.1 com o
