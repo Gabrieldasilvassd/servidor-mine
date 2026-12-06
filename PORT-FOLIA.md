@@ -114,7 +114,30 @@ No Folia, eventos e tarefas de regiões diferentes rodam ao mesmo tempo. Viraram
 - Teste real (Folia 26.3): mesmo mundo da etapa 4 (185 blocos, duas regiões), sem erros,
   e o desligamento salvou os dados dos blocos normalmente.
 
-Ainda **não** testado com jogador entrando, máquinas com inventário ou itens passando no cargo.
+**Bateria de testes sem jogador (05/12/2026)**
+Blocos plantados em `data-storage/Slimefun/stored-blocks` + menus em `stored-inventories`
+(`.sfi` com só `preset: <ID>`), blocos do mundo por `setblock` no console. Resultado lido no
+`.sfi` salvo ao desligar (o Folia desativa `/data` e o console não pode ler blocos).
+
+| Cenário | Folia 26.3 | Folia 1.21.11 |
+|---|---|---|
+| Baú (16 minério cru) → cargo → Fornalha Elétrica → cargo → Pulverizadora, com energia de 7 solares | ✅ 16/16 Iron Dust | ✅ 16/16 Iron Dust |
+| Auto-save a cada 1 min com as máquinas rodando | ✅ | ✅ |
+| Estresse: a mesma cadeia em 3 regiões (x=0, 1024, -1024) em paralelo, 12 máquinas | ✅ 3× 16/16 | — |
+| Comandos no console: `sf`, `help`, `versions`, `timings --verbose`, `debug`, `stats/give/research` (jogador offline), `guide` | ✅ | — |
+
+Correção que saiu desses testes:
+- **Nomes de itens**: na 26.x a `dough` não entende "26.3.build.30-stable" e o
+  `ItemUtils.getItemName` dela devolvia "unknown" para itens vanilla sem nome (etiqueta do
+  pedestal do altar, itens bloqueados no guia). Novo `SlimefunUtils.getItemName` usa o nome do
+  material por extenso nesse caso. Teste: `TestItemNames`.
+
+Avisos conhecidos (não quebram nada):
+- Na 26.x aparece **uma vez** `[dough: items] Failed to detect items nbt methods` (mesma causa
+  acima). Só some mudando a `dough` (biblioteca externa).
+- `No key layers in MapLike[{}]`: vem do gerador de mundo **plano** do Minecraft, não do Slimefun.
+
+Ainda **não** testado com jogador: menus abertos na mão, guia, mochila, gancho, armaduras.
 
 **Pendências conhecidas (próximas etapas)**
 - Testar jogando: entrar, abrir o guia, montar máquinas, energia e cargo.
