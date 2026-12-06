@@ -1,0 +1,15 @@
+name: Tarefa do port
+description: Algo para adaptar, testar ou melhorar
+body:
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que precisa ser feito
+    validations:
+      required: true
+  - type: textarea
+    id: pronto
+    attributes:
+      label: Pronto quando
+      description: Como saber que acabou (de preferência algo que dá para testar).
+      placeholder: "- [ ] ..."

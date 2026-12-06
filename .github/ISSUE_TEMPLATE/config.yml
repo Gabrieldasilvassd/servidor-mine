@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Bugs do Slimefun original (sem Folia)
+    url: https://github.com/Slimefun/Slimefun4/issues
+    about: Se o problema também acontece no Slimefun oficial num Paper comum, ele é do Slimefun, não do port.
