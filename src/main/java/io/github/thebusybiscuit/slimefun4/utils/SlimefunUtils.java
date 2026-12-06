@@ -214,6 +214,36 @@ public final class SlimefunUtils {
     }
 
     /**
+     * The display name of an {@link ItemStack}, like dough's {@code ItemUtils.getItemName}.
+     * <p>
+     * On Minecraft 26.x dough cannot read the version string ("26.3.build.30-stable") and its
+     * {@code getItemName} returns "unknown" for every item without a custom name. This falls back
+     * to the material name in words ("Diamond Sword") instead.
+     *
+     * @param item
+     *            The {@link ItemStack}
+     *
+     * @return Its name
+     */
+    public static @Nonnull String getItemName(@Nullable ItemStack item) {
+        if (item == null) {
+            return "null";
+        }
+
+        if (item.hasItemMeta() && item.getItemMeta().hasDisplayName()) {
+            return item.getItemMeta().getDisplayName();
+        }
+
+        String name = io.github.bakedlibs.dough.items.ItemUtils.getItemName(item);
+
+        if (name == null || name.equals("unknown") || name.equals("ERROR")) {
+            return ChatUtils.humanize(item.getType().name());
+        }
+
+        return name;
+    }
+
+    /**
      * This method returns an {@link ItemStack} for the given texture.
      * The result will be a Player Head with this texture.
      *
