@@ -1,0 +1,275 @@
+package io.github.sefiraat.networks.slimefun.network;
+
+import io.github.sefiraat.networks.NetworkStorage;
+import io.github.sefiraat.networks.network.NodeDefinition;
+import io.github.sefiraat.networks.network.NodeType;
+import io.github.sefiraat.networks.network.stackcaches.ItemRequest;
+import io.github.sefiraat.networks.slimefun.NetworkSlimefunItems;
+import io.github.sefiraat.networks.utils.ItemCreator;
+import io.github.sefiraat.networks.utils.NetworkTransportUtils;
+import io.github.sefiraat.networks.utils.Theme;
+import io.github.thebusybiscuit.slimefun4.api.items.ItemGroup;
+import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
+import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItemStack;
+import io.github.thebusybiscuit.slimefun4.api.recipes.RecipeType;
+import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
+import io.github.thebusybiscuit.slimefun4.libraries.dough.items.CustomItemStack;
+import io.github.thebusybiscuit.slimefun4.libraries.dough.protection.Interaction;
+import me.mrCookieSlime.CSCoreLibPlugin.Configuration.Config;
+import me.mrCookieSlime.Slimefun.Objects.handlers.BlockTicker;
+import me.mrCookieSlime.Slimefun.api.BlockStorage;
+import me.mrCookieSlime.Slimefun.api.inventory.BlockMenu;
+import me.mrCookieSlime.Slimefun.api.inventory.BlockMenuPreset;
+import me.mrCookieSlime.Slimefun.api.item_transport.ItemTransportFlow;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.Particle;
+import org.bukkit.block.Block;
+import org.bukkit.entity.Player;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.inventory.ItemStack;
+
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.logging.Level;
+
+public class NetworkWirelessTransmitter extends NetworkObject {
+
+    public static final int TEMPLATE_SLOT = 13;
+
+    private static final int[] BACKGROUND_SLOTS = new int[]{
+        0, 1, 2, 6, 7, 8, 9, 10, 11, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26
+    };
+
+    private static final int[] BACKGROUND_SLOTS_TEMPLATE = new int[]{
+        3, 4, 5, 12, 14, 21, 22, 23
+    };
+
+    private static final ItemStack TEMPLATE_BACKGROUND_STACK = ItemCreator.create(
+        Material.GREEN_STAINED_GLASS_PANE,
+        Theme.SUCCESS + "Transmit items matching"
+    );
+
+    private static final String LINKED_LOCATION_KEY_X = "linked-location-x";
+    private static final String LINKED_LOCATION_KEY_Y = "linked-location-y";
+    private static final String LINKED_LOCATION_KEY_Z = "linked-location-z";
+
+    private static final int REQUIRED_POWER = 500;
+    private static final int TICKS_PER = 2;
+
+    private final Map<Location, Location> linkedLocations = new ConcurrentHashMap<>();
+    private final Map<Location, Integer> tickMap = new ConcurrentHashMap<>();
+    private final Map<Location, Boolean> firstTick = new ConcurrentHashMap<>();
+
+    public NetworkWirelessTransmitter(ItemGroup itemGroup,
+                                      SlimefunItemStack item,
+                                      RecipeType recipeType,
+                                      ItemStack[] recipe
+    ) {
+        super(itemGroup, item, recipeType, recipe, NodeType.WIRELESS_TRANSMITTER);
+        this.getSlotsToDrop().add(TEMPLATE_SLOT);
+
+        addItemHandler(
+            new BlockTicker() {
+                @Override
+                public boolean isSynchronized() {
+                    return true;
+                }
+
+                @Override
+                public void tick(Block block, SlimefunItem slimefunItem, Config config) {
+                    BlockMenu blockMenu = BlockStorage.getInventory(block);
+                    if (blockMenu != null) {
+                        addToRegistry(block);
+
+                        boolean isFirstTick = firstTick.getOrDefault(block.getLocation(), true);
+                        if (isFirstTick) {
+                            final Location linkedLocation = loadLinkedLocation(block);
+                            if (linkedLocation != null) {
+                                linkedLocations.put(block.getLocation(), linkedLocation);
+                            }
+                            firstTick.put(block.getLocation(), false);
+                        }
+
+                        int tick = tickMap.getOrDefault(block.getLocation(), 0) + 1;
+                        if (tick >= TICKS_PER) {
+                            onTick(blockMenu);
+                            tick = 0;
+                        }
+                        tickMap.put(block.getLocation(), tick);
+                    }
+                }
+            }
+        );
+    }
+
+    @Nullable
+    private Location loadLinkedLocation(@Nonnull Block block) {
+        final Location location = block.getLocation();
+        final String xString = BlockStorage.getLocationInfo(location, LINKED_LOCATION_KEY_X);
+        final String yString = BlockStorage.getLocationInfo(location, LINKED_LOCATION_KEY_Y);
+        final String zString = BlockStorage.getLocationInfo(location, LINKED_LOCATION_KEY_Z);
+
+        if (xString == null || yString == null || zString == null) {
+            return null;
+        }
+
+        try {
+            return new Location(
+                block.getWorld(),
+                Integer.parseInt(xString),
+                Integer.parseInt(yString),
+                Integer.parseInt(zString)
+            );
+        } catch (NumberFormatException e) {
+            java.util.logging.Logger.getLogger("Networks").log(
+                Level.SEVERE,
+                "[NetworkWirelessTransmitter] Datos de ubicación enlazada corruptos en " + location
+                    + " | X='" + xString + "' Y='" + yString + "' Z='" + zString + "'",
+                e
+            );
+            BlockStorage.addBlockInfo(location, LINKED_LOCATION_KEY_X, null);
+            BlockStorage.addBlockInfo(location, LINKED_LOCATION_KEY_Y, null);
+            BlockStorage.addBlockInfo(location, LINKED_LOCATION_KEY_Z, null);
+            linkedLocations.remove(location);
+            return null;
+        }
+    }
+
+    private void onTick(@Nonnull BlockMenu blockMenu) {
+        final NodeDefinition definition = NetworkStorage.getAllNetworkObjects().get(blockMenu.getLocation());
+
+        if (definition == null || definition.getNode() == null) {
+            return;
+        }
+
+        final Location location = blockMenu.getLocation();
+        final Location linkedLocation = linkedLocations.get(location);
+
+        if (linkedLocation == null) {
+            return;
+        }
+
+        if (!linkedLocation.getWorld().isChunkLoaded(
+            linkedLocation.getBlockX() >> 4,
+            linkedLocation.getBlockZ() >> 4
+        )) {
+            return;
+        }
+
+        final SlimefunItem slimefunItem = BlockStorage.check(linkedLocation);
+
+        if (!(slimefunItem instanceof NetworkWirelessReceiver)) {
+            clearLinkedLocation(location);
+            return;
+        }
+
+        final BlockMenu linkedBlockMenu = BlockStorage.getInventory(linkedLocation);
+        if (linkedBlockMenu == null) {
+            return;
+        }
+        final ItemStack itemStack = linkedBlockMenu.getItemInSlot(NetworkWirelessReceiver.RECEIVED_SLOT);
+
+        if (itemStack == null || itemStack.getType() == Material.AIR) {
+            final ItemStack templateStack = blockMenu.getItemInSlot(TEMPLATE_SLOT);
+
+            if (templateStack == null || templateStack.getType() == Material.AIR) {
+                return;
+            }
+
+            if (definition.getNode().getRoot().getRootPower() < REQUIRED_POWER) {
+                return;
+            }
+
+            final ItemStack stackToPush = definition.getNode().getRoot().getItemStack0(
+                    blockMenu.getLocation(),
+                new ItemRequest(templateStack.clone(), templateStack.getMaxStackSize())
+            );
+
+            if (stackToPush != null) {
+                final boolean moved = NetworkTransportUtils.pushIntoMenuOrReturn(
+                    definition.getNode().getRoot(),
+                    blockMenu.getLocation(),
+                    linkedBlockMenu,
+                    stackToPush,
+                    NetworkWirelessReceiver.RECEIVED_SLOT
+                );
+                if (!moved) {
+                    return;
+                }
+                definition.getNode().getRoot().removeRootPower(REQUIRED_POWER);
+                if (definition.getNode().getRoot().isDisplayParticles()) {
+                    final Location particleLocation = blockMenu.getLocation().clone().add(0.5, 1.1, 0.5);
+                    final Location particleLocation2 = linkedBlockMenu.getLocation().clone().add(0.5, 2.1, 0.5);
+                    particleLocation.getWorld().spawnParticle(
+                        Particle.WAX_ON,
+                        particleLocation,
+                        0,
+                        0,
+                        4,
+                        0
+                    );
+                    particleLocation2.getWorld().spawnParticle(
+                        Particle.WAX_OFF,
+                        particleLocation2,
+                        0,
+                        0,
+                        -4,
+                        0
+                    );
+                }
+            }
+        }
+    }
+
+    @Override
+    public void postRegister() {
+        new BlockMenuPreset(this.getId(), this.getItemName()) {
+
+            @Override
+            public void init() {
+                drawBackground(BACKGROUND_SLOTS);
+                drawBackground(TEMPLATE_BACKGROUND_STACK, BACKGROUND_SLOTS_TEMPLATE);
+            }
+
+            @Override
+            public boolean canOpen(@Nonnull Block block, @Nonnull Player player) {
+                return NetworkSlimefunItems.NETWORK_WIRELESS_TRANSMITTER.canUse(player, false)
+                    && Slimefun.getProtectionManager()
+                    .hasPermission(player, block.getLocation(), Interaction.INTERACT_BLOCK);
+            }
+
+            @Override
+            public int[] getSlotsAccessedByItemTransport(ItemTransportFlow flow) {
+                return new int[0];
+            }
+
+        };
+    }
+
+    @Override
+    protected void onBreak(@Nonnull BlockBreakEvent event) {
+        super.onBreak(event);
+        final Location location = event.getBlock().getLocation();
+        linkedLocations.remove(location);
+        tickMap.remove(location);
+        firstTick.remove(location);
+    }
+
+    public void addLinkedLocation(@Nonnull Block block, @Nonnull Location linkedLocation) {
+        linkedLocations.put(block.getLocation(), linkedLocation);
+        BlockStorage.addBlockInfo(block, LINKED_LOCATION_KEY_X, String.valueOf(linkedLocation.getBlockX()));
+        BlockStorage.addBlockInfo(block, LINKED_LOCATION_KEY_Y, String.valueOf(linkedLocation.getBlockY()));
+        BlockStorage.addBlockInfo(block, LINKED_LOCATION_KEY_Z, String.valueOf(linkedLocation.getBlockZ()));
+    }
+
+    private void clearLinkedLocation(@Nonnull Location location) {
+        linkedLocations.remove(location);
+        BlockStorage.addBlockInfo(location, LINKED_LOCATION_KEY_X, null);
+        BlockStorage.addBlockInfo(location, LINKED_LOCATION_KEY_Y, null);
+        BlockStorage.addBlockInfo(location, LINKED_LOCATION_KEY_Z, null);
+    }
+
+}
