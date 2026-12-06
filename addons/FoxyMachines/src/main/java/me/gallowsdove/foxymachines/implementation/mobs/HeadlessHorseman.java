@@ -156,7 +156,7 @@ public class HeadlessHorseman extends CustomBoss {
                 return;
             }
 
-            Scheduler.run(4, () -> {
+            Scheduler.run(4, player, () -> { // servidor-mine (Folia)
                 playerLocation.getWorld().strikeLightningEffect(playerLocation);
                 if (!player.isValid()) {
                     return;

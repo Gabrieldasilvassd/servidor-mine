@@ -36,11 +36,12 @@ public class GhostBlockListener implements Listener {
             }
         }
 
-        Bukkit.getScheduler().runTaskLater(FoxyMachines.getInstance(), () -> {
+        // servidor-mine (Folia): na regiao da explosao
+        Bukkit.getRegionScheduler().runDelayed(FoxyMachines.getInstance(), e.getLocation(), task -> {
             for (Map.Entry<UUID, Location> entry : preExplosionLocations.entrySet()) {
                 Entity ent = Bukkit.getEntity(entry.getKey());
                 if (ent instanceof FallingBlock fb && GhostBlock.isGhostBlock(fb)) {
-                    fb.teleport(entry.getValue());
+                    fb.teleportAsync(entry.getValue());
                     fb.setVelocity(new Vector(0, 0, 0));
                     fb.setGravity(false);
                 }

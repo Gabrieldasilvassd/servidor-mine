@@ -8,9 +8,14 @@
 
 ## O que mudou aqui
 - Compila contra o **nosso Slimefun** (`com.github.slimefun:Slimefun:4.9-UNOFFICIAL`); `plugin.yml` com `folia-supported: true`.
-- Preparado pelo `tools/preparar-addon.ps1` (sem updaters/bStats, `folia-supported`).
-- **Ainda não compila**: depende da **InfinityLib** (`dev.drake.infinitylib`), a mesma do SimpleUtils e do InfinityExpansion.
-- Falta portar: `AbstractWand`, `ForcefieldDome` e `GhostBlockListener` (scheduler do Bukkit), `GhostBlockTask` (`BukkitRunnable`), teleporte do `GhostBlockListener`, `QuestTicker` (jogadores).
+- Sem auto-updater e sem bStats.
+- **InfinityLib** embutida e renomeada (`me.gallowsdove.foxymachines.infinitylib`), a partir de `libs/InfinityLib` (portada para Folia). Compila com Lombok e AuraSkills API 2.3.12 (opcional no servidor).
+- **Removido `cl/drakescraft/addon/bridge/RustNativeBridge.java`**: código morto da base DrakesCraft (carregava uma biblioteca nativa qualquer, sem binário e sem ninguém chamando).
+- Encantamentos que o nosso `VersionedEnchantment` não tem (LOOTING, RESPIRATION, FEATHER_FALLING, POWER, INFINITY) usam `Enchantment` direto.
+- Tarefas periódicas: `GhostBlockTask`, `MobTicker` e `QuestTicker` continuam no scheduler global, mas cada bloco fantasma, mob e jogador é processado no scheduler da própria entidade.
+- Forcefield Dome: cada domo é montado na região dele; caches de blocos/mobs são concorrentes.
+- Varinhas, Chunk Loader, Unbreakable Rune, Headless Horseman e espadas: tarefas na região do bloco ou no scheduler da entidade; blocos fantasmas usam `teleportAsync`.
+- Não alterado: `ForcefieldDome.domeLocations` continua `ArrayList` (só é mexido no carregamento e ao colocar/quebrar domos).
 
 ## Compilar
 ```powershell
@@ -20,4 +25,4 @@ mvn package
 ```
 
 ## Testado
-Folia 26.3 (Java 25), 06/12/2026, junto com os outros addons portados (11 addons, 398 itens): 🔄 em andamento: aguardando a InfinityLib. Ainda não testado jogando.
+Folia 26.3 (Java 25), 06/12/2026, junto com os outros 12 addons portados: liga e desliga sem erros. Ainda não testado jogando (domos, mobs customizados e missões).

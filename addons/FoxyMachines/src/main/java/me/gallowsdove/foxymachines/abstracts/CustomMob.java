@@ -1,5 +1,7 @@
 package me.gallowsdove.foxymachines.abstracts;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import dev.drake.infinitylib.common.Events;
 import lombok.Getter;
 import me.gallowsdove.foxymachines.FoxyMachines;
@@ -37,7 +39,8 @@ import java.util.stream.Collectors;
 public abstract class CustomMob {
 
     public static final Map<String, CustomMob> MOBS = new HashMap<>();
-    public static final Map<CustomMob, Set<UUID>> MOB_CACHE = new HashMap<>();
+    // servidor-mine (Folia): alterado por eventos de regioes diferentes
+    public static final Map<CustomMob, Set<UUID>> MOB_CACHE = new ConcurrentHashMap<>();
 
     @Nullable
     public static CustomMob getById(@Nonnull String id) {
@@ -129,7 +132,7 @@ public abstract class CustomMob {
     }
 
     public void cacheEntity(@Nonnull UUID uuid) {
-        Set<UUID> entities = MOB_CACHE.getOrDefault(this, new HashSet<>());
+        Set<UUID> entities = MOB_CACHE.getOrDefault(this, ConcurrentHashMap.newKeySet());
         entities.add(uuid);
         MOB_CACHE.put(this, entities);
     }
@@ -139,7 +142,7 @@ public abstract class CustomMob {
     }
 
     public void uncacheEntity(@Nonnull UUID uuid) {
-        Set<UUID> entities = MOB_CACHE.getOrDefault(this, new HashSet<>());
+        Set<UUID> entities = MOB_CACHE.getOrDefault(this, ConcurrentHashMap.newKeySet());
         entities.remove(uuid);
         MOB_CACHE.put(this, entities);
     }

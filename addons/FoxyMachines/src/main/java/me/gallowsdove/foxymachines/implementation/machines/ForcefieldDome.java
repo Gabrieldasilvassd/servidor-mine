@@ -1,5 +1,7 @@
 package me.gallowsdove.foxymachines.implementation.machines;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import com.google.common.reflect.TypeToken;
 import com.google.gson.Gson;
 import dev.drake.infinitylib.common.Scheduler;
@@ -39,8 +41,9 @@ public final class ForcefieldDome extends SlimefunItem implements EnergyNetCompo
     private static final String GENERATED_BARRIER_PREFIX = "forcefield_barrier";
 
     // Store coordinates instead of Bukkit Block instances so active domes do not retain chunks in memory.
-    private static final Set<SimpleLocation> FORCEFIELD_BLOCKS = new HashSet<>();
-    private static final Set<SimpleLocation> GENERATED_BARRIERS = new HashSet<>();
+    // servidor-mine (Folia): alterados por regioes diferentes
+    private static final Set<SimpleLocation> FORCEFIELD_BLOCKS = ConcurrentHashMap.newKeySet();
+    private static final Set<SimpleLocation> GENERATED_BARRIERS = ConcurrentHashMap.newKeySet();
 
     public static final int ENERGY_CONSUMPTION = 6000;
 
@@ -232,6 +235,13 @@ public final class ForcefieldDome extends SlimefunItem implements EnergyNetCompo
                 continue;
             }
             Block b = w.getBlockAt(loc.getX(), loc.getY(), loc.getZ());
+            // servidor-mine (Folia): cada domo na regiao dele
+            Scheduler.run(b, () -> setupDome(b));
+        }
+    }
+
+    private void setupDome(Block b) {
+        {
             if ("true".equals(BlockStorage.getLocationInfo(b.getLocation(), "active"))) {
                 setDomeActive(b);
                 // Legacy active domes did not record their generated barriers. Preserve their existing cleanup behavior.
@@ -267,7 +277,7 @@ public final class ForcefieldDome extends SlimefunItem implements EnergyNetCompo
         }
 
         GENERATED_BARRIERS.add(new SimpleLocation(block, GENERATED_BARRIER_PREFIX));
-        Bukkit.getScheduler().runTask(FoxyMachines.getInstance(), () -> block.setType(Material.BARRIER));
+        Scheduler.run(block, () -> block.setType(Material.BARRIER)); // servidor-mine (Folia)
         return true;
     }
 

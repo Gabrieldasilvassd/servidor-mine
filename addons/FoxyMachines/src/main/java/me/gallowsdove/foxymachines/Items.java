@@ -448,7 +448,7 @@ public final class Items{
     );
     static {
         ELUCIDATOR.addUnsafeEnchantment(VersionedEnchantment.SHARPNESS, 10);
-        ELUCIDATOR.addUnsafeEnchantment(VersionedEnchantment.LOOTING, 5);
+        ELUCIDATOR.addUnsafeEnchantment(Enchantment.LOOTING, 5);
     }
 
     public static final SlimefunItemStack MAGIC_LUMP_4 = new SlimefunItemStack(
@@ -475,7 +475,7 @@ public final class Items{
     static {
         AQUATIC_HELMET.addUnsafeEnchantment(VersionedEnchantment.PROTECTION, 5);
         AQUATIC_HELMET.addUnsafeEnchantment(VersionedEnchantment.AQUA_AFFINITY, 1);
-        AQUATIC_HELMET.addUnsafeEnchantment(VersionedEnchantment.RESPIRATION, 5);
+        AQUATIC_HELMET.addUnsafeEnchantment(Enchantment.RESPIRATION, 5);
         AQUATIC_HELMET.addUnsafeEnchantment(Enchantment.DEPTH_STRIDER, 5);
     }
 
@@ -512,7 +512,7 @@ public final class Items{
     );
     static {
         LIGHT_BOOTS.addUnsafeEnchantment(VersionedEnchantment.PROTECTION, 5);
-        LIGHT_BOOTS.addUnsafeEnchantment(VersionedEnchantment.FEATHER_FALLING, 5);
+        LIGHT_BOOTS.addUnsafeEnchantment(Enchantment.FEATHER_FALLING, 5);
         LIGHT_BOOTS.addUnsafeEnchantment(Enchantment.SOUL_SPEED, 5);
     }
 
@@ -653,8 +653,8 @@ public final class Items{
             "&7Armor Piercing II"
     );
     static {
-        ACRI_ARCUM.addUnsafeEnchantment(VersionedEnchantment.POWER, 7);
-        ACRI_ARCUM.addUnsafeEnchantment(VersionedEnchantment.INFINITY, 1);
+        ACRI_ARCUM.addUnsafeEnchantment(Enchantment.POWER, 7);
+        ACRI_ARCUM.addUnsafeEnchantment(Enchantment.INFINITY, 1);
     }
 
     public static final SlimefunItemStack GHOST_BLOCK_REMOVER = new SlimefunItemStack(

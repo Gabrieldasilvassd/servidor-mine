@@ -59,11 +59,11 @@ public class SwordListener implements Listener {
         if (sfItem instanceof CursedSword) {
             inventory.addItem(new SlimefunItemStack(Items.CURSED_SHARD, 1));
             p.sendMessage(ChatColor.RED + "The Cursed Sword is pleased.");
-            Scheduler.run(20, () -> QuestUtils.sendQuestLine(p, Items.CURSED_SWORD));
+            Scheduler.run(20, p, () -> QuestUtils.sendQuestLine(p, Items.CURSED_SWORD)); // servidor-mine (Folia)
         } else if (sfItem instanceof CelestialSword) {
             inventory.addItem(new SlimefunItemStack(Items.CELESTIAL_SHARD, 1));
             p.sendMessage(ChatColor.YELLOW + "The Celestial Sword is pleased.");
-            Scheduler.run(20, () -> QuestUtils.sendQuestLine(p, Items.CELESTIAL_SWORD));
+            Scheduler.run(20, p, () -> QuestUtils.sendQuestLine(p, Items.CELESTIAL_SWORD));
         }
     }
 }

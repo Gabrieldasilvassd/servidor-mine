@@ -1,5 +1,7 @@
 package me.gallowsdove.foxymachines.implementation.materials;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItemStack;
 import io.github.thebusybiscuit.slimefun4.api.recipes.RecipeType;
@@ -32,7 +34,7 @@ public class GhostBlock extends SlimefunItem {
     public static final Set<Material> EXCLUDED = Set.of(Material.BARRIER, Material.SPAWNER, Material.COMMAND_BLOCK,
             Material.STRUCTURE_BLOCK, Material.REPEATING_COMMAND_BLOCK, Material.CHAIN_COMMAND_BLOCK, Material.JIGSAW);
 
-    public static final Set<UUID> BLOCK_CACHE = new HashSet<>();
+    public static final Set<UUID> BLOCK_CACHE = ConcurrentHashMap.newKeySet(); // servidor-mine (Folia)
 
     @Nonnull
     private final Material material;

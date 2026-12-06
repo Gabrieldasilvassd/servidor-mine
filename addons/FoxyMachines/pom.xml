@@ -19,6 +19,7 @@
             <id>papermc</id>
             <url>https://repo.papermc.io/repository/maven-public/</url>
         </repository>
+        <repository><id>extra1</id><url>https://repo.codemc.io/repository/maven-public/</url></repository>
     </repositories>
 
     <dependencies>
@@ -38,7 +39,9 @@
                 <exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion>
             </exclusions>
         </dependency>
-
+        <dependency><groupId>org.projectlombok</groupId><artifactId>lombok</artifactId><version>1.18.46</version><scope>provided</scope></dependency>
+        <dependency><groupId>dev.aurelium</groupId><artifactId>auraskills-api-bukkit</artifactId><version>2.3.12</version><scope>provided</scope></dependency>
+        <dependency><groupId>servidor-mine.libs</groupId><artifactId>infinitylib</artifactId><version>1.3.11-folia</version><scope>compile</scope></dependency>
     </dependencies>
 
     <build>
@@ -49,5 +52,26 @@
                 <filtering>true</filtering>
             </resource>
         </resources>
-    </build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals><goal>shade</goal></goals>
+                        <configuration>
+                            <createDependencyReducedPom>false</createDependencyReducedPom>
+                            <relocations>
+                                <relocation>
+                                    <pattern>dev.drake.infinitylib</pattern>
+                                    <shadedPattern>me.gallowsdove.foxymachines.infinitylib</shadedPattern>
+                                </relocation>
+                            </relocations>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>    </build>
 </project>

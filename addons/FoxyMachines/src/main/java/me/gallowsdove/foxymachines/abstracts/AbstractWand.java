@@ -152,7 +152,8 @@ public abstract class AbstractWand extends SlimefunItem implements NotPlaceable,
                     if (removeItemCharge(e.getItem(), getCostPerBlock() * locs.size())) {
                         inventory.removeItem(blocks);
                         for (Location loc : locs) {
-                            Bukkit.getScheduler().runTask(FoxyMachines.getInstance(), () -> {
+                            // servidor-mine (Folia): cada bloco na regiao dele
+                            Bukkit.getRegionScheduler().run(FoxyMachines.getInstance(), loc, task -> {
                                 loc.getBlock().setType(material);
                                 if (Utils.isAuraSkillsLoaded()) {
                                     AuraSkillsCompat.addPlacedBlock(loc.getBlock());

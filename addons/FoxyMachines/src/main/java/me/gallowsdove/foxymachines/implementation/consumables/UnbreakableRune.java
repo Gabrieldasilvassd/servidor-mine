@@ -71,7 +71,7 @@ public class UnbreakableRune extends SimpleSlimefunItem<ItemDropHandler> {
                     return true;
                 }
 
-                Scheduler.run(20, () -> activate(p, item));
+                Scheduler.run(20, item, () -> activate(p, item)); // servidor-mine (Folia)
 
                 return true;
             }
@@ -95,7 +95,7 @@ public class UnbreakableRune extends SimpleSlimefunItem<ItemDropHandler> {
             if (itemStack.getAmount() == 1) {
                 l.getWorld().strikeLightningEffect(l);
 
-                Scheduler.run(10, () -> {
+                Scheduler.run(10, l, () -> { // servidor-mine (Folia)
                     if (rune.isValid() && item.isValid() && itemStack.getAmount() == 1) {
 
                         l.getWorld().createExplosion(l, 0);

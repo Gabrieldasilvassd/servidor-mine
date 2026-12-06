@@ -53,7 +53,7 @@ public class ChunkLoader extends SlimefunItem {
                     BlockStorage.clearBlockInfo(b);
                 }
 
-                Scheduler.run(() -> b.setType(Material.GLASS));
+                Scheduler.run(b, () -> b.setType(Material.GLASS)); // servidor-mine (Folia)
             }
         };
     }

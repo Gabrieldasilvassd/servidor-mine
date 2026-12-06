@@ -1,5 +1,6 @@
 package me.gallowsdove.foxymachines.tasks;
 
+import me.gallowsdove.foxymachines.FoxyMachines;
 import me.gallowsdove.foxymachines.abstracts.CustomMob;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
@@ -19,6 +20,9 @@ public class MobTicker implements Runnable {
             mob.onUniqueTick(tick);
         }
 
+        // servidor-mine (Folia): cada mob e processado no scheduler da propria entidade
+        final int currentTick = tick;
+
         for (Map.Entry<CustomMob, Set<UUID>> entry : CustomMob.MOB_CACHE.entrySet()) {
             CustomMob customMob = entry.getKey();
             Set<UUID> entities = entry.getValue();
@@ -26,14 +30,14 @@ public class MobTicker implements Runnable {
                 Entity entity = Bukkit.getEntity(uuid);
                 if (!(entity instanceof LivingEntity livingEntity)) {
                     if (entity != null) {
-                        entity.remove();
+                        entity.getScheduler().run(FoxyMachines.getInstance(), task -> entity.remove(), null);
                     }
 
                     customMob.uncacheEntity(uuid);
                     continue;
                 }
 
-                customMob.onMobTick(livingEntity, tick);
+                livingEntity.getScheduler().run(FoxyMachines.getInstance(), task -> customMob.onMobTick(livingEntity, currentTick), null);
             }
         }
 

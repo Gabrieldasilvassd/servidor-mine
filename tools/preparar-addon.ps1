@@ -20,7 +20,9 @@ param(
     # Dependências extras de compilação (provided), ex.: 'com.google.code.gson:gson:2.11.0'
     [string[]]$Extras = @(),
     # Embute a InfinityLib (libs/InfinityLib, mvn install) renomeada para <pacote do addon>.infinitylib
-    [switch]$InfinityLib
+    [switch]$InfinityLib,
+    # Repositórios Maven extras, ex.: 'https://repo.codemc.io/repository/maven-public/'
+    [string[]]$Repos = @()
 )
 
 $ErrorActionPreference = 'Stop'
@@ -61,6 +63,7 @@ import io.github.thebusybiscuit.slimefun4.utils.SlimefunUtils;
 }
 
 # 2. pom.xml
+$reposXml = ($Repos | ForEach-Object -Begin { $i = 0 } -Process { $i++; "        <repository><id>extra$i</id><url>$_</url></repository>" }) -join "`n"
 $shadeDep = ''
 $shadeBuild = ''
 if ($InfinityLib) {
@@ -119,6 +122,7 @@ $pom = @"
             <id>papermc</id>
             <url>https://repo.papermc.io/repository/maven-public/</url>
         </repository>
+$reposXml
     </repositories>
 
     <dependencies>
