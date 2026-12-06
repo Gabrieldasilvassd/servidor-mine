@@ -21,6 +21,21 @@ class TestMinecraftVersion {
     }
 
     @Test
+    @DisplayName("Test parsing old (1.x) and year-based (26.x) version strings")
+    void testParse() {
+        Assertions.assertArrayEquals(new int[] { 21, 11 }, MinecraftVersion.parse("1.21.11"));
+        Assertions.assertArrayEquals(new int[] { 20, 0 }, MinecraftVersion.parse("1.20"));
+        Assertions.assertArrayEquals(new int[] { 26, 3 }, MinecraftVersion.parse("26.3"));
+        Assertions.assertArrayEquals(new int[] { 26, 1 }, MinecraftVersion.parse("26.1.2"));
+        Assertions.assertArrayEquals(new int[] { 26, 4 }, MinecraftVersion.parse("26.4-pre1"));
+        Assertions.assertArrayEquals(new int[] { 0, 0 }, MinecraftVersion.parse("garbage"));
+
+        Assertions.assertTrue(MinecraftVersion.MINECRAFT_1_21.isMinecraftVersion(21, 11));
+        Assertions.assertTrue(MinecraftVersion.MINECRAFT_26.isMinecraftVersion(26, 3));
+        Assertions.assertTrue(MinecraftVersion.MINECRAFT_26.isAtLeast(MinecraftVersion.MINECRAFT_1_21));
+    }
+
+    @Test
     @DisplayName("Test if Minecraft versions match minor versions")
     void testMatchesMinor() {
         Assertions.assertTrue(MinecraftVersion.MINECRAFT_1_16.isMinecraftVersion(16, 1));

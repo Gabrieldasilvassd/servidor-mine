@@ -24,8 +24,7 @@ import org.bukkit.potion.PotionEffectType;
 
 import io.github.bakedlibs.dough.common.CommonPatterns;
 import io.github.bakedlibs.dough.items.ItemMetaSnapshot;
-import io.github.bakedlibs.dough.skins.PlayerHead;
-import io.github.bakedlibs.dough.skins.PlayerSkin;
+import io.github.thebusybiscuit.slimefun4.utils.HeadUtils;
 import io.github.thebusybiscuit.slimefun4.api.MinecraftVersion;
 import io.github.thebusybiscuit.slimefun4.api.exceptions.PrematureCodeException;
 import io.github.thebusybiscuit.slimefun4.api.exceptions.WrongItemStackException;
@@ -287,8 +286,7 @@ public class SlimefunItemStack extends ItemStack {
             return new ItemStack(Material.PLAYER_HEAD);
         }
 
-        PlayerSkin skin = PlayerSkin.fromBase64(getTexture(id, texture));
-        return PlayerHead.getItemStack(skin);
+        return HeadUtils.getItemStack(HeadUtils.fromBase64(getTexture(id, texture)));
     }
 
     private static @Nonnull String getTexture(@Nonnull String id, @Nonnull String texture) {
@@ -307,7 +305,9 @@ public class SlimefunItemStack extends ItemStack {
 
     @Override
     public ItemStack clone() {
-        return new SlimefunItemStack(id, this);
+        // super.clone(), not "this": since Minecraft 26.x the ItemStack copy constructor calls
+        // item.clone(), so passing "this" would call this method again forever (StackOverflowError).
+        return new SlimefunItemStack(id, super.clone());
     }
 
     @Override

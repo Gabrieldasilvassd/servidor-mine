@@ -56,6 +56,17 @@ public enum MinecraftVersion {
     MINECRAFT_1_20_5(20, 5, "1.20.5+"),
 
     /**
+     * This constant represents Minecraft (Java Edition) Version 1.21
+     */
+    MINECRAFT_1_21(21, "1.21.x"),
+
+    /**
+     * This constant represents Minecraft (Java Edition) 26.x, the first versions
+     * of the year-based numbering ("26.1", "26.2", ...). Its "major" version is the year.
+     */
+    MINECRAFT_26(26, "26.x"),
+
+    /**
      * This constant represents an exceptional state in which we were unable
      * to identify the Minecraft Version we are using
      */
@@ -208,6 +219,35 @@ public enum MinecraftVersion {
      *
      * @return Whether this {@link MinecraftVersion} matches the specified version id
      */
+    /**
+     * Parses a Minecraft version string into {major, patch}, in the numbers
+     * {@link #isMinecraftVersion(int, int)} expects.
+     * <p>
+     * "1.21.11" gives {21, 11} (old numbering), "26.3" gives {26, 3} (year-based numbering).
+     * Suffixes such as "-pre1" are ignored. Returns {0, 0} if it cannot be parsed.
+     *
+     * @param version
+     *            The version, e.g. from {@code Bukkit.getMinecraftVersion()}
+     *
+     * @return {major, patch}
+     */
+    public static int[] parse(@Nonnull String version) {
+        String[] parts = version.trim().split("\\.");
+        boolean legacy = parts[0].equals("1");
+        int majorIndex = legacy ? 1 : 0;
+
+        return new int[] { leadingNumber(parts, majorIndex), leadingNumber(parts, majorIndex + 1) };
+    }
+
+    private static int leadingNumber(@Nonnull String[] parts, int index) {
+        if (index >= parts.length) {
+            return 0;
+        }
+
+        String digits = parts[index].replaceFirst("\\D.*$", "");
+        return digits.isEmpty() ? 0 : Integer.parseInt(digits);
+    }
+
     public boolean isMinecraftVersion(int minecraftVersion, int patchVersion) {
         return !isVirtual()
             && this.majorVersion == minecraftVersion

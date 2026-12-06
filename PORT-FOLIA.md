@@ -35,7 +35,7 @@ Ordem sugerida: 7 → 1 → 2 (servidor liga) → 3 → 5 → 4.
 ## Andamento
 
 **Etapa 1 — feita (branch `port/folia-scheduler`), compila e passa os 1782 testes.
-Ainda NÃO testada num servidor Folia de verdade.**
+Testada no Folia 26.3 e 1.21.11 (ver tabela abaixo).**
 - `pom.xml`: compila contra `paper-api` (no lugar do `spigot-api`) e Java 21.
 - `plugin.yml`: `folia-supported: true`.
 - `Slimefun.runSync` ganhou versões por região e por entidade:
@@ -48,20 +48,29 @@ Ainda NÃO testada num servidor Folia de verdade.**
   `ClimbingPick`, `AncientAltarListener:158`, `GrapplingHookListener:190`.
 - Como o jar continua usando só a API do Paper, ele roda **no Paper e no Folia**.
 
-**Teste real — Folia 26.3 (build 30, Java 25), 05/12/2026**
-- ✅ O Folia aceitou o plugin (`folia-supported` funciona).
-- ❌ O Slimefun desliga ao iniciar, por causa da **versão 26.x do Minecraft**, não do Folia
-  (o Slimefun oficial também não roda na 26.x):
-  - `IncompatibleClassChangeError: CustomGameProfile cannot inherit from final class GameProfile`.
-    O `GameProfile` virou `final` na 26.x, e a biblioteca `dough` (pacote `skins`) herda dele
-    para montar as cabeças personalizadas. Acontece em `SlimefunUtils.getCustomHead`.
-  - `MinecraftVersion` não reconhece "26.3" e cai em "Unknown".
-- Próximo teste útil: Folia **1.20.6** ou **1.21.x**, para validar o port sem os problemas da 26.x.
+**Etapa 2 — suporte a Minecraft 1.21 e 26.x — feita.**
+O Slimefun oficial não roda na 1.21 nem na 26.x. O que mudou:
+- Cabeças personalizadas: novo `utils/HeadUtils` usa a API de perfil do Bukkit no lugar do
+  `PlayerSkin`/`PlayerHead` da `dough` (o `GameProfile` virou `final` na 26.x). Os perfis saem
+  iguais aos da `dough` (nome `CS-CoreLib`, mesmo UUID, mesma URL): cabeças antigas e novas empilham.
+- Versão: `MinecraftVersion` ganhou `MINECRAFT_1_21` e `MINECRAFT_26`, e a detecção lê
+  `Bukkit.getMinecraftVersion()` (entende "1.21.11" e "26.3"). Testes de bioma para as duas.
+- Biomas: `BiomeMap`/`BiomeMapParser` sem `EnumMap`/`EnumSet` e com `Registry.BIOME`
+  (o `Biome` deixou de ser enum na 1.21.3).
+- `SlimefunItemStack.clone()` usa `super.clone()`: na 26.x o construtor de cópia do
+  `ItemStack` chama `clone()`, o que dava `StackOverflowError`.
+- `EnchantmentRune` pula materiais que não são item (a 26.x não deixa criar `ItemStack` deles).
+
+**Testes reais (05/12/2026), iniciar + 60 s rodando + desligar:**
+| Servidor | Java | Resultado |
+|---|---|---|
+| Folia 26.3 (build 30) | 25 | ✅ liga sem erros, todos os itens carregados |
+| Folia 1.21.11 (build 14) | 21 | ✅ liga sem erros |
+
+Ainda **não** testado com jogador entrando, máquinas ticando ou redes de energia/cargo.
 
 **Pendências conhecidas (próximas etapas)**
-- **Suporte à 26.x**: trocar o `PlayerSkin`/`CustomGameProfile` da `dough` pela API de perfil
-  do Paper (`Bukkit.createProfile` + `PlayerProfile.setProperty("textures", ...)`) e ensinar o
-  `MinecraftVersion` a reconhecer a numeração 26.x.
+- Testar jogando: entrar, abrir o guia, montar máquinas, energia e cargo.
 - `TickerTask`: o laço continua numa thread async. Tickers síncronos já rodam na
   região certa; os **assíncronos** ainda mexem em blocos fora da região (etapa 3).
 - `CargoNet` e `Network.display` rodam na região do regulador, mas a rede pode ter
@@ -79,6 +88,9 @@ e abre um Pull Request para a `main`. Não mexam no mesmo arquivo ao mesmo tempo
 ## Compilar e testar
 - JDK 21 (https://adoptium.net) e Maven.
 - `mvn package` → o jar sai em `target/`.
+- **Rode o Maven com o JDK 21**, mesmo tendo o 25 instalado: os testes (MockBukkit) quebram
+  no Java 25. No PowerShell: `$env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-21..."`.
+- O servidor Folia 26.x precisa do **Java 25**; o 1.21.x roda no 21.
 - Servidor de teste na pasta `run/` (ignorada pelo git): `folia.jar` de
   https://papermc.io/downloads/folia, plugin em `run/plugins/`.
 - `java -Xmx4G -jar folia.jar --nogui`

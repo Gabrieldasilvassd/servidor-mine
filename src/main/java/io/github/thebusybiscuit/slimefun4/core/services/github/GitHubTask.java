@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 
 import org.bukkit.Bukkit;
 
-import io.github.bakedlibs.dough.skins.PlayerSkin;
+import com.destroystokyo.paper.profile.ProfileProperty;
 import io.github.bakedlibs.dough.skins.UUIDLookup;
 import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 
@@ -141,8 +141,10 @@ class GitHubTask implements Runnable {
         }
 
         if (uuid.isPresent()) {
-            CompletableFuture<PlayerSkin> future = PlayerSkin.fromPlayerUUID(Slimefun.instance(), uuid.get());
-            Optional<String> skin = Optional.of(future.get().getProfile().getBase64Texture());
+            // Paper's profile API (dough's PlayerSkin breaks on Minecraft 26.x). We are on an async thread, so blocking is fine.
+            com.destroystokyo.paper.profile.PlayerProfile profile = Bukkit.createProfile(uuid.get());
+            profile.complete(true);
+            Optional<String> skin = profile.getProperties().stream().filter(p -> p.getName().equals("textures")).map(ProfileProperty::getValue).findFirst();
             skins.put(contributor.getMinecraftName(), skin.orElse(""));
             return skin.orElse(null);
         } else {

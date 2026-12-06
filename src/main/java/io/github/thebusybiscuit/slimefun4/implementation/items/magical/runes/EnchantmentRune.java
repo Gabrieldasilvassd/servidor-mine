@@ -52,6 +52,9 @@ public class EnchantmentRune extends SimpleSlimefunItem<ItemDropHandler> {
         for (Material mat : Material.values()) {
             if (Slimefun.instance().isUnitTest() && mat.isLegacy()) continue;
 
+            // Since Minecraft 26.x, new ItemStack(...) throws for materials that are not items (e.g. wall signs)
+            if (!mat.isLegacy() && !mat.isItem()) continue;
+
             List<Enchantment> enchantments = new ArrayList<>();
 
             for (Enchantment enchantment : Enchantment.values()) {

@@ -530,8 +530,10 @@ public class Slimefun extends JavaPlugin implements SlimefunAddon {
             }
 
             // Now check the actual Version of Minecraft
-            int version = PaperLib.getMinecraftVersion();
-            int patchVersion = PaperLib.getMinecraftPatchVersion();
+            // Paper API: "1.21.11" or, with the year-based numbering, "26.3" (PaperLib only knows "1.x")
+            int[] parsed = MinecraftVersion.parse(Bukkit.getMinecraftVersion());
+            int version = parsed[0];
+            int patchVersion = parsed[1];
 
             if (version > 0) {
                 // Check all supported versions of Minecraft
