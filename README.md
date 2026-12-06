@@ -81,6 +81,22 @@ mvn package
 ```
 O plugin sai em `target/Slimefun v4.9-UNOFFICIAL.jar`.
 
+## 🎮 Launcher (Windows)
+`tools/launcher/ServidorMine.exe`: um programa só, com cara de Minecraft (fundo de terra, botões de pedra,
+título com frase amarela), para quem hospeda o servidor no PC:
+
+- **Ligar / Desligar / Reiniciar** o servidor (desligar sempre salva o mundo com `stop`).
+- **Console** dentro da janela, com cores, e caixa para digitar comandos (Enter envia).
+- Status com o **sinal de conexão** e a lista de **jogadores online**.
+- **Backup** em zip (mundo, dados do Slimefun, plugins) com o servidor desligado; guarda os 10 mais novos.
+- **Jogar**: abre o Minecraft Launcher (também o do CurseForge) no perfil "Slimefun Folia 26.3".
+- **Configurar**: pasta do servidor, Java 25, memória e o Minecraft Launcher (fica em `launcher.ini`, ao lado do `.exe`).
+- Fechar a janela com o servidor ligado pergunta e desliga salvando antes.
+
+Recompilar depois de mudar o código (usa o compilador C# que já vem no Windows):
+```powershell
+.\tools\launcher\compilar.ps1
+```
 ## 🧪 Testes
 - **Unitários:** `mvn package` roda os 1786 testes (use o JDK 21).
 - **Num Folia de verdade, sem jogador:** `tools/testar-no-folia.ps1` baixa o Folia oficial,
@@ -104,6 +120,7 @@ Achou um bug? Abra uma [issue](../../issues/new/choose) (tem formulário).
 | Caminho | O que é |
 |---|---|
 | `src/` | Código do Slimefun (Java), onde fica o port |
+| `tools/launcher/` | Launcher do servidor (`ServidorMine.exe`, código em C#) |
 | `tools/testar-no-folia.ps1` | Teste automático num Folia de verdade (no branch do PR) |
 | `PORT-FOLIA.md` | O que quebra no Folia, o que foi feito, resultados dos testes |
 | `ADDONS.md` | Painel dos 28 addons: fonte original, base do port, status |
