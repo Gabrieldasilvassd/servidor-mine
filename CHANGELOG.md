@@ -5,6 +5,11 @@ Tudo o que mudou, do mais novo para o mais antigo. Detalhes técnicos de cada et
 
 ## [Em andamento] — 06/12/2026
 
+### Launcher
+- **`tools/launcher/ServidorMine.exe`**: launcher do servidor para Windows no estilo Minecraft. Liga, desliga e reinicia o
+  servidor (salvando), mostra o console com cores e recebe comandos, lista os jogadores online, faz backup em zip e abre
+  o Minecraft para jogar. Feito em C# com o compilador que já vem no Windows (`compilar.ps1`).
+
 ### Servidor
 - `PLUGINS.md`: lista de plugins comuns que rodam no Folia 26.3 (LuckPerms, VaultUnlocked, WorldGuard, EssentialsC,
   HuskHomes, Geyser...), o que não roda (EssentialsX, Vault, GriefPrevention, Dynmap) e o que usar no lugar.

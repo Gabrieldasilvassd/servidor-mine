@@ -22,3 +22,6 @@ dependency-reduced-pom.xml
 # Build dos addons
 addons/*/target/
 libs/*/target/
+
+# configuração local do launcher
+tools/launcher/launcher.ini
