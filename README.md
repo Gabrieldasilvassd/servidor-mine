@@ -1,7 +1,17 @@
 # Slimefun para Folia
 
+[![Folia](https://img.shields.io/badge/Folia-26.3%20%7C%201.21.11-1D76DB)](https://papermc.io/software/folia)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.21%20%7C%2026.x-5319E7)](#)
+[![Java](https://img.shields.io/badge/Java-21%20(compilar)%20%7C%2025%20(26.x)-orange)](https://adoptium.net)
+[![Progresso](https://img.shields.io/badge/progresso-83%25-yellowgreen)](#-progresso-do-port)
+[![Licença](https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-blue)](LICENSE)
+
 Port do [Slimefun 4](https://github.com/Slimefun/Slimefun4) para servidores **Folia**
 (o fork multithread do Paper), feito em dupla: Brasil + Espanha.
+O Slimefun oficial não roda no Folia nem no Minecraft 1.21/26.x; este port roda nos dois.
+
+**Sumário:** [Progresso](#-progresso-do-port) · [Baixar](#-baixar) · [Compilar](#-compilar) ·
+[Testes](#-testes) · [Hospedar](#-hospedar) · [Contribuir](#-contribuir) · [Estrutura](#-estrutura)
 
 ## 📊 Progresso do port
 
@@ -14,65 +24,83 @@ Port do [Slimefun 4](https://github.com/Slimefun/Slimefun4) para servidores **Fo
 | 3 | Máquinas ticando na região certa | ✅ Feita e testada |
 | 4 | Redes de energia e cargo entre regiões | ✅ Feita e testada |
 | 5 | Dados compartilhados seguros entre threads | ✅ Feita e testada |
-| 6 | Teste jogando (menus, guia, mochila, gancho) | 🔄 Máquinas e cargo testados sem jogador; falta alguém jogar |
+| 6 | Teste jogando (menus, guia, mochila, gancho) | 🔄 Máquinas e cargo testados sem jogador; falta alguém jogar ([#2](../../issues/2)) |
 
 **✅ Funciona** (testado em servidor Folia de verdade)
-- Liga sem erros no **Folia 26.3** (Java 25) e no **Folia 1.21.11** (Java 21)
-- Todos os 555 itens e 258 pesquisas carregam
-- Redes de energia e cargo ticando, inclusive esticadas entre duas regiões
-- Dados dos blocos, jogadores e máquinas seguros com várias regiões ao mesmo tempo
-- Máquinas trabalhando de verdade: minério → Fornalha Elétrica → cargo → Pulverizadora, 16 de 16 itens, no 26.3 e no 1.21.11
+- Liga sem erros no **Folia 26.3** (Java 25) e no **Folia 1.21.11** (Java 21); 555 itens e 258 pesquisas carregam
+- Máquinas trabalhando: minério → Fornalha Elétrica → cargo → Pulverizadora, 16 de 16 itens (26.3 e 1.21.11)
+- Gerador a carvão abastecido por cargo alimentando a fornalha
 - Estresse: 12 máquinas em 3 regiões em paralelo, sem perder item
-- Auto-save a cada minuto com tudo rodando
+- Chunk descarregado e recarregado: as máquinas param e voltam sozinhas
+- Reinício do servidor no meio do trabalho, auto-save a cada minuto com tudo rodando
 - Comandos `/sf` pelo console (help, versions, timings, debug, give, stats...)
+- Sem teleporte síncrono, jogadores e entidades sempre na thread certa
 - 1786 testes automáticos passando
 
-**⚠️ Ainda não funciona / não testado**
-- Ninguém entrou para jogar ainda: menus abertos na mão, guia, mochila, gancho, armaduras
-- Aviso `[dough: items] Failed to detect items nbt methods` uma vez ao ligar na 26.x (não quebra nada)
-- Addons do Slimefun: não testados, a maioria deve quebrar na 26.x
-- Build automático no GitHub (aba Actions) parado: conta com pendência de cobrança
+**⚠️ Ainda não funciona / não testado** ([todas as issues](../../issues))
+- Ninguém entrou para jogar ainda: menus na mão, guia, mochila, gancho, armaduras ([#2](../../issues/2))
+- Item que está sendo processado some se o servidor reinicia; o Slimefun original faz igual ([#3](../../issues/3))
+- Addons do Slimefun: não testados ([#4](../../issues/4))
+- Aviso `[dough: items] Failed to detect items nbt methods` uma vez ao ligar na 26.x, sem efeito ([#6](../../issues/6))
+- Build automático (aba Actions) parado por trava de cobrança da conta ([#7](../../issues/7))
 
-**Código em andamento:** [PR #1](https://github.com/Gabrieldasilvassd/servidor-mine/pull/1) · detalhes técnicos em [PORT-FOLIA.md](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/folia-scheduler/PORT-FOLIA.md) (versão do PR)
+**Código em andamento:** [PR #1](../../pull/1) · detalhes técnicos em
+[PORT-FOLIA.md](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/folia-scheduler/PORT-FOLIA.md) (versão do PR)
 
-## Estrutura
+## 📦 Baixar
+O `.jar` pronto fica em [Releases](../../releases) (versões de teste marcadas como *pre-release*).
+Coloque em `plugins/` de um servidor **Folia 26.3** (Java 25) ou **Folia 1.21.11** (Java 21).
+
+> Ainda em teste: faça backup do mundo e da pasta `data-storage/` antes de usar.
+
+## 🔨 Compilar
+Precisa de **JDK 21** e **Maven** (passo a passo em [CONTRIBUTING.md](CONTRIBUTING.md)).
+
+```powershell
+git clone https://github.com/Gabrieldasilvassd/servidor-mine.git
+cd servidor-mine
+git switch port/folia-scheduler   # o port está aqui até o PR #1 entrar na main
+mvn package
+```
+O plugin sai em `target/Slimefun v4.9-UNOFFICIAL.jar`.
+
+## 🧪 Testes
+- **Unitários:** `mvn package` roda os 1786 testes (use o JDK 21).
+- **Num Folia de verdade, sem jogador:** `tools/testar-no-folia.ps1` baixa o Folia oficial,
+  monta uma cadeia de máquinas com energia e cargo, roda o servidor e diz **PASSOU/FALHOU**.
+  ```powershell
+  ./tools/testar-no-folia.ps1 -Versao 26.3 -Java "C:\Program Files\Eclipse Adoptium\jdk-25...\bin\java.exe"
+  ./tools/testar-no-folia.ps1 -Versao 1.21.11 -Java java -Regioes 3   # estresse em 3 regiões
+  ```
+  Rodar o servidor implica aceitar a [EULA do Minecraft](https://aka.ms/MinecraftEULA).
+
+## 🌐 Hospedar
+- **Para testar entre vocês:** um roda o servidor no PC e libera com o [playit.gg](https://playit.gg) (grátis, sem abrir porta).
+- **Servidor aberto:** um VPS com **vários núcleos** (o Folia só compensa com muitos núcleos e jogadores espalhados).
+- **Hospedagem pronta:** precisa deixar enviar o `.jar` do Folia e o plugin; muitas só oferecem Paper/Spigot.
+
+## 🤝 Contribuir
+Fluxo de trabalho, regras do Folia e preparação do PC: [CONTRIBUTING.md](CONTRIBUTING.md).
+Achou um bug? Abra uma [issue](../../issues/new/choose) (tem formulário).
+
+## 📁 Estrutura
 | Caminho | O que é |
 |---|---|
 | `src/` | Código do Slimefun (Java), onde fica o port |
-| `PORT-FOLIA.md` | O que quebra no Folia, o que já foi feito e o que falta |
+| `tools/testar-no-folia.ps1` | Teste automático num Folia de verdade (no branch do PR) |
+| `PORT-FOLIA.md` | O que quebra no Folia, o que foi feito, resultados dos testes |
+| `CONTRIBUTING.md` | Como trabalhamos e as regras do Folia |
 | `README-SLIMEFUN.md` | README original do Slimefun |
-| `run/` | Servidor de teste local (ignorado pelo git) |
-| `.github/workflows/build.yml` | Compila e testa a cada push |
-
-## Começar (cada um, uma vez)
-1. Instale o **JDK 21** e o **Maven**:
-   - `winget install --id EclipseAdoptium.Temurin.21.JDK -e`
-   - Maven: https://maven.apache.org/download.cgi (descompacte e ponha a pasta `bin` no PATH)
-2. Clone: `git clone https://github.com/Gabrieldasilvassd/servidor-mine.git`
-3. Compile: `mvn package` → o plugin sai em `target/Slimefun v4.9-UNOFFICIAL.jar`
-
-Não quer compilar? Abra a aba **Actions** no GitHub, clique na última execução verde
-e baixe o `.jar` em **Artifacts**.
-
-## Testar num servidor Folia
-1. Baixe o Folia em https://papermc.io/downloads/folia (o 26.x pede **Java 25**).
-2. Crie `run/<versão>/`, coloque `folia.jar` lá e o plugin em `run/<versão>/plugins/`.
-3. Dentro da pasta: `java -Xmx4G -jar folia.jar --nogui` (na 1ª vez, aceite o `eula.txt`).
-4. Para o colega entrar no seu servidor: use [playit.gg](https://playit.gg).
-
-## Como trabalhamos
-- **`main`** sempre compila. Ninguém faz push direto nela.
-- Cada tarefa do `PORT-FOLIA.md` vira um branch: `port/<assunto>` (ex.: `port/ticker-task`).
-- Terminou? Abra um **Pull Request** para a `main`, o outro revisa e aprova.
-- Antes de começar o dia: `git switch main` e `git pull`.
-- Um arquivo, uma pessoa por vez: combinem quem mexe em quê.
+| `run/` | Servidores de teste locais (ignorado pelo git) |
+| `.github/` | Build, templates de issue e de PR |
 
 ## Puxar atualizações do Slimefun original
-```
+```powershell
 git remote add upstream https://github.com/Slimefun/Slimefun4.git   # só na 1ª vez
 git fetch upstream
 git merge upstream/master
 ```
 
 ## Licença
-GPL-3.0, a mesma do Slimefun ([LICENSE](LICENSE)). Se distribuírem o `.jar`, o código-fonte vai junto.
+GPL-3.0, a mesma do Slimefun ([LICENSE](LICENSE)). Quem distribuir o `.jar` precisa
+oferecer o código-fonte junto (este repositório). Slimefun © The Slimefun 4 Community.

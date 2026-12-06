@@ -1,0 +1,36 @@
+name: Bug
+description: Algo quebrou no Slimefun rodando no Folia
+labels: [bug]
+body:
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que aconteceu
+      description: O que você fez, o que esperava e o que aconteceu.
+      placeholder: Coloquei uma Fornalha Elétrica na rede, ela não cozinhou nada...
+    validations:
+      required: true
+  - type: input
+    id: folia
+    attributes:
+      label: Versão do Folia
+      description: Aparece em `/sf versions` (ex. Folia 26.3-30).
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit ou PR do plugin
+      description: Qual versão do código você compilou (ex. o último commit do PR #1).
+  - type: textarea
+    id: log
+    attributes:
+      label: Log do console
+      description: O erro inteiro, desde a primeira linha "ERROR" ou "Exception".
+      render: text
+  - type: checkboxes
+    id: upstream
+    attributes:
+      label: Também acontece no Slimefun original?
+      options:
+        - label: Testei no Paper com o Slimefun oficial e acontece lá também
