@@ -6,6 +6,9 @@ Tudo o que mudou, do mais novo para o mais antigo. Detalhes técnicos de cada et
 ## [Em andamento] — 06/12/2026
 
 ### Addons
+- **SefiLib** portada (`libs/SefiLib`); **Cultivation e SlimeFrame** portados (**24 de 28**, 4362 itens com o Slimefun,
+  testados juntos no Folia 26.3). Cultivation limpa displays órfãos na região do chunk que carrega (sem varredura global
+  ao ligar) e o `removeEntities` exige raio; SlimeFrame embute ACF e CustomBlockData (que já sabe rodar no Folia).
 - **Supreme e FNAmplifications** portados (**22 de 28**, 2783 itens com o Slimefun, testados juntos no Folia 26.3).
   Supreme embute InfinityLib e GuizhanLib 0.9.0. FNAmplifications ganhou um `FoliaRunnable` (timer no scheduler de uma
   entidade âncora) no lugar do `BukkitRunnable` das armas arremessadas, tocha, guardião e Air Strider; gemas e cajados
