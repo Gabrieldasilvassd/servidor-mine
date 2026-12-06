@@ -29,6 +29,7 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.PluginDescriptionFile;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.Location;
+import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.entity.Entity;
 
 import io.papermc.paper.threadedregions.scheduler.GlobalRegionScheduler;
@@ -1049,7 +1050,7 @@ public class Slimefun extends JavaPlugin implements SlimefunAddon {
      * 
      * @return The resulting {@link ScheduledTask} or null if Slimefun was disabled
      */
-    public static @Nullable ScheduledTask runSync(@Nonnull Runnable runnable, long delay) {
+    public static @Nullable BukkitTask runSync(@Nonnull Runnable runnable, long delay) {
         Validate.notNull(runnable, "Cannot run null");
         Validate.isTrue(delay >= 0, "The delay cannot be negative");
 
@@ -1060,7 +1061,16 @@ public class Slimefun extends JavaPlugin implements SlimefunAddon {
         // Folia: the global region thread may NOT touch blocks or entities.
         // Use runSync(Location, ...) or runSync(Entity, ...) for that.
         GlobalRegionScheduler scheduler = instance.getServer().getGlobalRegionScheduler();
-        return delay == 0 ? scheduler.run(instance, t -> runnable.run()) : scheduler.runDelayed(instance, t -> runnable.run(), delay);
+
+        if (delay == 0) {
+            scheduler.run(instance, t -> runnable.run());
+        } else {
+            scheduler.runDelayed(instance, t -> runnable.run(), delay);
+        }
+
+        // Keeps the original signature (returns BukkitTask) so addons compiled against the official
+        // Slimefun still link. Folia has no BukkitTask; the method was always documented as nullable.
+        return null;
     }
 
     /**
@@ -1153,7 +1163,7 @@ public class Slimefun extends JavaPlugin implements SlimefunAddon {
      * 
      * @return The resulting {@link ScheduledTask} or null if Slimefun was disabled
      */
-    public static @Nullable ScheduledTask runSync(@Nonnull Runnable runnable) {
+    public static @Nullable BukkitTask runSync(@Nonnull Runnable runnable) {
         return runSync(runnable, 0);
     }
 
