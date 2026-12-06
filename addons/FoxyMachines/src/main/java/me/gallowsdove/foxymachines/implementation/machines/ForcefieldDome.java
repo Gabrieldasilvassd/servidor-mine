@@ -1,0 +1,316 @@
+package me.gallowsdove.foxymachines.implementation.machines;
+
+import com.google.common.reflect.TypeToken;
+import com.google.gson.Gson;
+import dev.drake.infinitylib.common.Scheduler;
+import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
+import io.github.thebusybiscuit.slimefun4.api.recipes.RecipeType;
+import io.github.thebusybiscuit.slimefun4.core.attributes.EnergyNetComponent;
+import io.github.thebusybiscuit.slimefun4.core.handlers.BlockBreakHandler;
+import io.github.thebusybiscuit.slimefun4.core.handlers.BlockPlaceHandler;
+import io.github.thebusybiscuit.slimefun4.core.handlers.BlockUseHandler;
+import io.github.thebusybiscuit.slimefun4.core.networks.energy.EnergyNetComponentType;
+import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
+import io.github.thebusybiscuit.slimefun4.libraries.dough.protection.Interaction;
+import io.github.thebusybiscuit.slimefun4.utils.SlimefunUtils;
+import lombok.SneakyThrows;
+import me.gallowsdove.foxymachines.FoxyMachines;
+import me.gallowsdove.foxymachines.Items;
+import me.gallowsdove.foxymachines.utils.EmptySphereBlocks;
+import me.gallowsdove.foxymachines.utils.SimpleLocation;
+import me.mrCookieSlime.CSCoreLibPlugin.Configuration.Config;
+import me.mrCookieSlime.Slimefun.Objects.handlers.BlockTicker;
+import me.mrCookieSlime.Slimefun.api.BlockStorage;
+import org.bukkit.*;
+import org.bukkit.block.Block;
+import org.bukkit.entity.Player;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.inventory.ItemStack;
+
+import javax.annotation.Nonnull;
+import java.io.*;
+import java.lang.reflect.Type;
+import java.util.*;
+
+public final class ForcefieldDome extends SlimefunItem implements EnergyNetComponent {
+
+    private static final String VOLATILE_BLOCK_PREFIX = "forcefield_volatile";
+    private static final String GENERATED_BARRIER_PREFIX = "forcefield_barrier";
+
+    // Store coordinates instead of Bukkit Block instances so active domes do not retain chunks in memory.
+    private static final Set<SimpleLocation> FORCEFIELD_BLOCKS = new HashSet<>();
+    private static final Set<SimpleLocation> GENERATED_BARRIERS = new HashSet<>();
+
+    public static final int ENERGY_CONSUMPTION = 6000;
+
+    private static final Set<Material> MATERIALS_TO_REPLACE = Set.of(Material.AIR, Material.CAVE_AIR, Material.WATER,
+            Material.LAVA);
+
+    public static ArrayList<SimpleLocation> domeLocations = new ArrayList<>();
+
+    public static ForcefieldDome INSTANCE = new ForcefieldDome();
+
+    public ForcefieldDome() {
+        super(Items.MACHINES_ITEM_GROUP, Items.FORCEFIELD_DOME, RecipeType.ENHANCED_CRAFTING_TABLE, new ItemStack[]{
+                Items.SWEETENED_SWEET_INGOT, Items.FORCEFIELD_STABILIZER, Items.SWEETENED_SWEET_INGOT,
+                Items.FORCEFIELD_STABILIZER, Items.FORCEFIELD_ENGINE, Items.FORCEFIELD_STABILIZER,
+                Items.SWEETENED_SWEET_INGOT, Items.FORCEFIELD_STABILIZER, Items.SWEETENED_SWEET_INGOT
+        });
+
+        this.addItemHandler(onTick(), onPlace(), onUse(), onBreak());
+    }
+
+    @Nonnull
+    private BlockTicker onTick()
+    {
+        return new BlockTicker() {
+            public void tick(@Nonnull Block b, @Nonnull SlimefunItem sf, @Nonnull Config data) {
+                Location l = b.getLocation();
+
+                String active = BlockStorage.getLocationInfo(b.getLocation(), "active");
+
+                if (getCharge(l) <= ENERGY_CONSUMPTION && "true".equals(active)) {
+                    setDomeInactive(b);
+                }
+
+                if ("true".equals(active)) {
+                    removeCharge(l, ENERGY_CONSUMPTION);
+                }
+            }
+
+            public boolean isSynchronized() {
+                return true;
+            }
+        };
+    }
+
+    @Nonnull
+    private BlockPlaceHandler onPlace() {
+        return new BlockPlaceHandler(false) {
+            @SneakyThrows
+            @Override
+            public void onPlayerPlace(@Nonnull BlockPlaceEvent e) {
+                Block b = e.getBlockPlaced();
+                BlockStorage.addBlockInfo(b, "owner", e.getPlayer().getUniqueId().toString());
+                BlockStorage.addBlockInfo(b, "active", "false");
+                BlockStorage.addBlockInfo(b, "cooldown", "false");
+                domeLocations.add(new SimpleLocation(b, "forcefield"));
+                // saveDomeLocations();
+            }
+        };
+    }
+
+    @Nonnull
+    private BlockBreakHandler onBreak(){
+        return new BlockBreakHandler(false, false) {
+            @SneakyThrows
+            @Override
+            public void onPlayerBreak(@Nonnull BlockBreakEvent e, @Nonnull ItemStack item, @Nonnull List<ItemStack> list) {
+                Block b = e.getBlock();
+                setDomeInactive(b);
+                SimpleLocation loc = new SimpleLocation(b, "forcefield");
+                if (domeLocations.contains(loc)) {
+                    domeLocations.remove(loc);
+                    saveDomeLocations();
+                }
+            }
+        };
+    }
+
+    @Nonnull
+    public BlockUseHandler onUse() {
+        return e -> {
+            if (!SlimefunUtils.isItemSimilar(e.getPlayer().getInventory().getItemInMainHand(), Items.REMOTE_CONTROLLER, true, false)) {
+                Block b = e.getClickedBlock().get();
+                if ("false".equals(BlockStorage.getLocationInfo(b.getLocation(), "cooldown"))) {
+                    String active = BlockStorage.getLocationInfo(b.getLocation(), "active");
+                    if ("false".equals(active)) {
+                        if (getCharge(b.getLocation()) >= ENERGY_CONSUMPTION) {
+                            setDomeActive(b);
+                            e.getPlayer().sendMessage(ChatColor.LIGHT_PURPLE + "The dome has been activated.");
+
+                            BlockStorage.addBlockInfo(b, "cooldown", "true");
+                            Scheduler.run(200, () ->
+                                    BlockStorage.addBlockInfo(b, "cooldown", "false"));
+                        } else {
+                            e.getPlayer().sendMessage(ChatColor.LIGHT_PURPLE + "You don't have enough energy.");
+                        }
+                    } else {
+                        setDomeInactive(b);
+                        e.getPlayer().sendMessage(ChatColor.LIGHT_PURPLE + "The dome has been deactivated.");
+
+                        BlockStorage.addBlockInfo(b, "cooldown", "true");
+                        Scheduler.run(200, () ->
+                                BlockStorage.addBlockInfo(b, "cooldown", "false"));
+                    }
+                } else {
+                    e.getPlayer().sendMessage(ChatColor.LIGHT_PURPLE + "You must wait at least 10 seconds before activating the dome again.");
+                }
+                e.cancel();
+            }
+        };
+    }
+
+    @Nonnull
+    @Override
+    public EnergyNetComponentType getEnergyComponentType() {
+        return EnergyNetComponentType.CONSUMER;
+    }
+
+    @Override
+    public int getCapacity() {
+        return ENERGY_CONSUMPTION * 4;
+    }
+
+    private void setDomeActive(@Nonnull Block b) {
+        ArrayList<Block> domeBlocks = EmptySphereBlocks.get(b, 32);
+        String owner = BlockStorage.getLocationInfo(b.getLocation(), "owner");
+
+        for (Block block : domeBlocks) {
+            if (hasOwnerPermission(owner, block)) {
+                if (MATERIALS_TO_REPLACE.contains(block.getType())) {
+                    block.setType(Material.BARRIER);
+                    GENERATED_BARRIERS.add(new SimpleLocation(block, GENERATED_BARRIER_PREFIX));
+                } else if (block.getType() != Material.BARRIER) {
+                    FORCEFIELD_BLOCKS.add(new SimpleLocation(block, VOLATILE_BLOCK_PREFIX));
+                }
+            }
+        }
+        BlockStorage.addBlockInfo(b, "active", "true");
+    }
+
+    private void setDomeInactive(@Nonnull Block b) {
+        ArrayList<Block> domeBlocks = EmptySphereBlocks.get(b, 32);
+        String owner = BlockStorage.getLocationInfo(b.getLocation(), "owner");
+
+        for(Block block: domeBlocks) {
+            if (hasOwnerPermission(owner, block)) {
+                if (block.getType() == Material.BARRIER && GENERATED_BARRIERS.remove(new SimpleLocation(block, GENERATED_BARRIER_PREFIX))) {
+                    block.setType(Material.AIR);
+                } else {
+                    FORCEFIELD_BLOCKS.remove(new SimpleLocation(block, VOLATILE_BLOCK_PREFIX));
+                }
+            }
+        }
+        BlockStorage.addBlockInfo(b, "active", "false");
+    }
+
+    public void switchActive(@Nonnull Block b, @Nonnull Player p) {
+        if ("false".equals(BlockStorage.getLocationInfo(b.getLocation(), "cooldown"))) {
+            String active = BlockStorage.getLocationInfo(b.getLocation(), "active");
+            if ("false".equals(active)) {
+                if (getCharge(b.getLocation()) >= ENERGY_CONSUMPTION) {
+                    setDomeActive(b);
+                    p.sendMessage(ChatColor.LIGHT_PURPLE + "The dome has been activated.");
+
+                    BlockStorage.addBlockInfo(b, "cooldown", "true");
+                    Scheduler.run(200, () ->
+                            BlockStorage.addBlockInfo(b, "cooldown", "false"));
+                } else {
+                    p.sendMessage(ChatColor.LIGHT_PURPLE + "You don't have enough energy.");
+                }
+            } else {
+                setDomeInactive(b);
+                p.sendMessage(ChatColor.LIGHT_PURPLE + "The dome has been deactivated.");
+
+                BlockStorage.addBlockInfo(b, "cooldown", "true");
+                Scheduler.run(200, () ->
+                        BlockStorage.addBlockInfo(b, "cooldown", "false"));
+            }
+        } else {
+            p.sendMessage(ChatColor.LIGHT_PURPLE + "You must wait at least 10 seconds before activating the dome again.");
+        }
+    }
+
+    public void setupDomes() {
+        for (Iterator<SimpleLocation> iterator = domeLocations.iterator(); iterator.hasNext();) {
+            SimpleLocation loc = iterator.next();
+            World w = Bukkit.getServer().getWorld(UUID.fromString(loc.getWorldUUID()));
+            if (w == null) {
+                iterator.remove();
+                continue;
+            }
+            Block b = w.getBlockAt(loc.getX(), loc.getY(), loc.getZ());
+            if ("true".equals(BlockStorage.getLocationInfo(b.getLocation(), "active"))) {
+                setDomeActive(b);
+                // Legacy active domes did not record their generated barriers. Preserve their existing cleanup behavior.
+                for (Block block : EmptySphereBlocks.get(b, 32)) {
+                    if (block.getType() == Material.BARRIER) {
+                        GENERATED_BARRIERS.add(new SimpleLocation(block, GENERATED_BARRIER_PREFIX));
+                    }
+                }
+            }
+            BlockStorage.addBlockInfo(b, "cooldown", "false");
+        }
+    }
+
+    private boolean hasOwnerPermission(String owner, Block block) {
+        if (owner == null) {
+            return false;
+        }
+
+        try {
+            return Slimefun.getProtectionManager().hasPermission(Bukkit.getOfflinePlayer(UUID.fromString(owner)), block, Interaction.BREAK_BLOCK);
+        } catch (IllegalArgumentException ignored) {
+            FoxyMachines.log(java.util.logging.Level.WARNING, "Ignoring Forcefield Dome with invalid owner data at " + block.getLocation());
+            return false;
+        }
+    }
+
+    /**
+     * Restores a protected volatile block after an external break event without retaining its chunk.
+     */
+    public static boolean restoreVolatileBlock(Block block) {
+        if (!FORCEFIELD_BLOCKS.remove(new SimpleLocation(block, VOLATILE_BLOCK_PREFIX))) {
+            return false;
+        }
+
+        GENERATED_BARRIERS.add(new SimpleLocation(block, GENERATED_BARRIER_PREFIX));
+        Bukkit.getScheduler().runTask(FoxyMachines.getInstance(), () -> block.setType(Material.BARRIER));
+        return true;
+    }
+
+
+    public static void saveDomeLocations() throws IOException {
+        Gson gson = new Gson();
+
+        String pluginFolder = FoxyMachines.getInstance().folderPath;
+
+        File file = new File(pluginFolder + File.separator + "domedata");
+        File filePath = new File(pluginFolder);
+
+        filePath.mkdirs();
+        if (!file.exists()) {
+            file.createNewFile();
+        }
+
+        BufferedWriter writer = new BufferedWriter(new FileWriter(file, false));
+        writer.write(gson.toJson(ForcefieldDome.domeLocations));
+        writer.close();
+    }
+
+    public static void loadDomeLocations() throws IOException {
+        Gson gson = new Gson();
+
+        File file = new File(FoxyMachines.getInstance().folderPath + "domedata");
+        File filePath = new File(FoxyMachines.getInstance().folderPath);
+
+        filePath.mkdirs();
+        if (!file.exists()) {
+            file.createNewFile();
+        }
+
+        BufferedReader reader = new BufferedReader(new FileReader(file));
+        String json = reader.readLine();
+        reader.close();
+
+        Type type = new TypeToken<ArrayList<SimpleLocation>>() {}.getType();
+        ForcefieldDome.domeLocations = gson.fromJson(json, type);
+
+        if (ForcefieldDome.domeLocations == null) {
+            ForcefieldDome.domeLocations = new ArrayList<>();
+        }
+    }
+
+}

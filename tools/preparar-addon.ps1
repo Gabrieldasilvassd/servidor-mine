@@ -36,6 +36,16 @@ foreach ($f in Get-ChildItem "$dir\src\main\java" -Recurse -Filter *.java) {
     $t = [regex]::Replace($t, '(?m)^\s*new\s+\w*(GitHubBuildsUpdater|BlobBuildUpdater)\([^;]*\)\.start\(\);\s*\r?\n', '')
     $t = [regex]::Replace($t, '(?m)^\s*DrakesLabsReleaseUpdate\.\w+\([^;]*\);\s*\r?\n', '')
     $t = [regex]::Replace($t, '(?m)^\s*new\s+Metrics\(this,\s*\d+\);\s*\r?\n', '')
+    # Cabeças da dough (PlayerSkin herda de GameProfile, que é final na 26.x): usar o HeadUtils do nosso Slimefun
+    if ($t -match 'PlayerHead\.getItemStack\(\s*PlayerSkin\.fromHashCode\(') {
+        $t = [regex]::Replace($t, 'PlayerHead\.getItemStack\((\s*)PlayerSkin\.fromHashCode\(', 'HeadUtils.getItemStack($1HeadUtils.fromHash(')
+        $t = [regex]::Replace($t, '(?m)^import io\.github\.thebusybiscuit\.slimefun4\.libraries\.dough\.skins\.(PlayerHead|PlayerSkin);\r?\n', '')
+        if ($t -notmatch 'import io\.github\.thebusybiscuit\.slimefun4\.utils\.HeadUtils;') {
+            $t = [regex]::Replace($t, '(?m)^(package [\w.]+;\r?\n)', "`$1
+import io.github.thebusybiscuit.slimefun4.utils.HeadUtils;
+")
+        }
+    }
     # Na 26.x a dough devolve "unknown" para o nome de todo item vanilla: usar o helper corrigido do nosso Slimefun
     if ($t -match 'ItemUtils\.getItemName\(') {
         $t = $t.Replace('ItemUtils.getItemName(', 'SlimefunUtils.getItemName(')
