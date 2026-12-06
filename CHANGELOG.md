@@ -6,6 +6,9 @@ Tudo o que mudou, do mais novo para o mais antigo. Detalhes técnicos de cada et
 ## [Em andamento] — 06/12/2026
 
 ### Addons
+- **InfinityLib** portada para Folia (`libs/InfinityLib`): `Scheduler` com versões global, por região, por entidade
+  e assíncrona; cada addon embute e renomeia a biblioteca (`preparar-addon.ps1 -InfinityLib`).
+- **SimpleUtils** portado com ela (**12 de 28**, 402 itens, testados juntos no Folia 26.3).
 - **TranscEndence e LiteXpansion** portados (**11 de 28**, 398 itens, testados juntos no Folia 26.3): tarefas por
   jogador, efeitos e animações nos schedulers certos, registro concorrente (TranscEndence); métricas removidas, nerf
   no scheduler global, ExtraUtils embutida (LiteXpansion).
