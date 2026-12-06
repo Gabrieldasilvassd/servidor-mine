@@ -6,6 +6,10 @@ Tudo o que mudou, do mais novo para o mais antigo. Detalhes técnicos de cada et
 ## [Em andamento] — 06/12/2026
 
 ### Addons
+- **MobCapturer e GeneticChickengineering** portados (**16 de 28**, 1761 itens e 351 pesquisas com o Slimefun, testados
+  juntos no Folia 26.3). MobCapturer ficou sem GuizhanLib (só usava duas classes) e trata Slime/Magma Cube pelo tipo
+  concreto (no 26.x MagmaCube não herda mais de Slime). GeneticChickengineering embute a GuizhanLib 1.8.1 com o
+  Scheduler dela trocado por uma versão Folia; sons das máquinas na região delas.
 - **FoxyMachines e InfinityExpansion** portados (**14 de 28**, 1579 itens e 348 pesquisas com o Slimefun, testados juntos
   no Folia 26.3): blocos fantasmas, mobs e missões processados no scheduler de cada entidade/jogador; domos montados na
   região de cada um; RustNativeBridge removido (FoxyMachines). Reator, mesa infinita, storage e escavadeira nos
