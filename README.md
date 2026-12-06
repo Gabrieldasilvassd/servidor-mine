@@ -11,7 +11,7 @@ Port do [Slimefun 4](https://github.com/Slimefun/Slimefun4) para servidores **Fo
 (o fork multithread do Paper), feito em dupla: Brasil + Espanha.
 O Slimefun oficial não roda no Folia nem no Minecraft 1.21/26.x; este port roda nos dois.
 
-**Sumário:** [Progresso](#-progresso-do-port) · [Addons](#-addons) · [Evolução](CHANGELOG.md) · [Baixar](#-baixar) · [Compilar](#-compilar) ·
+**Sumário:** [Progresso](#-progresso-do-port) · [Addons](#-addons) · [Plugins](PLUGINS.md) · [Evolução](CHANGELOG.md) · [Baixar](#-baixar) · [Compilar](#-compilar) ·
 [Testes](#-testes) · [Hospedar](#-hospedar) · [Contribuir](#-contribuir) · [Estrutura](#-estrutura)
 
 ## 📊 Progresso do port
@@ -107,6 +107,7 @@ Achou um bug? Abra uma [issue](../../issues/new/choose) (tem formulário).
 | `tools/testar-no-folia.ps1` | Teste automático num Folia de verdade (no branch do PR) |
 | `PORT-FOLIA.md` | O que quebra no Folia, o que foi feito, resultados dos testes |
 | `ADDONS.md` | Painel dos 28 addons: fonte original, base do port, status |
+| `PLUGINS.md` | Plugins comuns (permissões, economia, proteção...) que rodam no Folia 26.3 |
 | `CHANGELOG.md` | Evolução do projeto, versão a versão |
 | `addons/` | Código dos addons portados (branch `port/addons`) |
 | `CONTRIBUTING.md` | Como trabalhamos e as regras do Folia |
