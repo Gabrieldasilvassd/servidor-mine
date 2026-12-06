@@ -1,0 +1,32 @@
+name: Cultivation
+author: Sefiraat, J3fftw, JustAHuman, Chagui68
+description: Flora, cruces y cultivos de Slimefun para DrakesCraft.
+main: dev.sefiraat.cultivation.Cultivation
+website: https://github.com/SlimefunNewHorizons/Cultivation
+version: ${project.version}
+api-version: "1.21"
+folia-supported: true
+depend:
+  - Slimefun
+commands:
+  cultivation:
+    description: /cultivation
+    usage: /cultivation <sub>
+permissions:
+  cultivation.*:
+    description: Provides permissions for all Cultivation functions
+    default: op
+    children:
+      cultivation.admin: true
+  cultivation.admin:
+    description: Provides access to all Cultivation admin functions
+    default: op
+    children:
+      cultivation.admin.entities: true
+      cultivation.admin.structures: true
+  cultivation.admin.entities:
+    description: Allows the user to manage Cultivation Entities
+    default: op
+  cultivation.admin.structures:
+    description: Allows the user to manage Cultivation Structures
+    default: op

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- servidor-mine: SlimeFrame portado para Folia, compilado contra o nosso Slimefun -->
+    <groupId>servidor-mine.addons</groupId>
+    <artifactId>SlimeFrame</artifactId>
+    <version>1.0.0-folia</version>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>21</maven.compiler.release>
+    </properties>
+
+    <repositories>
+        <repository>
+            <id>papermc</id>
+            <url>https://repo.papermc.io/repository/maven-public/</url>
+        </repository>
+        <repository><id>extra1</id><url>https://repo.aikar.co/content/groups/aikar/</url></repository>
+        <repository><id>extra2</id><url>https://repo.opencollab.dev/main/</url></repository>
+        <repository><id>extra3</id><url>https://hub.jeff-media.com/nexus/repository/jeff-media-public/</url></repository>
+    </repositories>
+
+    <dependencies>
+        <dependency>
+            <groupId>io.papermc.paper</groupId>
+            <artifactId>paper-api</artifactId>
+            <version>1.21.11-R0.1-SNAPSHOT</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- O nosso Slimefun: na raiz do repositório, "mvn install -DskipTests" -->
+        <dependency>
+            <groupId>com.github.slimefun</groupId>
+            <artifactId>Slimefun</artifactId>
+            <version>4.9-UNOFFICIAL</version>
+            <scope>provided</scope>
+            <exclusions>
+                <exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion>
+            </exclusions>
+        </dependency>
+        <dependency><groupId>org.projectlombok</groupId><artifactId>lombok</artifactId><version>1.18.46</version><scope>provided</scope></dependency>
+        <dependency><groupId>commons-lang</groupId><artifactId>commons-lang</artifactId><version>2.6</version><scope>provided</scope></dependency>
+        <dependency><groupId>org.apache.commons</groupId><artifactId>commons-lang3</artifactId><version>3.20.0</version><scope>provided</scope></dependency>
+        <dependency><groupId>org.geysermc.geyser</groupId><artifactId>api</artifactId><version>2.1.2-SNAPSHOT</version><scope>provided</scope></dependency>
+
+        <!-- servidor-mine: bibliotecas embutidas e renomeadas, como na base DrakesCraft -->
+        <dependency><groupId>co.aikar</groupId><artifactId>acf-paper</artifactId><version>0.5.1-SNAPSHOT</version><scope>compile</scope></dependency>
+        <dependency><groupId>com.jeff-media</groupId><artifactId>MorePersistentDataTypes</artifactId><version>2.4.0</version><scope>compile</scope></dependency>
+        <dependency><groupId>com.jeff-media</groupId><artifactId>custom-block-data</artifactId><version>2.2.5</version><scope>compile</scope></dependency>
+        <dependency><groupId>org.apache.commons</groupId><artifactId>commons-math3</artifactId><version>3.6.1</version><scope>compile</scope></dependency>
+        <dependency><groupId>org.apache.maven</groupId><artifactId>maven-artifact</artifactId><version>3.9.16</version><scope>compile</scope><exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+    </dependencies>
+
+    <build>
+        <finalName>SlimeFrame-${project.version}</finalName>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration><compilerArgs><arg>-parameters</arg></compilerArgs></configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.6.2</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals><goal>shade</goal></goals>
+                        <configuration>
+                            <createDependencyReducedPom>false</createDependencyReducedPom>
+                            <relocations>
+                                <relocation><pattern>co.aikar.commands</pattern><shadedPattern>me.voper.slimeframe.acf</shadedPattern></relocation>
+                                <relocation><pattern>co.aikar.locales</pattern><shadedPattern>me.voper.slimeframe.locales</shadedPattern></relocation>
+                                <relocation><pattern>com.jeff_media.morepersistentdatatypes</pattern><shadedPattern>me.voper.slimeframe.morepersistentdatatypes</shadedPattern></relocation>
+                                <relocation><pattern>com.jeff_media.customblockdata</pattern><shadedPattern>me.voper.slimeframe.customblockdata</shadedPattern></relocation>
+                                <relocation><pattern>org.apache.commons.math3</pattern><shadedPattern>me.voper.slimeframe.shaded.math3</shadedPattern></relocation>
+                                <relocation><pattern>org.apache.maven.artifact</pattern><shadedPattern>me.voper.slimeframe.shaded.mavenartifact</shadedPattern></relocation>
+                            </relocations>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
