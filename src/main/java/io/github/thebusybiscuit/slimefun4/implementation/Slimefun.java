@@ -1117,6 +1117,15 @@ public class Slimefun extends JavaPlugin implements SlimefunAddon {
     }
 
     /**
+     * Folia: whether the current thread owns the region of this {@link Location}, i.e. whether
+     * it may touch the block there. Networks use it to skip nodes in other regions.
+     * Always true in unit tests (no regions there); on plain Paper it means "main thread".
+     */
+    public static boolean isOwnedByCurrentRegion(@Nonnull Location location) {
+        return getMinecraftVersion() == MinecraftVersion.UNIT_TEST || Bukkit.isOwnedByCurrentRegion(location);
+    }
+
+    /**
      * Runs the task right away in unit tests; otherwise tells whether Slimefun can schedule.
      */
     private static boolean canSchedule(@Nonnull Runnable runnable) {

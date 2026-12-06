@@ -79,6 +79,22 @@ O Slimefun oficial não roda na 1.21 nem na 26.x. O que mudou:
   gerenciador ticando na região (0,38 ms), 45 s sem erros. Os blocos foram plantados direto em
   `data-storage/Slimefun/stored-blocks/world/*.sfb` + `setblock`, sem jogador.
 
+**Etapa 4 — redes de energia e cargo entre regiões — feita.**
+- Uma rede tica na região do regulador/gerenciador. Nós em **outra região** (carregada, mas
+  ainda não fundida com a do regulador) ficam de fora daquele ciclo:
+  - Energia: geradores de outra região não geram (leem luz, hora, inventários do mundo).
+    Carga de capacitores e consumidores é só dado (`BlockStorage`), continua valendo.
+  - Cargo: entrada e saída só movem itens se o nó **e** o bloco preso a ele estão na região.
+  - Visualizador: só desenha partículas na região.
+- Helper novo: `Slimefun.isOwnedByCurrentRegion(location)` (sempre `true` nos testes).
+- Chunks **descarregados** o Slimefun já pulava (`isChunkLoaded` no solar e no cargo).
+- Na prática, uma rede contínua com todos os chunks carregados fica **numa região só**
+  (o Folia funde regiões vizinhas). O caso coberto aqui é o de transição.
+- Teste real (Folia 26.3): redes de energia (81 conectores) e cargo (98 nós) indo do chunk 0
+  ao chunk 30, os dois forçados a carregar (duas regiões). Sem erros, com o jar novo e com o
+  antigo: o Folia **não derruba** leituras de bloco de outra região, ele só não garante que
+  o dado esteja certo. A proteção evita esse dado errado (corrida), não um crash visível.
+
 Ainda **não** testado com jogador entrando, máquinas com inventário ou itens passando no cargo.
 
 **Pendências conhecidas (próximas etapas)**

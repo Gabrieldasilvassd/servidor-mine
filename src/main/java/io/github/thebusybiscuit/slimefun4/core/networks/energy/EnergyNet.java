@@ -237,8 +237,15 @@ public class EnergyNet extends Network implements HologramOwner {
         int supply = 0;
 
         for (Map.Entry<Location, EnergyNetProvider> entry : generators.entrySet()) {
-            long timestamp = Slimefun.getProfiler().newEntry();
             Location loc = entry.getKey();
+
+            // Folia: generators read the world (light, time, inventories). One in another
+            // region (not merged yet, or unloaded) sits this cycle out and supplies nothing.
+            if (!Slimefun.isOwnedByCurrentRegion(loc)) {
+                continue;
+            }
+
+            long timestamp = Slimefun.getProfiler().newEntry();
             EnergyNetProvider provider = entry.getValue();
             SlimefunItem item = (SlimefunItem) provider;
 
