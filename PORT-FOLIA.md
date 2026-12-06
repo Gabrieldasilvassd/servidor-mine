@@ -137,7 +137,30 @@ Avisos conhecidos (não quebram nada):
   acima). Só some mudando a `dough` (biblioteca externa).
 - `No key layers in MapLike[{}]`: vem do gerador de mundo **plano** do Minecraft, não do Slimefun.
 
-Ainda **não** testado com jogador: menus abertos na mão, guia, mochila, gancho, armaduras.
+**Auditoria de APIs proibidas no Folia**
+- `entity.teleport()` síncrono: o Folia proíbe. Viraram `teleportAsync`: holograma, Infused
+  Hopper, Teleposition Scroll, Pickaxe of the Seeker, Infused Magnet.
+- **Grappling Hook**: o puxão rodava na região da **flecha**, mas mexia no **jogador** (que pode
+  estar em outra região num gancho longo). Agora roda na thread do jogador, levanta com
+  `teleportAsync` e só depois aplica o impulso; flecha e morcego são removidos cada um no
+  scheduler da própria entidade.
+- **Armaduras** (`AbstractArmorTask`: armaduras, radiação, arco-íris, capacete solar): o timer
+  async lia o inventário de todos os jogadores; agora cada jogador é processado na thread dele.
+- `onDisable` só fecha o inventário de quem a thread atual é dona (o Folia fecha os demais).
+- Buscas de entidades no próprio chunk (`HologramProjector`, `SeismicAxe`) já rodam na região
+  certa. O `ArmorTask` antigo não é usado.
+
+**Mais cenários reais (Folia 26.3)**
+| Cenário | Resultado |
+|---|---|
+| Gerador a carvão (única energia), carvão e minério chegando por cargo | ✅ gerou energia, fornalha cozinhou |
+| Reinício no meio do trabalho | ✅ continuou de onde parou, mas o item **em processamento** sumiu (issue #3, igual ao Slimefun original) |
+| `forceload remove` / `add` do chunk com as máquinas | ✅ pararam com o chunk fora e voltaram sozinhas |
+
+**Teste automático:** `tools/testar-no-folia.ps1` refaz a cadeia de máquinas num Folia baixado
+na hora e diz PASSOU/FALHOU (ver README). Rodado: PASSOU no 26.3 com 3 regiões.
+
+Ainda **não** testado com jogador: menus abertos na mão, guia, mochila, gancho, armaduras (issue #2).
 
 **Pendências conhecidas (próximas etapas)**
 - Testar jogando: entrar, abrir o guia, montar máquinas, energia e cargo.
