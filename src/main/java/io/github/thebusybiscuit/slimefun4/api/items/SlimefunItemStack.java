@@ -303,6 +303,17 @@ public class SlimefunItemStack extends ItemStack {
         }
     }
 
+    /**
+     * Compatibility with the Slimefun 6 API ({@code SlimefunItemStack#item()}), used by addon ports
+     * built for it. Here a {@link SlimefunItemStack} already is an {@link ItemStack}.
+     *
+     * @return this {@link SlimefunItemStack}
+     */
+    @Nonnull
+    public ItemStack item() {
+        return this;
+    }
+
     @Override
     public ItemStack clone() {
         ItemStack copy = super.clone();
