@@ -161,37 +161,51 @@ public class GrapplingHookListener implements Listener {
             if (hook != null) {
                 Location target = arrow.getLocation();
                 hook.drop(target);
-
-                Vector velocity = new Vector(0.0, 0.2, 0.0);
-
-                if (player.getLocation().distance(target) < 3.0) {
-                    if (target.getY() <= player.getLocation().getY()) {
-                        velocity = target.toVector().subtract(player.getLocation().toVector());
-                    }
-                } else {
-                    Location l = player.getLocation();
-                    l.setY(l.getY() + 0.5);
-                    player.teleport(l);
-
-                    double g = -0.08;
-                    double d = target.distance(l);
-                    double t = d;
-                    double vX = (1.0 + 0.08 * t) * (target.getX() - l.getX()) / t;
-                    double vY = (1.0 + 0.04 * t) * (target.getY() - l.getY()) / t - 0.5D * g * t;
-                    double vZ = (1.0 + 0.08 * t) * (target.getZ() - l.getZ()) / t;
-
-                    velocity = player.getVelocity();
-                    velocity.setX(vX);
-                    velocity.setY(vY);
-                    velocity.setZ(vZ);
-                }
-
-                player.setVelocity(velocity);
-
                 hook.remove();
+
+                // Folia: this runs on the arrow's region, the player can be in another one
+                // (long grapple), so the pull runs on the player's own thread.
+                Slimefun.runSync(player, () -> pull(player, target));
                 Slimefun.runSync(() -> activeHooks.remove(player.getUniqueId()), 20L);
             }
         }
+    }
+
+    @ParametersAreNonnullByDefault
+    private void pull(Player player, Location target) {
+        if (!player.isValid() || !player.getWorld().equals(target.getWorld())) {
+            return;
+        }
+
+        if (player.getLocation().distance(target) < 3.0) {
+            Vector velocity = new Vector(0.0, 0.2, 0.0);
+
+            if (target.getY() <= player.getLocation().getY()) {
+                velocity = target.toVector().subtract(player.getLocation().toVector());
+            }
+
+            player.setVelocity(velocity);
+            return;
+        }
+
+        Location l = player.getLocation();
+        l.setY(l.getY() + 0.5);
+
+        double g = -0.08;
+        double d = target.distance(l);
+        double t = d;
+        double vX = (1.0 + 0.08 * t) * (target.getX() - l.getX()) / t;
+        double vY = (1.0 + 0.04 * t) * (target.getY() - l.getY()) / t - 0.5D * g * t;
+        double vZ = (1.0 + 0.08 * t) * (target.getZ() - l.getZ()) / t;
+
+        Vector velocity = player.getVelocity();
+        velocity.setX(vX);
+        velocity.setY(vY);
+        velocity.setZ(vZ);
+
+        // Folia has no synchronous teleport: lift the player first, then apply the pull
+        // (a teleport would reset the velocity), back on the player's thread.
+        player.teleportAsync(l).thenRun(() -> Slimefun.runSync(player, () -> player.setVelocity(velocity)));
     }
 
     public boolean isGrappling(@Nonnull UUID uuid) {

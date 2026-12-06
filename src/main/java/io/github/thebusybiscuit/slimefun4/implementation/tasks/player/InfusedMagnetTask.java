@@ -48,7 +48,8 @@ public class InfusedMagnetTask extends AbstractPlayerTask {
 
         for (Entity entity : p.getNearbyEntities(radius, radius, radius)) {
             if (entity instanceof Item item && !SlimefunUtils.hasNoPickupFlag(item) && item.getPickupDelay() <= 0 && p.getLocation().distanceSquared(item.getLocation()) > 0.3) {
-                item.teleport(p.getLocation());
+                // Folia: no synchronous teleport
+                item.teleportAsync(p.getLocation());
                 playSound = true;
             }
         }

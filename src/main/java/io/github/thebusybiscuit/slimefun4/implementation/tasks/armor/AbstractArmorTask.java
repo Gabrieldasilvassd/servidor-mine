@@ -29,11 +29,15 @@ public abstract class AbstractArmorTask implements Runnable {
     @Override
     public final void run() {
         for (Player p : Bukkit.getOnlinePlayers()) {
-            if (!p.isValid() || p.isDead()) {
-                continue;
-            }
+            // Folia: this timer is async; each player's armor, inventory and the light around
+            // them are read on that player's own thread.
+            Slimefun.runSync(p, () -> {
+                if (!p.isValid() || p.isDead()) {
+                    return;
+                }
 
-            PlayerProfile.get(p, profile -> onPlayerTick(p, profile));
+                PlayerProfile.get(p, profile -> onPlayerTick(p, profile));
+            });
         }
 
         onTick();

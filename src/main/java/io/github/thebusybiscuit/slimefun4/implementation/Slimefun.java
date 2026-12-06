@@ -470,7 +470,11 @@ public class Slimefun extends JavaPlugin implements SlimefunAddon {
          * (Incase some idiot uses /reload)
          */
         for (Player p : Bukkit.getOnlinePlayers()) {
-            p.closeInventory();
+            // Folia: only from the player's own thread. On shutdown Folia closes every
+            // player inventory itself ("Closing player inventories..."), and /reload is unsupported.
+            if (Bukkit.isOwnedByCurrentRegion(p)) {
+                p.closeInventory();
+            }
         }
     }
 
