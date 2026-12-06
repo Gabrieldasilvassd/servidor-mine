@@ -4,13 +4,14 @@
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.21%20%7C%2026.x-5319E7)](#)
 [![Java](https://img.shields.io/badge/Java-21%20(compilar)%20%7C%2025%20(26.x)-orange)](https://adoptium.net)
 [![Progresso](https://img.shields.io/badge/progresso-83%25-yellowgreen)](#-progresso-do-port)
+[![Addons](https://img.shields.io/badge/addons-1%20de%2028-orange)](ADDONS.md)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-blue)](LICENSE)
 
 Port do [Slimefun 4](https://github.com/Slimefun/Slimefun4) para servidores **Folia**
 (o fork multithread do Paper), feito em dupla: Brasil + Espanha.
 O Slimefun oficial não roda no Folia nem no Minecraft 1.21/26.x; este port roda nos dois.
 
-**Sumário:** [Progresso](#-progresso-do-port) · [Baixar](#-baixar) · [Compilar](#-compilar) ·
+**Sumário:** [Progresso](#-progresso-do-port) · [Addons](#-addons) · [Evolução](CHANGELOG.md) · [Baixar](#-baixar) · [Compilar](#-compilar) ·
 [Testes](#-testes) · [Hospedar](#-hospedar) · [Contribuir](#-contribuir) · [Estrutura](#-estrutura)
 
 ## 📊 Progresso do port
@@ -35,6 +36,8 @@ O Slimefun oficial não roda no Folia nem no Minecraft 1.21/26.x; este port roda
 - Reinício do servidor no meio do trabalho, auto-save a cada minuto com tudo rodando
 - Comandos `/sf` pelo console (help, versions, timings, debug, give, stats...)
 - Sem teleporte síncrono, jogadores e entidades sempre na thread certa
+- Menu de idiomas do guia corrigido (primeiro bug achado jogando)
+- Addons compilados contra o Slimefun oficial não quebram mais ao chamar `runSync`
 - 1786 testes automáticos passando
 
 **⚠️ Ainda não funciona / não testado** ([todas as issues](../../issues))
@@ -46,6 +49,19 @@ O Slimefun oficial não roda no Folia nem no Minecraft 1.21/26.x; este port roda
 
 **Código em andamento:** [PR #1](../../pull/1) · detalhes técnicos em
 [PORT-FOLIA.md](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/folia-scheduler/PORT-FOLIA.md) (versão do PR)
+
+## 🧩 Addons
+
+**`█░░░░░░░░░░░░░░░░░░░` 1 de 28 addons portados** · painel completo em [ADDONS.md](ADDONS.md)
+
+| Addon | Status |
+|---|---|
+| SlimyTreeTaps | ✅ portado e testado no Folia 26.3 (14 itens) |
+| SoulJars, HotbarPets, ElectricSpawners, MobCapturer, SFCalc | ⬜ próximos (pequenos) |
+| ... mais 21 | ⬜ ver [ADDONS.md](ADDONS.md) |
+| DracFun | ⚠️ sem código-fonte público |
+
+Cada addon fica em `addons/<Nome>/` com a licença original e um `ORIGEM.md` (de onde veio, o que mudou, como foi testado).
 
 ## 📦 Baixar
 O `.jar` pronto fica em [Releases](../../releases) (versões de teste marcadas como *pre-release*).
@@ -89,8 +105,11 @@ Achou um bug? Abra uma [issue](../../issues/new/choose) (tem formulário).
 | `src/` | Código do Slimefun (Java), onde fica o port |
 | `tools/testar-no-folia.ps1` | Teste automático num Folia de verdade (no branch do PR) |
 | `PORT-FOLIA.md` | O que quebra no Folia, o que foi feito, resultados dos testes |
+| `ADDONS.md` | Painel dos 28 addons: fonte original, base do port, status |
+| `CHANGELOG.md` | Evolução do projeto, versão a versão |
+| `addons/` | Código dos addons portados (branch `port/addons`) |
 | `CONTRIBUTING.md` | Como trabalhamos e as regras do Folia |
-| `README-SLIMEFUN.md` | README original do Slimefun |
+| `README-SLIMEFUN.md`, `CHANGELOG-SLIMEFUN.md` | README e histórico originais do Slimefun |
 | `run/` | Servidores de teste locais (ignorado pelo git) |
 | `.github/` | Build, templates de issue e de PR |
 

@@ -1,0 +1,63 @@
+# Addons do Slimefun no Folia
+
+Port dos addons que vamos usar no servidor, um por vez, para **Folia 26.3** e o **nosso Slimefun**.
+Cada addon fica em `addons/<Nome>/` (branch [`port/addons`](https://github.com/Gabrieldasilvassd/servidor-mine/tree/port/addons/addons)) com a licença original e um `ORIGEM.md` dizendo de onde veio
+e o que mudou. Fontes originais: [wiki oficial de addons](https://github.com/Slimefun/Slimefun4/wiki/Addons).
+
+## 📊 Progresso
+
+**`█░░░░░░░░░░░░░░░░░░░` 1 de 28 (4%)** · atualizado em 06/12/2026
+
+| Status | Significado |
+|---|---|
+| ✅ | Portado e testado num Folia 26.3 de verdade (carrega, registra itens, sem erros) |
+| 🎮 | Também testado jogando |
+| 🔄 | Em andamento |
+| ⬜ | A fazer |
+| ⚠️ | Bloqueado (ver nota) |
+
+| # | Addon | Autor original | Código original | Base do port | Status | Itens | Notas |
+|---|---|---|---|---|---|---|---|
+| 1 | SlimyTreeTaps | TheBusyBiscuit | [GitHub](https://github.com/TheBusyBiscuit/SlimyTreeTaps) | [Drake](https://github.com/SlimefunNewHorizons/SlimyTreeTaps-drake) `port-26x` | ✅ | 14 | [ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/SlimyTreeTaps/ORIGEM.md) |
+| 2 | SoulJars | TheBusyBiscuit | [GitHub](https://github.com/TheBusyBiscuit/SoulJars) | [Drake](https://github.com/SlimefunNewHorizons/SoulJars-drake) | ⬜ | | |
+| 3 | HotbarPets | TheBusyBiscuit | [GitHub](https://github.com/TheBusyBiscuit/HotbarPets) | [Drake](https://github.com/SlimefunNewHorizons/HotbarPets-drake) | ⬜ | | |
+| 4 | ElectricSpawners | TheBusyBiscuit | [GitHub](https://github.com/TheBusyBiscuit/ElectricSpawners) | [Drake](https://github.com/SlimefunNewHorizons/ElectricSpawners-drake) | ⬜ | | |
+| 5 | MobCapturer | TheBusyBiscuit | [GitHub](https://github.com/Slimefun-Addon-Community/MobCapturer) | [Drake](https://github.com/SlimefunNewHorizons/MobCapturer-drake) | ⬜ | | |
+| 6 | SFCalc | Seggan | [GitHub](https://github.com/Seggan/SFCalc) | [Drake](https://github.com/SlimefunNewHorizons/SFCalc-drake) | ⬜ | | |
+| 7 | SlimeHUD | SchnTgaiSpock | [GitHub](https://github.com/SchnTgaiSpock/SlimeHUD) | [Drake](https://github.com/SlimefunNewHorizons/SlimeHUD-drake) | ⬜ | | |
+| 8 | ExtraTools | Sfiguz | [GitHub](https://github.com/Sfiguz7/ExtraTools) | [Drake](https://github.com/SlimefunNewHorizons/ExtraTools-drake) | ⬜ | | |
+| 9 | Liquid | Seggan | [GitHub](https://github.com/Seggan/Liquid) | [Drake](https://github.com/SlimefunNewHorizons/Liquid-drake) | ⬜ | | LGPL-3.0 |
+| 10 | SimpleUtils | Mooy1 | [GitHub](https://github.com/Mooy1/SimpleUtils) | [Drake](https://github.com/SlimefunNewHorizons/SimpleUtils-drake) | ⬜ | | |
+| 11 | FlowerPower | NCBPFluffyBear | [GitHub](https://github.com/NCBPFluffyBear/FlowerPower) | [Drake](https://github.com/SlimefunNewHorizons/FlowerPower-drake) | ⬜ | | |
+| 12 | FastMachines | ybw0014 | [GitHub](https://github.com/ybw0014/FastMachines) | [Drake](https://github.com/SlimefunNewHorizons/FastMachines-drake) | ⬜ | | |
+| 13 | TranscEndence | Sfiguz | [GitHub](https://github.com/Sfiguz7/TranscEndence) | [Drake](https://github.com/SlimefunNewHorizons/TranscEndence-drake) | ⬜ | | |
+| 14 | LiteXpansion | J3fftw1, Walshy | [GitHub](https://github.com/Slimefun-Addon-Community/LiteXpansion) | [Drake](https://github.com/SlimefunNewHorizons/LiteXpansion-drake) | ⬜ | | |
+| 15 | FoxyMachines | GallowsDove | [GitHub](https://github.com/GallowsDove/FoxyMachines) | [Drake](https://github.com/SlimefunNewHorizons/FoxyMachines-drake) | ⬜ | | |
+| 16 | FluffyMachines | NCBPFluffyBear | [GitHub](https://github.com/NCBPFluffyBear/FluffyMachines) | [Drake](https://github.com/SlimefunNewHorizons/FluffyMachines-drake) + referência Folia: [Allync](https://github.com/AllyncID/FluffyMachines-Folia) | ⬜ | | |
+| 17 | GeneticChickengineering-Reborn | kii-chan-reloaded, ybw0014 | [GitHub](https://github.com/ybw0014/GeneticChickengineering-Reborn) | [Drake](https://github.com/SlimefunNewHorizons/GeneticChickengineering-Reborn-drake) + referência Folia: [Allync](https://github.com/AllyncID/GeneticChickenEngineering-Folia) | ⬜ | | |
+| 18 | FNAmplifications | FN_FAL113 | [GitHub](https://github.com/FN-FAL113/FN-FAL-s-Amplifications) | [Drake](https://github.com/SlimefunNewHorizons/FN-FAL-s-Amplifications-drake) | ⬜ | | |
+| 19 | SMG | ? | não está na wiki | [Drake](https://github.com/SlimefunNewHorizons/SMG-drake) | ⬜ | | confirmar autor/licença |
+| 20 | Cultivation | Sefiraat / J3fftw | [GitHub](https://github.com/Sefiraat/Cultivation) | [Drake](https://github.com/SlimefunNewHorizons/Cultivation) | ⬜ | | |
+| 21 | SlimeFrame | VoperAD | [GitHub](https://github.com/VoperAD/SlimeFrame) | [Drake](https://github.com/SlimefunNewHorizons/SlimeFrame-drake) | ⬜ | | |
+| 22 | DynaTech | ProfElements | [GitHub](https://github.com/ProfElements/DynaTech) | [Drake](https://github.com/SlimefunNewHorizons/DynaTech-drake) + referência Folia: [Allync](https://github.com/AllyncID/DynaTech-Folia) | ⬜ | | MIT |
+| 23 | Supreme | RelativoBR | [GitHub](https://github.com/RelativoBR/Supreme) | [Drake](https://github.com/SlimefunNewHorizons/Supreme-Drake) + referência Folia: [Allync](https://github.com/AllyncID/Supreme-Folia) | ⬜ | | grande |
+| 24 | ElementManipulation | lucasGithuber | [GitHub](https://github.com/lucasGithuber/Element-Manipulation) | só o original | ⬜ | | sem port 26.x pronto em lugar nenhum |
+| 25 | InfinityExpansion 2.0 | Mooy1 | [GitHub](https://github.com/Mooy1/InfinityExpansion) | [Drake](https://github.com/SlimefunNewHorizons/InfinityExpansion-drake) | ⬜ | | grande; usa InfinityLib |
+| 26 | SlimeTinker | Sefiraat | [GitHub](https://github.com/Sefiraat/SlimeTinker) | [Drake](https://github.com/SlimefunNewHorizons/SlimeTinker-drake) | ⬜ | | grande |
+| 27 | Networks | Sefiraat | [GitHub](https://github.com/Sefiraat/Networks) | [Drake](https://github.com/SlimefunNewHorizons/NetworksV6-drake) + referência Folia: [Allync](https://github.com/AllyncID/Networks-Folia) | ⬜ | | o maior; mexe muito em cargo/inventários |
+| 28 | DracFun | Phoenix | só [Modrinth](https://modrinth.com/plugin/dracfun) | — | ⚠️ | | sem código-fonte público encontrado |
+
+**Bases:** *Drake* = [SlimefunNewHorizons](https://github.com/SlimefunNewHorizons) (DrakesCraft Labs), já atualizado
+para Minecraft 26.x no Paper (sem Folia). *Allync* = [AllyncID](https://github.com/AllyncID), adaptações para Folia
+1.21.11, usadas só como referência (licença não declarada nos addons).
+
+## Receita do port (o que se faz em cada addon)
+1. Copiar o código da base para `addons/<Nome>/` (com `LICENSE`) e escrever o `ORIGEM.md`.
+2. `pom.xml` próprio: `paper-api` + o nosso Slimefun (`com.github.slimefun:Slimefun:4.9-UNOFFICIAL`), ambos `provided`.
+3. Trocar o que o Folia proíbe (ver [CONTRIBUTING.md](CONTRIBUTING.md#regras-do-folia-o-que-quebra-e-o-que-usar)):
+   `BukkitScheduler`/`BukkitRunnable` → schedulers de região/entidade/global; `teleport` → `teleportAsync`;
+   acesso a bloco/entidade de outra região → agendar na região dele.
+4. Remover auto-updaters (baixariam outra build) e bStats antigo (não roda no Folia).
+5. `plugin.yml`: `folia-supported: true`.
+6. Compilar, ligar num Folia 26.3 com o Slimefun e conferir: carrega, registra os itens, sem erros.
+7. Atualizar esta tabela e o [CHANGELOG.md](CHANGELOG.md).
