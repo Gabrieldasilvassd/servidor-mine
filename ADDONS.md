@@ -6,9 +6,9 @@ e o que mudou. Fontes originais: [wiki oficial de addons](https://github.com/Sli
 
 ## 📊 Progresso
 
-**`████████████████░░░░` 22 de 28 (79%)** · nenhum em andamento
+**`█████████████████░░░` 24 de 28 (86%)** · nenhum em andamento
 
-**Bibliotecas portadas:** [InfinityLib](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/libs/InfinityLib/ORIGEM.md) (usada por SimpleUtils, FoxyMachines e InfinityExpansion). · atualizado em 06/12/2026
+**Bibliotecas portadas:** [InfinityLib](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/libs/InfinityLib/ORIGEM.md) (usada por SimpleUtils, FoxyMachines, InfinityExpansion, ElementManipulation e Supreme), [SefiLib](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/libs/SefiLib/ORIGEM.md) (usada por Cultivation; depois Networks). · atualizado em 06/12/2026
 
 | Status | Significado |
 |---|---|
@@ -39,8 +39,8 @@ e o que mudou. Fontes originais: [wiki oficial de addons](https://github.com/Sli
 | 17 | GeneticChickengineering-Reborn | kii-chan-reloaded, ybw0014 | [GitHub](https://github.com/ybw0014/GeneticChickengineering-Reborn) | [Drake](https://github.com/SlimefunNewHorizons/GeneticChickengineering-Reborn-drake) + referência Folia: [Allync](https://github.com/AllyncID/GeneticChickenEngineering-Folia) | ✅ | | GuizhanLib 1.8.1 embutida com `Scheduler` Folia; sons na região da máquina ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/GeneticChickengineering/ORIGEM.md)) |
 | 18 | FNAmplifications | FN_FAL113 | [GitHub](https://github.com/FN-FAL113/FN-FAL-s-Amplifications) | [Drake](https://github.com/SlimefunNewHorizons/FN-FAL-s-Amplifications-drake) | ✅ | | `FoliaRunnable` nas tarefas; gemas/cajados por jogador; altares na região ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/FNAmplifications/ORIGEM.md)) |
 | 19 | SMG | waleks | [GitHub](https://github.com/waleks647/SMG) | [Drake](https://github.com/SlimefunNewHorizons/SMG-drake) | ✅ | | GPL-3.0; só limpeza ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/SMG/ORIGEM.md)) |
-| 20 | Cultivation | Sefiraat / J3fftw | [GitHub](https://github.com/Sefiraat/Cultivation) | [Drake](https://github.com/SlimefunNewHorizons/Cultivation) | ⬜ | | precisa de SefiLib + ACF |
-| 21 | SlimeFrame | VoperAD | [GitHub](https://github.com/VoperAD/SlimeFrame) | [Drake](https://github.com/SlimefunNewHorizons/SlimeFrame-drake) | ⬜ | | precisa de ACF + CustomBlockData |
+| 20 | Cultivation | Sefiraat / J3fftw | [GitHub](https://github.com/Sefiraat/Cultivation) | [Drake](https://github.com/SlimefunNewHorizons/Cultivation) | ✅ | | SefiLib + ACF embutidas; plantas na região ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/Cultivation/ORIGEM.md)) |
+| 21 | SlimeFrame | VoperAD | [GitHub](https://github.com/VoperAD/SlimeFrame) | [Drake](https://github.com/SlimefunNewHorizons/SlimeFrame-drake) | ✅ | | ACF + CustomBlockData embutidas ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/SlimeFrame/ORIGEM.md)) |
 | 22 | DynaTech | ProfElements | [GitHub](https://github.com/ProfElements/DynaTech) | [Drake](https://github.com/SlimefunNewHorizons/DynaTech-drake) + referência Folia: [Allync](https://github.com/AllyncID/DynaTech-Folia) | ✅ | | MIT; tarefas por jogador/bloco; **Dimensional Home desativado** (Folia não cria mundos) ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/DynaTech/ORIGEM.md)) |
 | 23 | Supreme | RelativoBR | [GitHub](https://github.com/RelativoBR/Supreme) | [Drake](https://github.com/SlimefunNewHorizons/Supreme-Drake) + referência Folia: [Allync](https://github.com/AllyncID/Supreme-Folia) | ✅ | | InfinityLib + GuizhanLib 0.9.0 embutidas ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/Supreme/ORIGEM.md)) |
 | 24 | ElementManipulation | lucasGithuber | [GitHub](https://github.com/lucasGithuber/Element-Manipulation) | [Drake](https://github.com/SlimefunNewHorizons/Element-Manipulation-drake) | ✅ | | InfinityLib embutida ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/ElementManipulation/ORIGEM.md)) |
@@ -66,4 +66,4 @@ para Minecraft 26.x no Paper (sem Folia). *Allync* = [AllyncID](https://github.c
 
 **Atalho:** os passos 2, 4 e 5 o script `tools/preparar-addon.ps1 -Nome <Nome>` faz sozinho, e no fim lista as linhas do passo 3. Ele também troca `ItemUtils.getItemName` (dough, devolve "unknown" na 26.x) por `SlimefunUtils.getItemName` e as cabeças `PlayerHead`/`PlayerSkin` da dough pelo `HeadUtils`.
 
-**Teste dos 22 juntos (06/12/2026):** Folia 26.3 com SlimyTreeTaps, SoulJars, ElectricSpawners, SFCalc, HotbarPets, ExtraTools, Liquid, FlowerPower, SlimeHUD, TranscEndence, LiteXpansion, SimpleUtils, FoxyMachines, InfinityExpansion, MobCapturer, GeneticChickengineering, SMG, ElementManipulation, FluffyMachines, DynaTech, Supreme e FNAmplifications: **2783 itens e 351 pesquisas** carregados (Slimefun + addons), sem erros.
+**Teste dos 24 juntos (06/12/2026):** Folia 26.3 com SlimyTreeTaps, SoulJars, ElectricSpawners, SFCalc, HotbarPets, ExtraTools, Liquid, FlowerPower, SlimeHUD, TranscEndence, LiteXpansion, SimpleUtils, FoxyMachines, InfinityExpansion, MobCapturer, GeneticChickengineering, SMG, ElementManipulation, FluffyMachines, DynaTech, Supreme, FNAmplifications, Cultivation e SlimeFrame: **4362 itens e 351 pesquisas** carregados (Slimefun + addons), sem erros.
