@@ -6,7 +6,7 @@ e o que mudou. Fontes originais: [wiki oficial de addons](https://github.com/Sli
 
 ## 📊 Progresso
 
-**`████░░░░░░░░░░░░░░░░` 5 de 28 (18%)** · 1 em andamento · atualizado em 06/12/2026
+**`██████░░░░░░░░░░░░░░` 9 de 28 (32%)** · 2 em andamento · atualizado em 06/12/2026
 
 | Status | Significado |
 |---|---|
@@ -24,11 +24,11 @@ e o que mudou. Fontes originais: [wiki oficial de addons](https://github.com/Sli
 | 4 | ElectricSpawners | TheBusyBiscuit | [GitHub](https://github.com/TheBusyBiscuit/ElectricSpawners) | [Drake](https://github.com/SlimefunNewHorizons/ElectricSpawners-drake) | ✅ | | [ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/ElectricSpawners/ORIGEM.md) |
 | 5 | MobCapturer | TheBusyBiscuit | [GitHub](https://github.com/Slimefun-Addon-Community/MobCapturer) | [Drake](https://github.com/SlimefunNewHorizons/MobCapturer-drake) | 🔄 | | não compila ainda: Lombok, GuizhanLib modificada, API 26.x ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/MobCapturer/ORIGEM.md)) |
 | 6 | SFCalc | Seggan | [GitHub](https://github.com/Seggan/SFCalc) | [Drake](https://github.com/SlimefunNewHorizons/SFCalc-drake) | ✅ | | sem relatório de erro externo ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/SFCalc/ORIGEM.md)) |
-| 7 | SlimeHUD | SchnTgaiSpock | [GitHub](https://github.com/SchnTgaiSpock/SlimeHUD) | [Drake](https://github.com/SlimefunNewHorizons/SlimeHUD-drake) | ⬜ | | |
-| 8 | ExtraTools | Sfiguz | [GitHub](https://github.com/Sfiguz7/ExtraTools) | [Drake](https://github.com/SlimefunNewHorizons/ExtraTools-drake) | ⬜ | | |
-| 9 | Liquid | Seggan | [GitHub](https://github.com/Seggan/Liquid) | [Drake](https://github.com/SlimefunNewHorizons/Liquid-drake) | ⬜ | | LGPL-3.0 |
-| 10 | SimpleUtils | Mooy1 | [GitHub](https://github.com/Mooy1/SimpleUtils) | [Drake](https://github.com/SlimefunNewHorizons/SimpleUtils-drake) | ⬜ | | |
-| 11 | FlowerPower | NCBPFluffyBear | [GitHub](https://github.com/NCBPFluffyBear/FlowerPower) | [Drake](https://github.com/SlimefunNewHorizons/FlowerPower-drake) | ⬜ | | |
+| 7 | SlimeHUD | SchnTgaiSpock | [GitHub](https://github.com/SchnTgaiSpock/SlimeHUD) | [Drake](https://github.com/SlimefunNewHorizons/SlimeHUD-drake) | ✅ | | HUD no scheduler do jogador ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/SlimeHUD/ORIGEM.md)) |
+| 8 | ExtraTools | Sfiguz | [GitHub](https://github.com/Sfiguz7/ExtraTools) | [Drake](https://github.com/SlimefunNewHorizons/ExtraTools-drake) | ✅ | | [ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/ExtraTools/ORIGEM.md) |
+| 9 | Liquid | Seggan | [GitHub](https://github.com/Seggan/Liquid) | [Drake](https://github.com/SlimefunNewHorizons/Liquid-drake) | ✅ | | LGPL-3.0; corrigido `MOLTEN_UNKNOWN` ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/Liquid/ORIGEM.md)) |
+| 10 | SimpleUtils | Mooy1 | [GitHub](https://github.com/Mooy1/SimpleUtils) | [Drake](https://github.com/SlimefunNewHorizons/SimpleUtils-drake) | 🔄 | | aguarda a InfinityLib, junto com o InfinityExpansion ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/SimpleUtils/ORIGEM.md)) |
+| 11 | FlowerPower | NCBPFluffyBear | [GitHub](https://github.com/NCBPFluffyBear/FlowerPower) | [Drake](https://github.com/SlimefunNewHorizons/FlowerPower-drake) | ✅ | | [ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/FlowerPower/ORIGEM.md) |
 | 12 | FastMachines | ybw0014 | [GitHub](https://github.com/ybw0014/FastMachines) | [Drake](https://github.com/SlimefunNewHorizons/FastMachines-drake) | ⬜ | | |
 | 13 | TranscEndence | Sfiguz | [GitHub](https://github.com/Sfiguz7/TranscEndence) | [Drake](https://github.com/SlimefunNewHorizons/TranscEndence-drake) | ⬜ | | |
 | 14 | LiteXpansion | J3fftw1, Walshy | [GitHub](https://github.com/Slimefun-Addon-Community/LiteXpansion) | [Drake](https://github.com/SlimefunNewHorizons/LiteXpansion-drake) | ⬜ | | |
@@ -62,6 +62,6 @@ para Minecraft 26.x no Paper (sem Folia). *Allync* = [AllyncID](https://github.c
 6. Compilar, ligar num Folia 26.3 com o Slimefun e conferir: carrega, registra os itens, sem erros.
 7. Atualizar esta tabela e o [CHANGELOG.md](CHANGELOG.md).
 
-**Atalho:** os passos 2, 4 e 5 o script `tools/preparar-addon.ps1 -Nome <Nome>` faz sozinho, e no fim lista as linhas do passo 3.
+**Atalho:** os passos 2, 4 e 5 o script `tools/preparar-addon.ps1 -Nome <Nome>` faz sozinho, e no fim lista as linhas do passo 3. Ele também troca `ItemUtils.getItemName` (dough, devolve "unknown" na 26.x) por `SlimefunUtils.getItemName`.
 
-**Teste dos 5 juntos (06/12/2026):** Folia 26.3 com SlimyTreeTaps, SoulJars, ElectricSpawners, SFCalc e HotbarPets: **202 itens** registrados, sem erros.
+**Teste dos 9 juntos (06/12/2026):** Folia 26.3 com SlimyTreeTaps, SoulJars, ElectricSpawners, SFCalc, HotbarPets, ExtraTools, Liquid, FlowerPower e SlimeHUD: **300 itens** registrados, sem erros.
