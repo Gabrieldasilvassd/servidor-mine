@@ -6,6 +6,11 @@ Tudo o que mudou, do mais novo para o mais antigo. Detalhes técnicos de cada et
 ## [Em andamento] — 06/12/2026
 
 ### Addons
+- **TranscEndence e LiteXpansion** portados (**11 de 28**, 398 itens, testados juntos no Folia 26.3): tarefas por
+  jogador, efeitos e animações nos schedulers certos, registro concorrente (TranscEndence); métricas removidas, nerf
+  no scheduler global, ExtraUtils embutida (LiteXpansion).
+- **FoxyMachines** preparado, aguarda a InfinityLib. **FastMachines** é Kotlin + GuizhanLib, fica para depois.
+- `preparar-addon.ps1` também troca as cabeças da dough pelo `HeadUtils` automaticamente.
 - **ExtraTools, Liquid, FlowerPower e SlimeHUD** portados (**9 de 28**, 300 itens, testados juntos no Folia 26.3):
   HUD de cada jogador no scheduler dele (SlimeHUD); Recall Charm com `teleportAsync` e Experience Cauldron
   na região certa (FlowerPower); **Liquid** não ligava na 26.x (dois metais com o mesmo ID `MOLTEN_UNKNOWN`,
