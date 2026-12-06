@@ -4,7 +4,7 @@
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.21%20%7C%2026.x-5319E7)](#)
 [![Java](https://img.shields.io/badge/Java-21%20(compilar)%20%7C%2025%20(26.x)-orange)](https://adoptium.net)
 [![Progresso](https://img.shields.io/badge/progresso-83%25-yellowgreen)](#-progresso-do-port)
-[![Addons](https://img.shields.io/badge/addons-1%20de%2028-orange)](ADDONS.md)
+[![Addons](https://img.shields.io/badge/addons-5%20de%2028-orange)](ADDONS.md)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-blue)](LICENSE)
 
 Port do [Slimefun 4](https://github.com/Slimefun/Slimefun4) para servidores **Folia**
@@ -52,13 +52,14 @@ O Slimefun oficial não roda no Folia nem no Minecraft 1.21/26.x; este port roda
 
 ## 🧩 Addons
 
-**`█░░░░░░░░░░░░░░░░░░░` 1 de 28 addons portados** · painel completo em [ADDONS.md](ADDONS.md)
+**`████░░░░░░░░░░░░░░░░` 5 de 28 addons portados** (202 itens) · painel completo em [ADDONS.md](ADDONS.md)
 
 | Addon | Status |
 |---|---|
-| SlimyTreeTaps | ✅ portado e testado no Folia 26.3 (14 itens) |
-| SoulJars, HotbarPets, ElectricSpawners, MobCapturer, SFCalc | ⬜ próximos (pequenos) |
-| ... mais 21 | ⬜ ver [ADDONS.md](ADDONS.md) |
+| SlimyTreeTaps, SoulJars, ElectricSpawners, SFCalc, HotbarPets | ✅ portados e testados juntos no Folia 26.3 |
+| MobCapturer | 🔄 em andamento (dependências pesadas) |
+| SimpleUtils, SlimeHUD, ExtraTools, Liquid... | ⬜ próximos |
+| ... mais 17 | ⬜ ver [ADDONS.md](ADDONS.md) |
 | DracFun | ⚠️ sem código-fonte público |
 
 Cada addon fica em `addons/<Nome>/` com a licença original e um `ORIGEM.md` (de onde veio, o que mudou, como foi testado).

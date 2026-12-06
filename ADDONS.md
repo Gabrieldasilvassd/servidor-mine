@@ -6,7 +6,7 @@ e o que mudou. Fontes originais: [wiki oficial de addons](https://github.com/Sli
 
 ## 📊 Progresso
 
-**`█░░░░░░░░░░░░░░░░░░░` 1 de 28 (4%)** · atualizado em 06/12/2026
+**`████░░░░░░░░░░░░░░░░` 5 de 28 (18%)** · 1 em andamento · atualizado em 06/12/2026
 
 | Status | Significado |
 |---|---|
@@ -19,11 +19,11 @@ e o que mudou. Fontes originais: [wiki oficial de addons](https://github.com/Sli
 | # | Addon | Autor original | Código original | Base do port | Status | Itens | Notas |
 |---|---|---|---|---|---|---|---|
 | 1 | SlimyTreeTaps | TheBusyBiscuit | [GitHub](https://github.com/TheBusyBiscuit/SlimyTreeTaps) | [Drake](https://github.com/SlimefunNewHorizons/SlimyTreeTaps-drake) `port-26x` | ✅ | 14 | [ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/SlimyTreeTaps/ORIGEM.md) |
-| 2 | SoulJars | TheBusyBiscuit | [GitHub](https://github.com/TheBusyBiscuit/SoulJars) | [Drake](https://github.com/SlimefunNewHorizons/SoulJars-drake) | ⬜ | | |
-| 3 | HotbarPets | TheBusyBiscuit | [GitHub](https://github.com/TheBusyBiscuit/HotbarPets) | [Drake](https://github.com/SlimefunNewHorizons/HotbarPets-drake) | ⬜ | | |
-| 4 | ElectricSpawners | TheBusyBiscuit | [GitHub](https://github.com/TheBusyBiscuit/ElectricSpawners) | [Drake](https://github.com/SlimefunNewHorizons/ElectricSpawners-drake) | ⬜ | | |
-| 5 | MobCapturer | TheBusyBiscuit | [GitHub](https://github.com/Slimefun-Addon-Community/MobCapturer) | [Drake](https://github.com/SlimefunNewHorizons/MobCapturer-drake) | ⬜ | | |
-| 6 | SFCalc | Seggan | [GitHub](https://github.com/Seggan/SFCalc) | [Drake](https://github.com/SlimefunNewHorizons/SFCalc-drake) | ⬜ | | |
+| 2 | SoulJars | TheBusyBiscuit | [GitHub](https://github.com/TheBusyBiscuit/SoulJars) | [Drake](https://github.com/SlimefunNewHorizons/SoulJars-drake) | ✅ | | [ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/SoulJars/ORIGEM.md) |
+| 3 | HotbarPets | TheBusyBiscuit | [GitHub](https://github.com/TheBusyBiscuit/HotbarPets) | [Drake](https://github.com/SlimefunNewHorizons/HotbarPets-drake) | ✅ | | [ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/HotbarPets/ORIGEM.md) |
+| 4 | ElectricSpawners | TheBusyBiscuit | [GitHub](https://github.com/TheBusyBiscuit/ElectricSpawners) | [Drake](https://github.com/SlimefunNewHorizons/ElectricSpawners-drake) | ✅ | | [ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/ElectricSpawners/ORIGEM.md) |
+| 5 | MobCapturer | TheBusyBiscuit | [GitHub](https://github.com/Slimefun-Addon-Community/MobCapturer) | [Drake](https://github.com/SlimefunNewHorizons/MobCapturer-drake) | 🔄 | | não compila ainda: Lombok, GuizhanLib modificada, API 26.x ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/MobCapturer/ORIGEM.md)) |
+| 6 | SFCalc | Seggan | [GitHub](https://github.com/Seggan/SFCalc) | [Drake](https://github.com/SlimefunNewHorizons/SFCalc-drake) | ✅ | | sem relatório de erro externo ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/SFCalc/ORIGEM.md)) |
 | 7 | SlimeHUD | SchnTgaiSpock | [GitHub](https://github.com/SchnTgaiSpock/SlimeHUD) | [Drake](https://github.com/SlimefunNewHorizons/SlimeHUD-drake) | ⬜ | | |
 | 8 | ExtraTools | Sfiguz | [GitHub](https://github.com/Sfiguz7/ExtraTools) | [Drake](https://github.com/SlimefunNewHorizons/ExtraTools-drake) | ⬜ | | |
 | 9 | Liquid | Seggan | [GitHub](https://github.com/Seggan/Liquid) | [Drake](https://github.com/SlimefunNewHorizons/Liquid-drake) | ⬜ | | LGPL-3.0 |
@@ -61,3 +61,7 @@ para Minecraft 26.x no Paper (sem Folia). *Allync* = [AllyncID](https://github.c
 5. `plugin.yml`: `folia-supported: true`.
 6. Compilar, ligar num Folia 26.3 com o Slimefun e conferir: carrega, registra os itens, sem erros.
 7. Atualizar esta tabela e o [CHANGELOG.md](CHANGELOG.md).
+
+**Atalho:** os passos 2, 4 e 5 o script `tools/preparar-addon.ps1 -Nome <Nome>` faz sozinho, e no fim lista as linhas do passo 3.
+
+**Teste dos 5 juntos (06/12/2026):** Folia 26.3 com SlimyTreeTaps, SoulJars, ElectricSpawners, SFCalc e HotbarPets: **202 itens** registrados, sem erros.
