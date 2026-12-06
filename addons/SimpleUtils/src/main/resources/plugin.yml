@@ -1,0 +1,18 @@
+name: SimpleUtils
+author: Mooy1
+description: Simple utility items for slimefun
+website: https://github.com/Mooy1/SimpleUtils
+main: com.github.drakescraft_labs.simpleutils.SimpleUtils
+depend: [Slimefun]
+softdepend: [InfinityExpansion]
+version: MODIFIED
+api-version: "1.21"
+
+commands:
+  simpleutils:
+    description: Do /simpleutils help for a list of commands
+    usage: /simpleutils <subcommand>
+    aliases: [ su, simple ]
+
+# servidor-mine: roda no Folia
+folia-supported: true

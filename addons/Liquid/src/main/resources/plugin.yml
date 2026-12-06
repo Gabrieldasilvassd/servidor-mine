@@ -1,0 +1,9 @@
+name: Liquid
+author: Seggan
+main: com.github.drakescraft_labs.liquid.Liquid
+depend: [Slimefun]
+version: ${project.version}
+api-version: "1.21"
+
+# servidor-mine: roda no Folia
+folia-supported: true

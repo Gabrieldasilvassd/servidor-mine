@@ -12,6 +12,7 @@
 - Cálculo em `Bukkit.getAsyncScheduler()` no lugar do `runTaskAsynchronously`.
 - `ErrorReporter` externo trocado por uma classe local que só escreve no log (o original enviava relatórios para um servidor de fora).
 - Compila com Lombok e commons-lang3 (fornecido pelo Paper).
+- Nomes nos resultados: `SlimefunUtils.getItemName` (a dough mostraria `unknown` na 26.x).
 
 ## Compilar
 ```powershell

@@ -36,6 +36,15 @@ foreach ($f in Get-ChildItem "$dir\src\main\java" -Recurse -Filter *.java) {
     $t = [regex]::Replace($t, '(?m)^\s*new\s+\w*(GitHubBuildsUpdater|BlobBuildUpdater)\([^;]*\)\.start\(\);\s*\r?\n', '')
     $t = [regex]::Replace($t, '(?m)^\s*DrakesLabsReleaseUpdate\.\w+\([^;]*\);\s*\r?\n', '')
     $t = [regex]::Replace($t, '(?m)^\s*new\s+Metrics\(this,\s*\d+\);\s*\r?\n', '')
+    # Na 26.x a dough devolve "unknown" para o nome de todo item vanilla: usar o helper corrigido do nosso Slimefun
+    if ($t -match 'ItemUtils\.getItemName\(') {
+        $t = $t.Replace('ItemUtils.getItemName(', 'SlimefunUtils.getItemName(')
+        if ($t -notmatch 'import io\.github\.thebusybiscuit\.slimefun4\.utils\.SlimefunUtils;') {
+            $t = [regex]::Replace($t, '(?m)^(package [\w.]+;\r?\n)', "`$1
+import io.github.thebusybiscuit.slimefun4.utils.SlimefunUtils;
+", 1)
+        }
+    }
     if ($t -ne $o) { [IO.File]::WriteAllText($f.FullName, $t, $utf8); Write-Host "limpo: $($f.Name)" }
 }
 

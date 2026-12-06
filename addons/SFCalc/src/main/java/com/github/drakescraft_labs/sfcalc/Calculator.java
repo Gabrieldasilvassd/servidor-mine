@@ -1,5 +1,7 @@
 package com.github.drakescraft_labs.sfcalc;
 
+import io.github.thebusybiscuit.slimefun4.utils.SlimefunUtils;
+
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
 import io.github.thebusybiscuit.slimefun4.libraries.dough.items.ItemUtils;
 import org.bukkit.Bukkit;
@@ -173,6 +175,6 @@ public class Calculator {
 
     @Nonnull
     private String getBasicName(ItemStack stack) {
-        return ChatColor.stripColor(ItemUtils.getItemName(stack));
+        return ChatColor.stripColor(SlimefunUtils.getItemName(stack));
     }
 }
