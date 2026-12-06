@@ -6,6 +6,10 @@ Tudo o que mudou, do mais novo para o mais antigo. Detalhes técnicos de cada et
 ## [Em andamento] — 06/12/2026
 
 ### Addons
+- **SlimeTinker e Networks** portados (**26 de 28**, 5801 itens com o Slimefun, testados juntos no Folia 26.3).
+  SlimeTinker passou a usar a nossa InfinityLib e ganhou um `FoliaRunnable`; corrigido um bug da base (traits do Supreme
+  sem textura derrubavam o addon). Networks reindexa os chunks na região de cada um e remove hologramas pela thread dona.
+- **Slimefun:** `BlockStorage.getLocations(Chunk)` (API do Slimefun 6 usada pelo Networks).
 - **SefiLib** portada (`libs/SefiLib`); **Cultivation e SlimeFrame** portados (**24 de 28**, 4362 itens com o Slimefun,
   testados juntos no Folia 26.3). Cultivation limpa displays órfãos na região do chunk que carrega (sem varredura global
   ao ligar) e o `removeEntities` exige raio; SlimeFrame embute ACF e CustomBlockData (que já sabe rodar no Folia).
