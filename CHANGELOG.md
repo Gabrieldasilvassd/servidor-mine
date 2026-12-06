@@ -6,6 +6,12 @@ Tudo o que mudou, do mais novo para o mais antigo. Detalhes técnicos de cada et
 ## [Em andamento] — 06/12/2026
 
 ### Addons
+- **FoxyMachines e InfinityExpansion** portados (**14 de 28**, 1579 itens e 348 pesquisas com o Slimefun, testados juntos
+  no Folia 26.3): blocos fantasmas, mobs e missões processados no scheduler de cada entidade/jogador; domos montados na
+  região de cada um; RustNativeBridge removido (FoxyMachines). Reator, mesa infinita, storage e escavadeira nos
+  schedulers certos; reator e painel infinito fora do FlexItemGroup (InfinityExpansion).
+- **Slimefun:** getRecipeOutput() volta a devolver SlimefunItemStack no 26.x (receitas de addons faziam cast e quebravam).
+- preparar-addon.ps1 -Repos para repositórios Maven extras.
 - **InfinityLib** portada para Folia (`libs/InfinityLib`): `Scheduler` com versões global, por região, por entidade
   e assíncrona; cada addon embute e renomeia a biblioteca (`preparar-addon.ps1 -InfinityLib`).
 - **SimpleUtils** portado com ela (**12 de 28**, 402 itens, testados juntos no Folia 26.3).

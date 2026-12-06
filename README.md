@@ -4,7 +4,7 @@
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.21%20%7C%2026.x-5319E7)](#)
 [![Java](https://img.shields.io/badge/Java-21%20(compilar)%20%7C%2025%20(26.x)-orange)](https://adoptium.net)
 [![Progresso](https://img.shields.io/badge/progresso-83%25-yellowgreen)](#-progresso-do-port)
-[![Addons](https://img.shields.io/badge/addons-12%20de%2028-orange)](ADDONS.md)
+[![Addons](https://img.shields.io/badge/addons-14%20de%2028-orange)](ADDONS.md)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-blue)](LICENSE)
 
 Port do [Slimefun 4](https://github.com/Slimefun/Slimefun4) para servidores **Folia**
@@ -52,7 +52,7 @@ O Slimefun oficial não roda no Folia nem no Minecraft 1.21/26.x; este port roda
 
 ## 🧩 Addons
 
-**`█████████░░░░░░░░░░░` 12 de 28 addons portados** (402 itens) · painel completo em [ADDONS.md](ADDONS.md)
+**`██████████░░░░░░░░░░` 14 de 28 addons portados** (1579 itens com o Slimefun) · painel completo em [ADDONS.md](ADDONS.md)
 
 | Addon | Status |
 |---|---|
