@@ -6,9 +6,9 @@ e o que mudou. Fontes originais: [wiki oficial de addons](https://github.com/Sli
 
 ## 📊 Progresso
 
-**`█████████████████░░░` 24 de 28 (86%)** · nenhum em andamento
+**`███████████████████░` 26 de 28 (93%)** · nenhum em andamento
 
-**Bibliotecas portadas:** [InfinityLib](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/libs/InfinityLib/ORIGEM.md) (usada por SimpleUtils, FoxyMachines, InfinityExpansion, ElementManipulation e Supreme), [SefiLib](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/libs/SefiLib/ORIGEM.md) (usada por Cultivation; depois Networks). · atualizado em 06/12/2026
+**Bibliotecas portadas:** [InfinityLib](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/libs/InfinityLib/ORIGEM.md) (usada por SimpleUtils, FoxyMachines, InfinityExpansion, ElementManipulation e Supreme), [SefiLib](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/libs/SefiLib/ORIGEM.md) (usada por Cultivation e Networks). · atualizado em 06/12/2026
 
 | Status | Significado |
 |---|---|
@@ -45,8 +45,8 @@ e o que mudou. Fontes originais: [wiki oficial de addons](https://github.com/Sli
 | 23 | Supreme | RelativoBR | [GitHub](https://github.com/RelativoBR/Supreme) | [Drake](https://github.com/SlimefunNewHorizons/Supreme-Drake) + referência Folia: [Allync](https://github.com/AllyncID/Supreme-Folia) | ✅ | | InfinityLib + GuizhanLib 0.9.0 embutidas ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/Supreme/ORIGEM.md)) |
 | 24 | ElementManipulation | lucasGithuber | [GitHub](https://github.com/lucasGithuber/Element-Manipulation) | [Drake](https://github.com/SlimefunNewHorizons/Element-Manipulation-drake) | ✅ | | InfinityLib embutida ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/ElementManipulation/ORIGEM.md)) |
 | 25 | InfinityExpansion 2.0 | Mooy1 | [GitHub](https://github.com/Mooy1/InfinityExpansion) | [Drake](https://github.com/SlimefunNewHorizons/InfinityExpansion-drake) | ✅ | | InfinityLib embutida; reator e mesa infinita nos schedulers certos ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/InfinityExpansion/ORIGEM.md)) |
-| 26 | SlimeTinker | Sefiraat | [GitHub](https://github.com/Sefiraat/SlimeTinker) | [Drake](https://github.com/SlimefunNewHorizons/SlimeTinker-drake) | ⬜ | | grande |
-| 27 | Networks | Sefiraat | [GitHub](https://github.com/Sefiraat/Networks) | [Drake](https://github.com/SlimefunNewHorizons/NetworksV6-drake) + referência Folia: [Allync](https://github.com/AllyncID/Networks-Folia) | ⬜ | | o maior; mexe muito em cargo/inventários |
+| 26 | SlimeTinker | Sefiraat | [GitHub](https://github.com/Sefiraat/SlimeTinker) | [Drake](https://github.com/SlimefunNewHorizons/SlimeTinker-drake) | ✅ | | nossa InfinityLib + ACF; tarefas por entidade/região ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/SlimeTinker/ORIGEM.md)) |
+| 27 | Networks | Sefiraat | [GitHub](https://github.com/Sefiraat/Networks) | [Drake](https://github.com/SlimefunNewHorizons/NetworksV6-drake) + referência Folia: [Allync](https://github.com/AllyncID/Networks-Folia) | ✅ | | SefiLib + XSeries; reindexação por região; ver limite conhecido ([ORIGEM](https://github.com/Gabrieldasilvassd/servidor-mine/blob/port/addons/addons/Networks/ORIGEM.md)) |
 | 28 | DracFun | Phoenix | só [Modrinth](https://modrinth.com/plugin/dracfun) | — | ⚠️ | | sem código-fonte público encontrado |
 
 **Bases:** *Drake* = [SlimefunNewHorizons](https://github.com/SlimefunNewHorizons) (DrakesCraft Labs), já atualizado
@@ -66,4 +66,4 @@ para Minecraft 26.x no Paper (sem Folia). *Allync* = [AllyncID](https://github.c
 
 **Atalho:** os passos 2, 4 e 5 o script `tools/preparar-addon.ps1 -Nome <Nome>` faz sozinho, e no fim lista as linhas do passo 3. Ele também troca `ItemUtils.getItemName` (dough, devolve "unknown" na 26.x) por `SlimefunUtils.getItemName` e as cabeças `PlayerHead`/`PlayerSkin` da dough pelo `HeadUtils`.
 
-**Teste dos 24 juntos (06/12/2026):** Folia 26.3 com SlimyTreeTaps, SoulJars, ElectricSpawners, SFCalc, HotbarPets, ExtraTools, Liquid, FlowerPower, SlimeHUD, TranscEndence, LiteXpansion, SimpleUtils, FoxyMachines, InfinityExpansion, MobCapturer, GeneticChickengineering, SMG, ElementManipulation, FluffyMachines, DynaTech, Supreme, FNAmplifications, Cultivation e SlimeFrame: **4362 itens e 351 pesquisas** carregados (Slimefun + addons), sem erros.
+**Teste dos 26 juntos (06/12/2026):** Folia 26.3 com SlimyTreeTaps, SoulJars, ElectricSpawners, SFCalc, HotbarPets, ExtraTools, Liquid, FlowerPower, SlimeHUD, TranscEndence, LiteXpansion, SimpleUtils, FoxyMachines, InfinityExpansion, MobCapturer, GeneticChickengineering, SMG, ElementManipulation, FluffyMachines, DynaTech, Supreme, FNAmplifications, Cultivation, SlimeFrame, SlimeTinker e Networks: **5801 itens e 351 pesquisas** carregados (Slimefun + addons), sem erros.
