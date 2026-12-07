@@ -6,6 +6,11 @@ Tudo o que mudou, do mais novo para o mais antigo. Detalhes técnicos de cada et
 ## [Em andamento] — 06/12/2026
 
 ### Launcher
+- **Launcher v2.0**: abas Console, Jogadores (mensagem, OP, expulsar), Backups (fazer, restaurar com backup de
+  segurança, apagar para a Lixeira) e Ajustes; RAM, CPU, tempo ligado e jogadores no topo; religa sozinho se o servidor
+  cair; backup ao desligar; bandeja com avisos; histórico de comandos; confere Java 25, EULA e porta antes de ligar; uma
+  janela só; flags de memória recomendadas (Aikar). Corrigido: o primeiro comando digitado chegava com um BOM e o servidor
+  recusava. Testado com um programa que liga, comanda, desliga, faz backup e restaura o servidor de testes (17/17).
 - **`tools/launcher/ServidorMine.exe`**: launcher do servidor para Windows no estilo Minecraft. Liga, desliga e reinicia o
   servidor (salvando), mostra o console com cores e recebe comandos, lista os jogadores online, faz backup em zip e abre
   o Minecraft para jogar. Feito em C# com o compilador que já vem no Windows (`compilar.ps1`).

@@ -82,16 +82,21 @@ mvn package
 O plugin sai em `target/Slimefun v4.9-UNOFFICIAL.jar`.
 
 ## 🎮 Launcher (Windows)
-`tools/launcher/ServidorMine.exe`: um programa só, com cara de Minecraft (fundo de terra, botões de pedra,
-título com frase amarela), para quem hospeda o servidor no PC:
+`tools/launcher/ServidorMine.exe` (v2.0): um programa só, com cara de Minecraft (fundo de terra, botões de pedra,
+título com frase amarela), para quem hospeda o servidor no PC. Dois cliques e pronto, não precisa instalar nada.
 
-- **Ligar / Desligar / Reiniciar** o servidor (desligar sempre salva o mundo com `stop`).
-- **Console** dentro da janela, com cores, e caixa para digitar comandos (Enter envia).
-- Status com o **sinal de conexão** e a lista de **jogadores online**.
-- **Backup** em zip (mundo, dados do Slimefun, plugins) com o servidor desligado; guarda os 10 mais novos.
-- **Jogar**: abre o Minecraft Launcher (também o do CurseForge) no perfil "Slimefun Folia 26.3".
-- **Configurar**: pasta do servidor, Java 25, memória e o Minecraft Launcher (fica em `launcher.ini`, ao lado do `.exe`).
-- Fechar a janela com o servidor ligado pergunta e desliga salvando antes.
+| Parte | O que faz |
+|---|---|
+| **Ações** | Ligar, Desligar e Reiniciar (sempre salvando com `stop`), Jogar (abre o Minecraft, inclusive o do CurseForge), Abrir pasta |
+| **Status** | Online/Ligando/Desligado com sinal de conexão, RAM e CPU do servidor, tempo ligado e jogadores |
+| **Console** | Mensagens do servidor com as cores do chat do jogo; caixa de comandos com histórico (setas ↑/↓) |
+| **Jogadores** | Quem está online, com Mensagem, Dar/Tirar OP, Expulsar e Mensagem a todos |
+| **Backups** | Fazer backup (mundo, dados do Slimefun, plugins), Restaurar (antes salva o estado atual em `antes-de-restaurar`), Apagar (vai para a Lixeira) |
+| **Ajustes** | Pasta do servidor, Java 25, memória, Minecraft Launcher, quantos backups guardar, religar sozinho se cair (até 3 vezes em 10 min), backup ao desligar, bandeja, avisos, atalho na área de trabalho |
+
+Proteções: confere o Java 25, a EULA e se a porta já está em uso antes de ligar; fechar com o servidor ligado
+desliga salvando (ou manda para a bandeja); só abre uma janela; erros vão para `launcher-erros.log`.
+A configuração fica em `launcher.ini`, ao lado do `.exe` (fora do git).
 
 Recompilar depois de mudar o código (usa o compilador C# que já vem no Windows):
 ```powershell
@@ -120,7 +125,7 @@ Achou um bug? Abra uma [issue](../../issues/new/choose) (tem formulário).
 | Caminho | O que é |
 |---|---|
 | `src/` | Código do Slimefun (Java), onde fica o port |
-| `tools/launcher/` | Launcher do servidor (`ServidorMine.exe`, código em C#) |
+| `tools/launcher/` | Launcher do servidor (`ServidorMine.exe`; código C# em `Programa`, `Config`, `Servidor`, `Visual` e `Launcher.cs`) |
 | `tools/testar-no-folia.ps1` | Teste automático num Folia de verdade (no branch do PR) |
 | `PORT-FOLIA.md` | O que quebra no Folia, o que foi feito, resultados dos testes |
 | `ADDONS.md` | Painel dos 28 addons: fonte original, base do port, status |
