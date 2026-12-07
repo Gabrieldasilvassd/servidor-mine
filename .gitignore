@@ -21,3 +21,4 @@ dependency-reduced-pom.xml
 
 # configuração local do launcher
 tools/launcher/launcher.ini
+tools/launcher/launcher-erros.log
