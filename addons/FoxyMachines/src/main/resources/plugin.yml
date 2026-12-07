@@ -1,0 +1,31 @@
+name: FoxyMachines
+main: me.gallowsdove.foxymachines.FoxyMachines
+
+author: GallowsDove, DrakesCraft Labs
+description: Máquinas, herramientas, armaduras, bosses y progresión para Slimefun.
+website: https://github.com/DrakesCraft-Labs/FoxyMachines-drake
+
+depend: [Slimefun]
+softdepend: [AuraSkills]
+version: ${project.version}
+api-version: "1.21"
+
+commands:
+  foxymachines:
+    description: foxymachines main command
+    usage: /foxymachines <subcommand>
+    aliases: [fm, foxy]
+
+permissions:
+  foxymachines.bypass-chunk-loader-limit:
+    description: Allows a player with the permission to place an unlimited amount of chunk loaders
+    default: op
+  foxymachines.admin:
+    description: Allows player to use admin-specific commands.
+    default: op
+  foxymachines.info:
+    description: Gives players access to basic FoxyMachines commands. Should never be revoked.
+    default: true
+
+# servidor-mine: roda no Folia
+folia-supported: true

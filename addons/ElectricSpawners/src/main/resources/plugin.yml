@@ -1,0 +1,11 @@
+name: ElectricSpawners
+version: ${project.version}
+author: TheBusyBiscuit
+depend: [Slimefun]
+
+api-version: 1.13
+
+main: com.github.drakescraft_labs.electricspawners.ElectricSpawners
+
+# servidor-mine: roda no Folia
+folia-supported: true

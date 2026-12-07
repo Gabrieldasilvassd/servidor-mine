@@ -1,0 +1,13 @@
+name: ExtraTools
+version: ${project.version}
+author: Sfiguz7
+description: A Slimefun4-Addon aimed at implementing useful tools
+website: https://github.com/Sfiguz7/ExtraTools
+
+main: me.sfiguz7.extratools.ExtraTools
+depend: [Slimefun]
+
+api-version: "1.21"
+
+# servidor-mine: roda no Folia
+folia-supported: true

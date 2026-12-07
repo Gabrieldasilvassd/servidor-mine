@@ -19,6 +19,10 @@ dependency-reduced-pom.xml
 # Servidor de teste local (Folia + plugin compilado)
 /run/
 
+# Build dos addons
+addons/*/target/
+libs/*/target/
+
 # configuração local do launcher
 tools/launcher/launcher.ini
 tools/launcher/launcher-erros.log

@@ -8,6 +8,8 @@ import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -622,6 +624,32 @@ public class BlockStorage {
 
     public static void clearBlockInfo(Location l, boolean destroy) {
         Slimefun.getTickerTask().queueDelete(l, destroy);
+    }
+
+    /**
+     * Compatibility with the Slimefun 6 API used by addon ports built for it (Networks):
+     * every {@link Location} in the given {@link Chunk} that holds Slimefun block data.
+     *
+     * @param chunk
+     *            The {@link Chunk}
+     *
+     * @return A new {@link Set} with those locations (empty if the world has no storage)
+     */
+    @Nonnull
+    public static Set<Location> getLocations(@Nonnull Chunk chunk) {
+        BlockStorage blockStorage = getStorage(chunk.getWorld());
+        if (blockStorage == null) {
+            return new HashSet<>();
+        }
+
+        // ponytail: scans the world's map like clearAllBlockInfoAtChunk; index by chunk if it ever shows up in timings
+        Set<Location> locations = new HashSet<>();
+        for (Location location : blockStorage.storage.keySet()) {
+            if (location.getBlockX() >> 4 == chunk.getX() && location.getBlockZ() >> 4 == chunk.getZ()) {
+                locations.add(location);
+            }
+        }
+        return locations;
     }
 
     public static void clearAllBlockInfoAtChunk(Chunk chunk, boolean destroy) {
